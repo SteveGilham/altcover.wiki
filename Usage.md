@@ -1,6 +1,6 @@
 The full command line is 
 
-```AltCover [/i[nputDirectory]=VALUE] [/o[utputDirectory]=VALUE] [/sn|strongNameKey=VALUE] [/k[ey]=VALUE] [/x[mlReport]=VALUE] [/f[ileFilter]=VALUE] [/s|assemblyFilter=VALUE] [/e|assemblyExcludeFilter=VALUE] [/t|typeFilter=VALUE] [/m|methodFilter=VALUE] [/a|attributeFilter=VALUE] [/?|h[elp]] [-- command arguments]```
+```AltCover [/i[nputDirectory]=VALUE] [/o[utputDirectory]=VALUE] [/sn|strongNameKey=VALUE] [/k[ey]=VALUE] [/x[mlReport]=VALUE] [/f[ileFilter]=VALUE] [/s|assemblyFilter=VALUE] [/e|assemblyExcludeFilter=VALUE] [/t|typeFilter=VALUE] [/m|methodFilter=VALUE] [/a|attributeFilter=VALUE] [--opencover] [/?|h[elp]] [-- command arguments]```
 
 or
 
@@ -19,6 +19,7 @@ In detail
 *  -t, --typeFilter=VALUE      Optional: type name to exclude from instrumentation (may repeat)
 *  -m, --methodFilter=VALUE    Optional: method name to exclude from instrumentation (may repeat)
 *  -a, --attributeFilter=VALUE Optional: attribute name to exclude from instrumentation (may repeat)
+*      --opencover            Optional: Generate the report in OpenCover format
 *  -?, --help, -h              Prints out the options.
 * --                           the rest of the command line is treated as a command to execute after performing instrumentation
 
@@ -31,6 +32,8 @@ or
 * --                           the rest of the command line is treated as the arguments to the command to execute 
 
 ### Notes
+
+The `--opencover` option generates a sub-set of the OpenCover format, sufficient for use with coveralls.io and ReportGenerator.  Branch coverage is **not** currently computed.
 
 In runner mode, the command being executed (`-x`) is mandatory.  Before the exectable is launched AltCover creates a file in the same folder as the previously nominated XML report, and while that file is present, the raw coverage data are written there, rather than being held in memory.  After the executable terminates, the data are read and processed into the XML report.
 
