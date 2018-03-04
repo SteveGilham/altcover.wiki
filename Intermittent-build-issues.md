@@ -55,7 +55,7 @@ error :    at FSharpLint.Application.Lint.loadConfigAndParseFilesInProject@382(O
 error :    at FSharpLint.Application.Lint.lintProject(OptionalLintParameters optionalParams, String projectFilePath, FSharpOption`1 progress)
 error :    at FSharpLint.Application.FSharpLintWorker.RunLint(String projectFile, OptionalLintParameters options, FSharpOption`1 progress)
 error :    at FSharpLint.MSBuild.AppDomain.LintRunner.Lint(String projectFile)
-error :    at FSharpLint.MSBuild.AppDomain.LintRunner.Lint(String projectFile)575
+error :    at FSharpLint.MSBuild.AppDomain.LintRunner.Lint(String projectFile)
 error :    at FSharpLint.MSBuild.Proxy.Lint()
 error :    at FSharpLint.MSBuild.FSharpLintTask.Execute()
 ```
