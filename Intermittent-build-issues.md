@@ -19,3 +19,15 @@ Exception rethrown at [0]:
   at (wrapper remoting-invoke) NUnit.Engine.Agents.RemoteTestAgent.Run(NUnit.Engine.ITestEventListener,NUnit.Engine.TestFilter)
   at NUnit.Engine.Runners.ProcessRunner.RunTests (NUnit.Engine.ITestEventListener listener, NUnit.Engine.TestFilter filter) [0x00025] in <a3ad5449913a4202999529a949a30f07>:0 
 ```
+
+Another looks like
+```
+NUnit.Engine.NUnitEngineUnloadException : Multiple exceptions encountered. Retrieve AggregatedExceptions property for more information
+  ----> System.Runtime.Remoting.RemotingException : Tcp transport error.
+  ----> System.Runtime.Remoting.RemotingException : Tcp transport error.
+  ----> System.Runtime.Remoting.RemotingException : Connection closed
+  ----> System.Runtime.Remoting.RemotingException : Connection closed
+Fake.Testing.Common+FailedTestsException: NUnit test failed (251).
+   at Fake.DotNet.Testing.NUnit3.NUnit3(FSharpFunc`2 setParams, IEnumerable`1 assemblies) in C:\proj\FAKE\src\app\Fake.DotNet.Testing.NUnit\NUnit3.fs:line 338
+   at Targets.f@51-8(TargetParameter _arg10)
+```
