@@ -21,5 +21,11 @@ and this will inject a matching x86 architecture recorder assembly into the targ
 
 However, the likely next problem encountered is that `C:\Program Files (x86)\dotnet\dotnet.EXE test --no-build` doesn't work (because there's only the runtime, not the SDK).  And if the target assembly is built to x86 architecture, `C:\Program Files\dotnet\dotnet.EXE test --no-build` with the NUnit adapter, at least, finds no unit tests.
 
-
-
+To generate AnyCPU architecture for altcover, then
+```
+C:\Program Files\dotnet\dotnet.EXE  build <path to installed package>\tools\netcoreapp2.0/altcover.dotnet.sln --configuration Release
+```
+and then invoke the generated assembly directly e.g.
+```
+C:\Program Files (x86)\dotnet\dotnet.EXE <path to installed package>\tools\netcoreapp2.0\AltCover\../_Binaries/AltCover/Release+AnyCPU/netcoreapp2.0/AltCover.dll -x "..." -o "..." -i "..."
+C:\Program Files (x86)\dotnet\dotnet.EXE <path to installed package>\tools\netcoreapp2.0\AltCover\../_Binaries/AltCover/Release+AnyCPU/netcoreapp2.0/AltCover.dll Runner -x "C:\Program Files\dotnet\dotnet.EXE" -r "..." -- test --no-build --configuration Debug <project>
