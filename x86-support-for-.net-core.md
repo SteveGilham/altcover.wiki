@@ -4,18 +4,20 @@ That accomplished, if the environment variable `Platform` is set to `x86`, the d
 
 ## With the x86 SDK available
 
-If the x86 SDK is installed, then simply explicitly using that version to do the `dotnet run` and `dotnet test` operations will work.  
+If the x86 SDK is installed, then simply explicitly using that version to do the `dotnet run` and `dotnet test` operations -- `C:\Program Files (x86)\dotnet\dotnet.EXE run` and `C:\Program Files (x86)\dotnet\dotnet.EXE test` will work.  
 
 ## With only the x86 runtime available
 
-This is the case on AppVeyor VS2017 build images -- they have the x64 SDK is installed, but only the x86 runtime is provided.  
+This is the case on AppVeyor VS2017 build images -- they have the x64 SDK installed, but only the x86 runtime, not the SDK.  
 
-In this case, an instrumentation step can be done by
+In this case, if your target assembly is built to x86 architecture, then an instrumentation step can be done by
 ```
 C:\Program Files\dotnet\dotnet.EXE  build altcover.core.fsproj --configuration Release
 C:\Program Files (x86)\dotnet\dotnet.EXE <path to installed package>\tools\netcoreapp2.0\AltCover\_Binaries/AltCover/Release+x86/netcoreapp2.0/AltCover.dll -x "..." -o "..." -i "..."
 ```
-The next problem is that `C:\Program Files (x86)\dotnet\dotnet.EXE test --no-build` doesn't work.  If the target assembly is built to x86 architecture, `C:\Program Files\dotnet\dotnet.EXE test --no-build` with the NUnit adapter, at least, finds no unit tests.
+and this will inject a matching x86 architecture recorder assembly into the target.  So assuming what downstream test you have works under `C:\Program Files (x86)\dotnet\dotnet.EXE`, you should be good.
+
+However, the likely next problem encountered is that `C:\Program Files (x86)\dotnet\dotnet.EXE test --no-build` doesn't work (because there's only the runtime, not the SDK).  And if the target assembly is built to x86 architecture, `C:\Program Files\dotnet\dotnet.EXE test --no-build` with the NUnit adapter, at least, finds no unit tests.
 
 **Work In Progress. Watch this space.**
 
