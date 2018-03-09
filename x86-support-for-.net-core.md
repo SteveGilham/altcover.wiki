@@ -1,4 +1,4 @@
-Up to the point of commit c9f1e9d163674c12667fa3c429d612454a0f3b03 (so all releases up to and including ) trying to `dotnet run altcover.core.fsproj` for platform values other than `AnyCPU` would fail to build, because a compilation constant was missing.
+Up to the point of commit c9f1e9d163674c12667fa3c429d612454a0f3b03 (so all releases up to and including 2.0.300) trying to `dotnet run altcover.core.fsproj` for platform values other than `AnyCPU` would fail to build, because a compilation constant was missing.
 
 That accomplished, if the environment variable `Platform` is set to `x86`, the default 64-bit `dotnet` will happily perform the build and generate an assembly with architecture property of x86; but it will not execute them, producing a `BadImageFormatException` when it tries.
 
