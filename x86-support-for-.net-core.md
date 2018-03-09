@@ -10,7 +10,7 @@ If the x86 SDK is installed, then simply explicitly using that version to do the
 
 ## With only the x86 runtime available
 
-This is the case on AppVeyor VS2017 build images -- they have the x64 SDK installed, but only the x86 runtime, not the SDK.  
+This is the case on AppVeyor VS2017 build images -- by default they have the x64 SDK installed, but only the x86 runtime, not the SDK.  
 
 In this case, if your target assembly is built to x86 architecture, then an instrumentation step can be done by
 ```
