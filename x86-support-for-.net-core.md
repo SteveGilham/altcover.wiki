@@ -1,3 +1,5 @@
+**Work In Progress. Watch this space.**
+
 Up to the point of commit c9f1e9d163674c12667fa3c429d612454a0f3b03 (so all releases up to and including 2.0.300) trying to `dotnet run altcover.core.fsproj` for platform values other than `AnyCPU` would fail to build, because a compilation constant was missing.
 
 That accomplished, if the environment variable `Platform` is set to `x86`, the default 64-bit `dotnet` will happily perform the build and generate an assembly with architecture property of x86; but it will not execute them, producing a `BadImageFormatException` when it tries.
@@ -19,5 +21,5 @@ and this will inject a matching x86 architecture recorder assembly into the targ
 
 However, the likely next problem encountered is that `C:\Program Files (x86)\dotnet\dotnet.EXE test --no-build` doesn't work (because there's only the runtime, not the SDK).  And if the target assembly is built to x86 architecture, `C:\Program Files\dotnet\dotnet.EXE test --no-build` with the NUnit adapter, at least, finds no unit tests.
 
-**Work In Progress. Watch this space.**
+
 
