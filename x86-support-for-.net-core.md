@@ -31,6 +31,7 @@ C:\Program Files\dotnet\dotnet.EXE  build <path to installed package>\tools\netc
 and then invoke the generated assembly directly e.g.
 ```
 C:\Program Files (x86)\dotnet\dotnet.EXE <path to installed package>\tools\netcoreapp2.0\_Binaries/AltCover/Release+AnyCPU/netcoreapp2.0/AltCover.dll -x "..." -o "..." -i "..."
+```
 
 # Other problems you may encounter if you don't have the x86 SDK
 
