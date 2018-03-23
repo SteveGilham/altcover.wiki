@@ -1,6 +1,6 @@
 The full command line is 
 
-```AltCover [/i[nputDirectory]=VALUE] [/o[utputDirectory]=VALUE] [/y|symbolDirectory=VALUE] [/sn|strongNameKey=VALUE] [/k[ey]=VALUE] [/x[mlReport]=VALUE] [/f[ileFilter]=VALUE] [/s|assemblyFilter=VALUE] [/e|assemblyExcludeFilter=VALUE] [/t|typeFilter=VALUE] [/m|methodFilter=VALUE] [/a|attributeFilter=VALUE] [--opencover] [/?|h[elp]] [-- command arguments]```
+```AltCover [/i[nputDirectory]=VALUE] [/o[utputDirectory]=VALUE] [/y|symbolDirectory=VALUE] [/sn|strongNameKey=VALUE] [/k[ey]=VALUE] [/x[mlReport]=VALUE] [/f[ileFilter]=VALUE] [/s|assemblyFilter=VALUE] [/e|assemblyExcludeFilter=VALUE] [/t|typeFilter=VALUE] [/m|methodFilter=VALUE] [/a|attributeFilter=VALUE] [/c[allContext]=VALUE] [--opencover] [/?|h[elp]] [-- command arguments]```
 
 or
 
@@ -20,6 +20,10 @@ In detail
 *  -t, --typeFilter=VALUE      Optional: type name to exclude from instrumentation (may repeat)
 *  -m, --methodFilter=VALUE    Optional: method name to exclude from instrumentation (may repeat)
 *  -a, --attributeFilter=VALUE Optional: attribute name to exclude from instrumentation (may repeat)
+*  -c, --callContext=VALUE    Optional, multiple: Tracking either times of visits in ticks or designated method calls leading to the visits.
+                                   A single digit 0-7 gives the number of decimal places of seconds to report within the limitations of the system clock information available through DateTime.UtcNow
+                                   A string in brackets "[]" is interpreted as an attribute type name (the trailing "Attribute" is optional), so [Test] or [TestAttribute] will match; if the name contains one or more ".", then it will be matched against the full name of the attribute type.
+                                   Other strings are interpreted as method names (fully qualified if the string contains any "." characters).
 *      --opencover            Optional: Generate the report in OpenCover format
 *  -?, --help, -h              Prints out the options.
 * --                           the rest of the command line is treated as a command to execute after performing instrumentation
@@ -36,13 +40,15 @@ or
 
 The `--opencover` option generates a sub-set of the OpenCover format, sufficient for use with coveralls.io and ReportGenerator.  Branch coverage is **not** currently computed.
 
-In runner mode, the command being executed (`-x`) is mandatory.  Before the exectable is launched AltCover creates a file in the same folder as the previously nominated XML report, and while that file is present, the raw coverage data are written there, rather than being held in memory.  After the executable terminates, the data are read and processed into the XML report.
+The `--callContext` argument is only used with `--opencover`, otherwise it has no effect.  Tracked methods are recorded at instrumentation time, but call context information is only recorded in runner mode (which allows for heavier processing after the process terminates than the `ProcessExit` handler).
+
+In runner mode, the command being executed (`-x`) is mandatory.  Before the executable is launched AltCover creates a file in the same folder as the previously nominated XML report, and while that file is present, the raw coverage data are written there, rather than being held in memory.  After the executable terminates, the data are read and processed into the XML report.
 
 The strong-name key arguments (`-k`, `--sn`) are not available in the .net core build, as the Mono.Cecil beta on that platform (and maybe the whole platform?), does not currently support strong-naming even though it can consume strong-named assemblies.
 
 Filter values are semi-colon separated regular expressions, applied by type in the order as they are defined in the command line; any item whose name matches the expression will be excluded from the coverage reporting.  In the simplest case, with no special regex items, this means that a name containing the filter item as a sub-string will be excluded.
 
-Coverage statistics are written to the file nominated by the `x|xmlReport=` parameter as instrumented assemblies are unloaded from an executing AppDomain, even if this is days or weeks later.  In practice the instrumented assemblies should be deleted after the relevant testing has been run, and the report file will thus be freed up.
+Except where being driven by AltCover in "runner" mode, coverage statistics are written to the file nominated by the `x|xmlReport=` parameter as instrumented assemblies are unloaded from an executing AppDomain, even if this is days or weeks later.  In practice the instrumented assemblies should be deleted after the relevant testing has been run, and the report file will thus be freed up.
 
 #### -e vs -s : what gives?
 
@@ -70,8 +76,10 @@ See the instructions under `Demo/Service` for a worked example
 
 Alternatively, the binaries could be instrumented as a build step, and included, along with the coverage XML file and the `AltCover.Recorder.g.dll` helper, in an installer.  The coverage XML file would in that case need to be installed to the exact same file path as it was created in on the build machine. 
 
+AltCover can be used in runner mode with services, by for example launching a script to start the service, perform whatever tests and then stop the service.
+
 ### Other Remarks
 
-AltCover in its instrumenting mode, through the optional trailing arguments, can be used instrument and run tests all in one command line.  The runner-style coverage gathering isn't done in this mode, so this feature would be mainly of interest outside the .net core use case.  Of course the trailing arguments can be used to launch AltCover in runner-mode if  required.
+AltCover in its instrumenting mode, through the optional trailing arguments, can be used instrument and run tests all in one command line.  The runner-style coverage gathering isn't done in this mode, so this feature would be mainly of interest outside the .net core use case.  Of course the trailing arguments can be used to launch AltCover in runner-mode if required.
 
 [Known issue](https://github.com/SteveGilham/altcover/projects/3#card-6169040) with the `/a|attributeFilter=` parameter in the current codebase : there is no compensation for places where the compiler creates new methods under the covers.  This means that constructs like lambdas, `yield return` and `async`/`await` will leave some code that is apparently excluded-by-attribute in the source actually included and instrumented because it falls in a different method (maybe even in a different type) in the compiled code.
