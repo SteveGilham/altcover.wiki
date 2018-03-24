@@ -24,7 +24,7 @@ In detail
                                    A single digit 0-7 gives the number of decimal places of seconds to report within the limitations of the system clock information available through DateTime.UtcNow
                                    A string in brackets "[]" is interpreted as an attribute type name (the trailing "Attribute" is optional), so [Test] or [TestAttribute] will match; if the name contains one or more ".", then it will be matched against the full name of the attribute type.
                                    Other strings are interpreted as method names (fully qualified if the string contains any "." characters).
-*      --opencover            Optional: Generate the report in OpenCover format
+*  --opencover            Optional: Generate the report in OpenCover format
 *  -?, --help, -h              Prints out the options.
 * --                           the rest of the command line is treated as a command to execute after performing instrumentation
 
