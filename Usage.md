@@ -117,7 +117,7 @@ This is the style of operation of coverlet; and with `--inplace` as part of step
 
 Disadvantages
 * multiple steps
-* your build artifacts are saved off, so many not be where your build pipeline wants them
+* With `--inplace` your build artifacts are saved off, so many not be where your build pipeline wants them
 
 ### Notes
 
