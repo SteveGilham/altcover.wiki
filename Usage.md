@@ -121,7 +121,7 @@ Disadvantages
 
 ### Notes
 
-The `--callContext` argument is only used with `--opencover`, otherwise it has no effect.  Tracked methods are recorded at instrumentation time, but call context information is only recorded in runner mode, including `runner --collect` which allows for heavier processing after the process terminates than the `ProcessExit` handler.
+The `--callContext` argument is only used with `--opencover`, otherwise it has no effect.  Tracked methods are recorded at instrumentation time, but call context information is only recorded in runner mode, including `runner --collect`, which allows for heavier processing after the process terminates than the `ProcessExit` handler.
 
 In runner mode, exactly one of a command to be executed (`-x`) or the `--collect` option is required.  
 
