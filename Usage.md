@@ -52,7 +52,7 @@ or
 
 ## Modes of operation
 
-In the following, when I say `altcover`, that will mean either `<path to>/AltCover.exe` or `dotnet `<path to>/AltCover.dll` unless explicitly specified otherwise.  This is not an exhaustive list
+In the following, when I say `altcover`, that will mean either `<path to>/AltCover.exe` or `dotnet <path to>/AltCover.dll` unless explicitly specified otherwise.  This is not an exhaustive list
 
 ### Instrument and test now, classic mode
 
