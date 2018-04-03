@@ -8,41 +8,122 @@ or
 
 In detail
 
-*  -i, --inputDirectory=VALUE  Optional: The folder containing assemblies to instrument (default: current directory)
-*  -o, --outputDirectory=VALUE Optional: The folder to receive the instrumented assemblies and their companions (default: sub-folder '__Instrumented' of the current directory)
-*   -y, --symbolDirectory=VALUE Optional, multiple: Additional directory to search for matching symbols for the assemblies in the input directory
-*  -k, --key=VALUE             Optional, multiple: any other strong-name key to use
+*  -i, --inputDirectory=VALUE Optional: The folder containing assemblies to instrument (default: current directory)
+*  -o, --outputDirectory=VALUE Optional: The folder to receive the instrumented assemblies and their companions (default: sub-folder '__Instrumented' of the current directory; or '__Saved' if 'inplace' is set)
+*  -y, --symbolDirectory=VALUE Optional, multiple: Additional directory to search for matching symbols for the assemblies in the input directory
+*  -k, --key=VALUE            Optional, multiple: any other strong-name key to use
 *  --sn, --strongNameKey=VALUE Optional: The default strong naming key to apply to instrumented assemblies (default: None)
-*  -x, --xmlReport=VALUE       Optional: The output report template file (default: coverage.xml in the current directory)
-*  -f, --fileFilter=VALUE      Optional: source file name to exclude from instrumentation (may repeat)
-*  -s, --assemblyFilter=VALUE  Optional: assembly name to exclude from instrumentation (may repeat)
+*  -x, --xmlReport=VALUE      Optional: The output report template file (default: coverage.xml in the current directory)
+*  -f, --fileFilter=VALUE     Optional: source file name to exclude from instrumentation (may repeat)
+*  -s, --assemblyFilter=VALUE Optional: assembly name to exclude from instrumentation (may repeat)
 *  -e, --assemblyExcludeFilter=VALUE Optional: assembly which links other instrumented assemblies but for which internal details may be excluded (may repeat)
-*  -t, --typeFilter=VALUE      Optional: type name to exclude from instrumentation (may repeat)
-*  -m, --methodFilter=VALUE    Optional: method name to exclude from instrumentation (may repeat)
-*  -a, --attributeFilter=VALUE Optional: attribute name to exclude from instrumentation (may repeat)
-*  -c, --callContext=VALUE    Optional, multiple: Tracking either times of visits in ticks or designated method calls leading to the visits.
-                                   A single digit 0-7 gives the number of decimal places of seconds to report within the limitations of the system clock information available through DateTime.UtcNow
-                                   A string in brackets "[]" is interpreted as an attribute type name (the trailing "Attribute" is optional), so [Test] or [TestAttribute] will match; if the name contains one or more ".", then it will be matched against the full name of the attribute type.
-                                   Other strings are interpreted as method names (fully qualified if the string contains any "." characters).
-*  --opencover            Optional: Generate the report in OpenCover format
-*  -?, --help, -h              Prints out the options.
-* --                           the rest of the command line is treated as a command to execute after performing instrumentation
-
+*  -t, --typeFilter=VALUE     Optional: type name to exclude from instrumentation (may repeat)
+*  -m, --methodFilter=VALUE   Optional: method name to exclude from instrumentation (may repeat)
+*  -a, --attributeFilter=VALUE  Optional: attribute name to exclude from instrumentation (may repeat)
+*  -c, --callContext=VALUE    Optional, multiple: Tracking either times of visits in ticks or designated method calls
+                               leading to the visits.
+                                   A single digit 0-7 gives the number of
+                               decimal places of seconds to report; everything
+                               else is at the mercy of the system clock
+                               information available through DateTime.UtcNow
+                                   A string in brackets "[]" is interpreted as
+                               an attribute type name (the trailing "Attribute"
+                               is optional), so [Test] or [TestAttribute] will
+                               match; if the name contains one or more ".",
+                               then it will be matched against the full name of
+                               the attribute type.
+                                   Other strings are interpreted as method
+                               names (fully qualified if the string contains
+                               any "." characters).
+*      --opencover            Optional: Generate the report in OpenCover format
+*      --inplace              Optional: Instrument the inputDirectory, rather than the outputDirectory (e.g. for dotnet test)
+*      --save                 Optional: Write raw coverage data to file for later processing
+  -?, --help, -h             Prints out the options.
 or
+  Runner
+*  -r, --recorderDirectory=VALUE
+                             The folder containing the instrumented code to monitor (including the AltCover.Recorder.g.dll generated by previous a use of AltCover).
+*  -w, --workingDirectory=VALUE Optional: The working directory for the application launch
+*  -x, --executable=VALUE     The executable to run e.g. dotnet 
+*      --collect              Optional: Process previously saved raw coverage data, rather than launching a process.
+*  -?, --help, -h             Prints out the options.
 
-*  -r, --recorderDirectory=VALUE The folder containing the instrumented code to monitor (including the AltCover.Recorder.g.dll generated by previous a use of the .net core AltCover).
-*  -w, --workingDirectory=VALUE  Optional: The working directory for the application launch
-*  -x, --executable=VALUE        The executable to run e.g. `dotnet`
-*  -?, --help, -h                Prints out the options.
-* --                           the rest of the command line is treated as the arguments to the command to execute 
+## Modes of operation
+
+In the following, when I say `altcover`, that will mean either `<path to>/AltCover.exe` or `dotnet `<path to>/AltCover.dll` unless explicitly specified otherwise.  This is not an exhaustive list
+
+### Instrument and test now, classic mode
+
+1. Run `altcover` to instrument your binaries, using any of the options up to and including `--opencover` with the test command line being specified after a `-- ` to execute the tests on the assemblies in the new location, and rely on the `ProcessExit` handler to write from memory into the XML file.
+
+This is closest in style to running with OpenCover or the old NCover, and is sufficient for moderately large coverage sets in the full .net framework, where the handler has a couple of seconds to work.
+
+Disadvantages
+* doesn't work well for `dotnet` because the exit handler has much less time to operate
+* doesn't work at all for `dotnet test` because the instrumented assemblies are somewhere else
+* only a subset of OpenCover format (sufficient for use with coveralls.io and ReportGenerator) is produced
+
+### Instrument now, test later, classic mode
+
+1. Run `altcover` to instrument your binaries, using any of the options up to and including `--opencover`
+2. Execute the tests on the assemblies in the new location, and rely on the `ProcessExit` handler to write from memory into the XML file.
+
+This is sufficient for moderately large coverage sets in the full .net framework, where the handler has a couple of seconds to work
+
+Disadvantages
+* doesn't work well for `dotnet` because the exit handler has much less time to operate
+* sort-of works for `dotnet test` because the instrumented assemblies can be copied back into place for testing as a separate manual step
+* only a subset of OpenCover format (sufficient for use with coveralls.io and ReportGenerator) is produced
+
+### Instrument and test now, runner mode
+
+1. Run `altcover` to instrument your binaries, using any of the options up to and including `--opencover`; then specify `altcover runner` after a `-- ` with the test command line being specified after yet another `-- ` to execute the tests on the assemblies in the new location.
+
+This is close in style to running with OpenCover or the old NCover, and will produce all the supported OpenCover format output
+
+Disadvantages
+* doesn't work at all for `dotnet test` because the instrumented assemblies are somewhere else
+* cumbersome command line
+
+### Instrument inplace and test now, runner mode
+
+1. Run `altcover` to instrument your binaries, using any of the options up to and including `--opencover` and `--inplace`; then specify `altcover runner` after a `-- ` with the test command line being specified after yet another `-- ` to execute the tests on the assemblies in the built location.
+
+This is close in style to running with OpenCover or the old NCover, and will produce all the supported OpenCover format output
+
+Disadvantages
+* your build artifacts are saved off, so many not be where your build pipeline wants them
+* cumbersome command line
+
+### Instrument now, test later, runner mode
+
+1. Run `altcover` to instrument your binaries, using any of the options up to and including `--opencover`
+3. Run `altcover runner` to generate the XML report with the test command arguments being specified after a `-- ` to execute the tests on the assemblies in the built location.
+
+With `--inplace` as part of step 1, this will work with `dotnet test`
+
+Disadvantages
+* With `--inplace` your build artifacts are saved off, so many not be where your build pipeline wants them
+
+### Instrument now, test later, collect coverage after that
+
+1. Run `altcover` to instrument your binaries, using any of the options up to and including `--opencover`, and `--save`
+2. Execute the tests on the assemblies in the new location.
+3. Run `altcover runner --collect -r <path to instrumented folder>` to generate the XML report
+
+With `--inplace` as part of step 1, this will work with `dotnet test`
+
+Disadvantages
+* multiple steps
+* your build artifacts are saved off, so many not be where your build pipeline wants them
 
 ### Notes
 
-The `--opencover` option generates a sub-set of the OpenCover format, sufficient for use with coveralls.io and ReportGenerator.  Branch coverage is **not** currently computed.
+The `--callContext` argument is only used with `--opencover`, otherwise it has no effect.  Tracked methods are recorded at instrumentation time, but call context information is only recorded in runner mode, including `runner --collect` which allows for heavier processing after the process terminates than the `ProcessExit` handler.
 
-The `--callContext` argument is only used with `--opencover`, otherwise it has no effect.  Tracked methods are recorded at instrumentation time, but call context information is only recorded in runner mode (which allows for heavier processing after the process terminates than the `ProcessExit` handler).
+In runner mode, exactly one of a command to be executed (`-x`) or the `--collect` option is required.  
 
-In runner mode, the command being executed (`-x`) is mandatory.  Before the executable is launched AltCover creates a file in the same folder as the previously nominated XML report, and while that file is present, the raw coverage data are written there, rather than being held in memory.  After the executable terminates, the data are read and processed into the XML report.
+In the `runner -x` case, before the executable is launched AltCover creates a file in the same folder as the previously nominated XML report, and while that file is present, the raw coverage data are written there, rather than being held in memory.  After the executable terminates, the data are read and processed into the XML report.  This file is the same one written by `altcover --save`
 
 The strong-name key arguments (`-k`, `--sn`) are not available in the .net core build, as the Mono.Cecil beta on that platform (and maybe the whole platform?), does not currently support strong-naming even though it can consume strong-named assemblies.
 
@@ -80,6 +161,4 @@ AltCover can be used in runner mode with services, by for example launching a sc
 
 ### Other Remarks
 
-AltCover in its instrumenting mode, through the optional trailing arguments, can be used instrument and run tests all in one command line.  The runner-style coverage gathering isn't done in this mode, so this feature would be mainly of interest outside the .net core use case.  Of course the trailing arguments can be used to launch AltCover in runner-mode if required.
-
-[Known issue](https://github.com/SteveGilham/altcover/projects/3#card-6169040) with the `/a|attributeFilter=` parameter in the current codebase : there is no compensation for places where the compiler creates new methods under the covers.  This means that constructs like lambdas, `yield return` and `async`/`await` will leave some code that is apparently excluded-by-attribute in the source actually included and instrumented because it falls in a different method (maybe even in a different type) in the compiled code.
+[Known issue](https://github.com/SteveGilham/altcover/projects/5#card-8604258) with the `/a|attributeFilter=` parameter in the current codebase : there is no compensation for places where the compiler creates new methods under the covers.  This means that constructs like lambdas, `yield return` and `async`/`await` will leave some code that is apparently excluded-by-attribute in the source actually included and instrumented because it falls in a different method (maybe even in a different type) in the compiled code.
