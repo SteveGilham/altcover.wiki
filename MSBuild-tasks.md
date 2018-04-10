@@ -28,6 +28,7 @@ and
 RecorderDirectory⸸
 WorkingDirectory
 Executable
+LcovReport
 
 CommandLine
 ```
