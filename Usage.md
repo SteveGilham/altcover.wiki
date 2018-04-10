@@ -4,7 +4,7 @@ The full command line is
 
 or
 
-```AltCover Runner [/r[ecordingDirectory]=VALUE] [/w[orkingDirectory]=VALUE] [/x|executable=VALUE] [--collect] [/?|h[elp]] [-- arguments]```
+```AltCover Runner [/r[ecordingDirectory]=VALUE] [/w[orkingDirectory]=VALUE] [/x|executable=VALUE] [--collect] [/l[covReport]=VALUE] [/?|h[elp]] [-- arguments]```
 
 In detail
 
@@ -48,6 +48,7 @@ or
 *  -w, --workingDirectory=VALUE Optional: The working directory for the application launch
 *  -x, --executable=VALUE     The executable to run e.g. dotnet 
 *  --collect              Optional: Process previously saved raw coverage data, rather than launching a process.
+*  -l, --lcovReport=VALUE     Optional: File for lcov format version of the collected data
 *  -?, --help, -h             Prints out the options.
 
 ## Modes of operation
