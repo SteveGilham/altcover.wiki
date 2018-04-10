@@ -18,12 +18,10 @@ InPlace‡
 Save‡
 CommandLine
 ```
-where these parameters are all optional strings (default empty) except as noted
-```
-† = optional array of strings, default empty
-‡ = Boolean, default `true`
-⁋ = Mono/.net Framework build only
-```
+where these parameters are all optional strings (default empty) except as noted  
+† = optional array of strings, default empty  
+‡ = Boolean, default `true`  
+⁋ = Mono/.net Framework build only  
 
 and
 ```
@@ -34,9 +32,7 @@ LcovReport
 
 CommandLine
 ```
-with all these parameters being optional strings (default empty) except as noted
-```
-⸸ denotes a `[Required]` parameter
-```
+with all these parameters being optional strings (default empty) except as noted  
+⸸ denotes a `[Required]` parameter  
 
 The task parameters match the command line arguments in name and function, except that `SymbolDirectories` is pluralised, and `CommandLine` is everything after a `--`.  If `AltCover.Collect`'s `Executable` parameter is set, that switches the virtual `--collect` flag off.
