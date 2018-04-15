@@ -64,6 +64,7 @@ error :    at FSharpLint.MSBuild.FSharpLintTask.Execute()
 
 I've seen reports of what looks like FSharpLint issue #250 when building:-
 ```
+ error : Exception: Lint failed while analysing path-to\AltCover.Recorder.fsproj.
  error : Failed with: error parsing ProjectCrackerTool output, stdoutput was:
  error :
  error :
