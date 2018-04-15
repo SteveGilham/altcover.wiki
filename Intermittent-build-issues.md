@@ -74,7 +74,3 @@ I've seen reports of what looks like FSharpLint issue #250 when building:-
 ```
 though none of the machines I've used have shown this behaviour, so I can't hazard a guess at what in the environment might be causing it.  I'm sure that project would like the issue fixing, if you can repro it.
 
-
-***
-
-***
