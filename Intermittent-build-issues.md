@@ -59,3 +59,22 @@ error :    at FSharpLint.MSBuild.AppDomain.LintRunner.Lint(String projectFile)
 error :    at FSharpLint.MSBuild.Proxy.Lint()
 error :    at FSharpLint.MSBuild.FSharpLintTask.Execute()
 ```
+
+***
+
+I've seen reports of what looks like FSharpLint issue #250 when building:-
+```
+ error : Failed with: error parsing ProjectCrackerTool output, stdoutput was:
+ error :
+ error :
+ error :
+ error : stderr was:
+ error :
+ error : Process is terminated due to StackOverflowException.
+```
+though none of the machines I've used have shown this behaviour, so I can't hazard a guess at what in the environment might be causing it.  I'm sure that project would like the issue fixing, if you can repro it.
+
+
+***
+
+***
