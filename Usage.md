@@ -161,7 +161,3 @@ See the instructions under `Demo/Service` for a worked example
 Alternatively, the binaries could be instrumented as a build step, and included, along with the coverage XML file and the `AltCover.Recorder.g.dll` helper, in an installer.  The coverage XML file would in that case need to be installed to the exact same file path as it was created in on the build machine. 
 
 AltCover can be used in runner mode with services, by for example launching a script to start the service, perform whatever tests and then stop the service.
-
-### Other Remarks
-
-[Known issue](https://github.com/SteveGilham/altcover/projects/5#card-8604258) with the `/a|attributeFilter=` parameter in the current codebase : there is no compensation for places where the compiler creates new methods under the covers.  This means that constructs like lambdas, `yield return` and `async`/`await` will leave some code that is apparently excluded-by-attribute in the source actually included and instrumented because it falls in a different method (maybe even in a different type) in the compiled code.
