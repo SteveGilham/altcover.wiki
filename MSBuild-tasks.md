@@ -29,6 +29,7 @@ RecorderDirectory⸸
 WorkingDirectory
 Executable
 LcovReport
+Threshold
 
 CommandLine
 ```
