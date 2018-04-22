@@ -4,7 +4,7 @@ The full command line is
 
 or
 
-```AltCover Runner [/r[ecordingDirectory]=VALUE] [/w[orkingDirectory]=VALUE] [/x|executable=VALUE] [--collect] [/l[covReport]=VALUE] [/t[hreshold]=VALUE] [/?|h[elp]] [-- arguments]```
+```AltCover Runner [/r[ecordingDirectory]=VALUE] [/w[orkingDirectory]=VALUE] [/x|executable=VALUE] [--collect] [/l[covReport]=VALUE] [/t[hreshold]=VALUE] [/c[obertura]=VALUE] [/?|h[elp]] [-- arguments]```
 
 In detail
 
@@ -14,12 +14,12 @@ In detail
 *  -k, --key=VALUE            Optional, multiple: any other strong-name key to use
 *  --sn, --strongNameKey=VALUE Optional: The default strong naming key to apply to instrumented assemblies (default: None)
 *  -x, --xmlReport=VALUE      Optional: The output report template file (default: coverage.xml in the current directory)
-*  -f, --fileFilter=VALUE     Optional: source file name to exclude from instrumentation (may repeat)
-*  -s, --assemblyFilter=VALUE Optional: assembly name to exclude from instrumentation (may repeat)
-*  -e, --assemblyExcludeFilter=VALUE Optional: assembly which links other instrumented assemblies but for which internal details may be excluded (may repeat)
-*  -t, --typeFilter=VALUE     Optional: type name to exclude from instrumentation (may repeat)
-*  -m, --methodFilter=VALUE   Optional: method name to exclude from instrumentation (may repeat)
-*  -a, --attributeFilter=VALUE  Optional: attribute name to exclude from instrumentation (may repeat)
+*  -f, --fileFilter=VALUE     Optional, multiple: source file name to exclude from instrumentation
+*  -s, --assemblyFilter=VALUE Optional, multiple: assembly name to exclude from instrumentation
+*  -e, --assemblyExcludeFilter=VALUE Optional, multiple: assembly which links other instrumented assemblies but for which internal details may be excluded
+*  -t, --typeFilter=VALUE     Optional, multiple: type name to exclude from instrumentation
+*  -m, --methodFilter=VALUE   Optional, multiple: method name to exclude from instrumentation
+*  -a, --attributeFilter=VALUE Optional, multiple: attribute name to exclude from instrumentation
 *  -c, --callContext=VALUE    Optional, multiple: Tracking either times of visits in ticks or designated method calls
                                leading to the visits.
                                    A single digit 0-7 gives the number of
@@ -50,6 +50,7 @@ or
 *  --collect              Optional: Process previously saved raw coverage data, rather than launching a process.
 *  -l, --lcovReport=VALUE     Optional: File for lcov format version of the collected data
 *  -t, --threshold=VALUE  Optional: minimum acceptable coverage percentage (integer, 0 to 100).  If the coverage result is below threshold, the return code of the process is (threshold - actual) rounded up to the nearest integer.
+*  -c, --cobertura=VALUE      Optional: File for Cobertura format version of the collected data
 *  -?, --help, -h             Prints out the options.
 
 ## Modes of operation
