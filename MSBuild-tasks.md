@@ -30,6 +30,7 @@ WorkingDirectory
 Executable
 LcovReport
 Threshold
+Cobertura
 
 CommandLine
 ```
