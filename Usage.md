@@ -172,7 +172,7 @@ For testing in the Visual Studio environment, the explicit "Instrument now, test
 ```
 altcover --save --inplace -i $(OutputDir)
 ```
-to instrument the code where it will be launched by pressing F5; then execute whatever test cases required andn shut the site down through the system tray widget to achieve a graceful shutdown.  Then the coverage data can be collected via
+to instrument the code where it will be launched by pressing F5; then execute whatever test cases required and shut the site down through the system tray widget to achieve a graceful shutdown.  Then the coverage data can be collected via
 ```
 altcover runner --collect -r $(OutputDir)
 ```
