@@ -1,4 +1,4 @@
-For use cases, see [Use Cases](https://github.com/SteveGilham/altcover/wiki/Use-Cases) 
+For use cases, see [Use Cases](https://github.com/SteveGilham/altcover/wiki/Use-Cases)  
 For modes of operation, see [Modes of Operation](https://github.com/SteveGilham/altcover/wiki/Modes-of-Operation)
 
 The full command line is 
