@@ -70,7 +70,7 @@ or
 
 * Except where being driven by AltCover in "runner" mode, coverage statistics are written to the file nominated by the `x|xmlReport=` parameter as instrumented assemblies are unloaded from an executing AppDomain, even if this is days or weeks later.  In practice the instrumented assemblies should be deleted after the relevant testing has been run, and the report file will thus be freed up.
 
-#### -e vs -s : what gives?
+#### `-e` vs `-s` : what gives?
 
 In the case where you have Unit Tests => Code Under Test => Libraries, and the coverage of the unit tests is not of interest, then exclude those assemblies with `-e`, so their dependencies get rewritten, but their contents are not instrumented or added to the coverage file.  The stable libraries consumed by the code under test (and stable libraries for the unit test framework) should be marked as `-s` to be left untouched.
 
