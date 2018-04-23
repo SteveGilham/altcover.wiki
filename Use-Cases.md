@@ -1,8 +1,8 @@
 ### Contents
-* Unit tests (Framework or Mono)
-* Unit tests (.net core)
-* Windows Service
-* Web Application
+* [Unit tests (Framework or Mono)](https://github.com/SteveGilham/altcover/wiki/Use-Cases#use-case--unit-tests-framework-or-mono)
+* [Unit tests (.net core)](https://github.com/SteveGilham/altcover/wiki/Use-Cases#use-case--unit-tests-net-core)
+* [Windows Service](https://github.com/SteveGilham/altcover/wiki/Use-Cases#use-case--windows-service)
+* [Web Application](https://github.com/SteveGilham/altcover/wiki/Use-Cases#use-case--web-application)
 
 ## Use Case : Unit tests (Framework or Mono)
 
