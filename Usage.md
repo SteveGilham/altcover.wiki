@@ -73,3 +73,11 @@ or
 #### -e vs -s : what gives?
 
 In the case where you have Unit Tests => Code Under Test => Libraries, and the coverage of the unit tests is not of interest, then exclude those assemblies with `-e`, so their dependencies get rewritten, but their contents are not instrumented or added to the coverage file.  The stable libraries consumed by the code under test (and stable libraries for the unit test framework) should be marked as `-s` to be left untouched.
+
+#### `runner` mode : what gives?
+
+There are three stages to the coverage operation -- instrumenting the code, exercising it, then presenting the results.  Classic `altcover` does the first, and as part of the process, injects the result presentation code into the system under test, to be run when the test process exits (as an exit handler).
+
+This essentially doesn't work in .net core (the exit handler doesn't have enough time to work), so the `runner` mode was introduced to wrap the test processing, catching coverage data as it was generated, through a named pipe connection, and then doing the presentation work after the tests completed (release 1.5).  The named pipe implementation proved unreliable as a cross-platform mechanism, so a file-based mechanism was adopted instead (release 1.6) that does work reliably in all places.
+
+With the data being buffered to disk, rather than being stored entirely in memory in one or other process, the `--save` and `--collect` options were introduced (release 3.0) to do, respectively, the signalling to the system under test that it should dump live to an intermediate file, and the translation of the intermediate information into the final report, with the testing to be done at some point between.
