@@ -32,7 +32,7 @@ AltCover can be used in runner mode with services, by for example launching a sc
 
 Most of the notes for a Windows Service apply here for system/integration testing; the important part is that the IIS application must be gracefully shut down to flush the coverage to disk.  
 
-For testing in the Visual Studio environment, the explicit "Instrument now, test later, collect coverage after that" mode of operations is appropriate.  Begin with
+For testing in the Visual Studio environment, the explicit "[Instrument now, test later, collect coverage after that](https://github.com/SteveGilham/altcover/wiki/Modes-of-Operation#instrument-now-test-later-collect-coverage-after-that)" mode of operations is appropriate.  Begin with
 ```
 altcover --save --inplace -i $(OutputDir)
 ```
