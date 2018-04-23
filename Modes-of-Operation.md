@@ -1,12 +1,12 @@
 AltCover can be used in a variety of ways, from being almost like the original `NCover` or current `OpenCover`, where everything is done all in one, to a complete separation of the stages of instrumentation, testing and then reporting.
 
 ### Contents
-* Instrument and test now, classic mode
-* Instrument now, test later, classic mode
-* Instrument and test now, runner mode
-* Instrument in place and test now, runner mode
-* Instrument now, test later, runner mode
-* Instrument now, test later, collect coverage after that
+* [Instrument and test now, classic mode](https://github.com/SteveGilham/altcover/wiki/Modes-of-Operation#instrument-and-test-now-classic-mode)
+* [Instrument now, test later, classic mode](https://github.com/SteveGilham/altcover/wiki/Modes-of-Operation#instrument-now-test-later-classic-mode)
+* [Instrument and test now, runner mode](https://github.com/SteveGilham/altcover/wiki/Modes-of-Operation#instrument-and-test-now-runner-mode)
+* [Instrument in place and test now, runner mode](https://github.com/SteveGilham/altcover/wiki/Modes-of-Operation#instrument-in-place-and-test-now-runner-mode)
+* [Instrument now, test later, runner mode](https://github.com/SteveGilham/altcover/wiki/Modes-of-Operation#instrument-now-test-later-runner-mode)
+* [Instrument now, test later, collect coverage after that](https://github.com/SteveGilham/altcover/wiki/Modes-of-Operation#instrument-now-test-later-collect-coverage-after-that)
 
 In the following, when I say `altcover`, that will mean either `<path to>/AltCover.exe` or `dotnet <path to>/AltCover.dll` unless explicitly specified otherwise.  This is not an exhaustive list
 
