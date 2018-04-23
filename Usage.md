@@ -1,3 +1,6 @@
+For use cases, see [Use Cases](https://github.com/SteveGilham/altcover/wiki/Use-Cases)
+For modes of operation, see [Modes of Operation](https://github.com/SteveGilham/altcover/wiki/Modes-of-Operation)
+
 The full command line is 
 
 ```AltCover [/i[nputDirectory]=VALUE] [/o[utputDirectory]=VALUE] [/y|symbolDirectory=VALUE] [/sn|strongNameKey=VALUE] [/k[ey]=VALUE] [/x[mlReport]=VALUE] [/f[ileFilter]=VALUE] [/s|assemblyFilter=VALUE] [/e|assemblyExcludeFilter=VALUE] [/t|typeFilter=VALUE] [/m|methodFilter=VALUE] [/a|attributeFilter=VALUE] [/c[allContext]=VALUE] [--opencover] [--inplace] [--save] [/?|h[elp]] [-- command arguments]```
@@ -53,75 +56,6 @@ or
 *  -c, --cobertura=VALUE      Optional: File for Cobertura format version of the collected data
 *  -?, --help, -h             Prints out the options.
 
-## Modes of operation
-
-In the following, when I say `altcover`, that will mean either `<path to>/AltCover.exe` or `dotnet <path to>/AltCover.dll` unless explicitly specified otherwise.  This is not an exhaustive list
-
-### Instrument and test now, classic mode
-
-1. Run `altcover` to instrument your binaries, using any of the options up to and including `--opencover` with the test command line being specified after a `-- ` to execute the tests on the assemblies in the new location, and rely on the `ProcessExit` handler to write from memory into the XML file.
-
-This is closest in style to running with OpenCover or the old NCover, and is sufficient for moderately large coverage sets in the full .net framework, where the handler has a couple of seconds to work.
-
-Disadvantages
-* doesn't work well for `dotnet` because the exit handler has much less time to operate
-* doesn't work at all for `dotnet test` because the instrumented assemblies are somewhere else
-* only a subset of OpenCover format (sufficient for use with coveralls.io and ReportGenerator) is produced
-
-### Instrument now, test later, classic mode
-
-1. Run `altcover` to instrument your binaries, using any of the options up to and including `--opencover`
-2. Execute the tests on the assemblies in the new location, and rely on the `ProcessExit` handler to write from memory into the XML file.
-
-This is sufficient for moderately large coverage sets in the full .net framework, where the handler has a couple of seconds to work
-
-Disadvantages
-* doesn't work well for `dotnet` because the exit handler has much less time to operate
-* sort-of works for `dotnet test` because the instrumented assemblies can be copied back into place for testing as a separate manual step
-* only a subset of OpenCover format (sufficient for use with coveralls.io and ReportGenerator) is produced
-
-### Instrument and test now, runner mode
-
-1. Run `altcover` to instrument your binaries, using any of the options up to and including `--opencover`; then specify `altcover runner` after a `-- ` with the test command line being specified after yet another `-- ` to execute the tests on the assemblies in the new location.
-
-This is close in style to running with OpenCover or the old NCover, and will produce all the supported OpenCover format output
-
-Disadvantages
-* doesn't work at all for `dotnet test` because the instrumented assemblies are somewhere else
-* cumbersome command line
-
-### Instrument inplace and test now, runner mode
-
-1. Run `altcover` to instrument your binaries, using any of the options up to and including `--opencover` and `--inplace`; then specify `altcover runner` after a `-- ` with the test command line being specified after yet another `-- ` to execute the tests on the assemblies in the built location.
-
-This is close in style to running with OpenCover or the old NCover, and will produce all the supported OpenCover format output
-
-Disadvantages
-* your build artifacts are saved off, so many not be where your build pipeline wants them
-* cumbersome command line
-
-### Instrument now, test later, runner mode
-
-1. Run `altcover` to instrument your binaries, using any of the options up to and including `--opencover`
-3. Run `altcover runner` to generate the XML report with the test command arguments being specified after a `-- ` to execute the tests on the assemblies in the built location.
-
-With `--inplace` as part of step 1, this will work with `dotnet test`
-
-Disadvantages
-* With `--inplace` your build artifacts are saved off, so many not be where your build pipeline wants them
-
-### Instrument now, test later, collect coverage after that
-
-1. Run `altcover` to instrument your binaries, using any of the options up to and including `--opencover`, and `--save`
-2. Execute the tests on the assemblies in the new location.
-3. Run `altcover runner --collect -r <path to instrumented folder>` to generate the XML report
-
-This is the style of operation of coverlet; and with `--inplace` as part of step 1, this will work with `dotnet test` in exactly the same way.
-
-Disadvantages
-* multiple steps
-* With `--inplace` your build artifacts are saved off, so many not be where your build pipeline wants them
-
 ### Notes
 
 * The `--callContext` argument is only used with `--opencover`, otherwise it has no effect.  Tracked methods are recorded at instrumentation time, but call context information is only recorded in runner mode, including `runner --collect`, which allows for heavier processing after the process terminates than the `ProcessExit` handler.
@@ -139,40 +73,3 @@ Disadvantages
 #### -e vs -s : what gives?
 
 In the case where you have Unit Tests => Code Under Test => Libraries, and the coverage of the unit tests is not of interest, then exclude those assemblies with `-e`, so their dependencies get rewritten, but their contents are not instrumented or added to the coverage file.  The stable libraries consumed by the code under test (and stable libraries for the unit test framework) should be marked as `-s` to be left untouched.
-
-### Use Case : Unit tests (Framework or Mono)
-
-In the case of a single unit test assembly, then executing AltCover with `/i=<unit test output directory>` to pick up the tests and dependencies, with a strongname replacement `/sn=<my component key>` will usually be sufficient, as framework assemblies without symbols will be ignored.  The test execution can then happen in the context of the output directory.
-
-If there are symbol-bearing third-party assemblies (e.g. from NuGet packages such as `Mono.Options.Signed` as in this project), then those can be excluded with an extra `/s=<identifying substring of third party name>`
-
-### Use Case : Unit tests (.net core)
-
-Given the way that `dotnet`, and in particular, `dotnet test` works, there is a manual step (or some customization of the project) involved here. [See the wiki for various proven recipes.](https://github.com/SteveGilham/altcover/wiki/.net-core----practical-examples)
-
-**NOTE:** On old-fashioned .net framework, the process exit handling window of (~2s) is sufficient for processing significant bodies of code under test (several 10s of kloc); under `dotnet test` the window seems to be rather tighter (about 100ms, experimentally, about enough for 1kloc as of the current check-in).  The preferred way to perform coverage gathering for .net core, except for the smallest programs, is to run with AltCover in the runner mode.  By their nature, unit tests invoking significant frameworks are not small programs, even if the system under test is itself small.
-
-### Use Case : Windows Service
-
-The simplest case involves patching the service under test.  The service should be installed and working on the test machine, with the symbols co-located with the assemblies of interest.  Stop the service, run AltCover on the directory containing the service, swap that folder and the one with the AltCover output (ensuring that the coverage file is not moved in this operation and is writeable by the service), then restart the service and begin testing.
-
-When the test is complete, stop the service, swap the uninstrumented binaries back into place so that service operations won't continue to write to the coverage file, and use the coverage data as desired.
-
-See the instructions under `Demo/Service` for a worked example
-
-Alternatively, the binaries could be instrumented as a build step, and included, along with the coverage XML file and the `AltCover.Recorder.g.dll` helper, in an installer.  The coverage XML file would in that case need to be installed to the exact same file path as it was created in on the build machine. 
-
-AltCover can be used in runner mode with services, by for example launching a script to start the service, perform whatever tests and then stop the service.
-
-### Use Case : Web Application
-
-Most of the notes for a Windows Service apply here for system/integration testing; the important part is that the IIS application must be gracefully shut down to flush the coverage to disk.  
-
-For testing in the Visual Studio environment, the explicit "Instrument now, test later, collect coverage after that" mode of operations is appropriate.  Begin with
-```
-altcover --save --inplace -i $(OutputDir)
-```
-to instrument the code where it will be launched by pressing F5; then execute whatever test cases required and shut the site down through the system tray widget to achieve a graceful shutdown.  Then the coverage data can be collected via
-```
-altcover runner --collect -r $(OutputDir)
-```
