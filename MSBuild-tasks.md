@@ -31,6 +31,7 @@ Executable
 LcovReport
 Threshold
 Cobertura
+OutputFile
 
 CommandLine
 ```
