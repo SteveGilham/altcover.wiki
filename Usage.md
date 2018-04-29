@@ -7,7 +7,7 @@ The full command line is
 
 or
 
-```AltCover Runner [/r[ecordingDirectory]=VALUE] [/w[orkingDirectory]=VALUE] [/x|executable=VALUE] [--collect] [/l[covReport]=VALUE] [/t[hreshold]=VALUE] [/c[obertura]=VALUE] [/?|h[elp]] [-- arguments]```
+```AltCover Runner [/r[ecordingDirectory]=VALUE] [/w[orkingDirectory]=VALUE] [/x|executable=VALUE] [--collect] [/l[covReport]=VALUE] [/t[hreshold]=VALUE] [/c[obertura]=VALUE] [/o[utputFile]=VALUE] [/?|h[elp]] [-- arguments]```
 
 In detail
 
@@ -54,6 +54,7 @@ or
 *  -l, --lcovReport=VALUE     Optional: File for lcov format version of the collected data
 *  -t, --threshold=VALUE  Optional: minimum acceptable coverage percentage (integer, 0 to 100).  If the coverage result is below threshold, the return code of the process is (threshold - actual) rounded up to the nearest integer.
 *  -c, --cobertura=VALUE      Optional: File for Cobertura format version of the collected data
+*  -o, --outputFile=VALUE     Optional: write the recorded coverage to this file rather than overwriting the original report file.
 *  -?, --help, -h             Prints out the options.
 
 ### Notes
