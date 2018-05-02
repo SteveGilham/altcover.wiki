@@ -6,7 +6,7 @@ In `--save` (or the `Prepare` MSBuild task) mode, the instrumenting process also
 
 ## Pause/Resume
 
-From build `3.0.461-pre` (commit f94cb39b) AltCover supports controlling coverage collection to file by manual creation or deletion of the control file during the execution of the instrumented code.  If the file is not there, coverage goes to memory, but if it is created during execution, subsequent coverage is written to `*.<digits>.acv` files, as long as it is present, and stops when it is deleted.  So we can do
+From build `3.0.461-pre` (commit [f94cb39b](https://github.com/SteveGilham/altcover/commit/f94cb39bd1f2e7c405232de6c252185af80cd2e6)) AltCover supports controlling coverage collection to file by manual creation or deletion of the control file during the execution of the instrumented code.  If the file is not there, coverage goes to memory, but if it is created during execution, subsequent coverage is written to `*.<digits>.acv` files, as long as it is present, and stops when it is deleted.  So we can do
 
 * `--save` and delete the file mid-run -- captures start-up and until the file is deleted
 * without `--save` and create the file mid-run -- captures from file creation to the end
