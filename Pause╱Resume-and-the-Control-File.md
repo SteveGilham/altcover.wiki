@@ -18,4 +18,4 @@ While the recording is in paused state, the coverage data can be collected (`run
 
 ## Background
 
-The control file mechanism was used from the 1.6 releases on as a simple way of communicating one bit of information to the recorder -- whether to send coverage data to file or memory.  Since pausing or resuming just requires a toggle, the existing channel was extended to watch the file throughout the execution of the process, not just at the start.
+The control file mechanism was used from the 1.6 release on as a simple way of communicating one bit of information to the recorder -- whether to send coverage data to file or memory.  Since pausing or resuming just requires a toggle, the existing channel was extended to watch the file throughout the execution of the process, not just at the start.
