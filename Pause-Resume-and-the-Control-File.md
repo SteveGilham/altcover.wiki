@@ -2,7 +2,7 @@
 
 AltCover uses the file `<your coverage report>.acv` (so in the default case of that being `<working-directory>/coverage.xml` that would be `<working-directory>/coverage.xml.acv` to control the coverage recording process.  In `runner` mode, this file is created before launching the indicated process, and its presence tells the recorder to write the coverage to file or files of the form `<working-directory>/coverage.xml.<digits>.acv` which are then processed to fill in the report.
 
-In `--save` (or the `Prepare` MSBuild task) mode, the instrumenting process also creates the control file, so subsequent execution of the instrumented code will write to `*.<digits>.acv` files to be later processed by `runner --collect` (or `Collect` task).
+In `--save` (or the `Prepare` MSBuild task) mode, the instrumenting process also creates the control file, so subsequent execution of the instrumented code will write to `*.<digits>.acv` files to be later processed by `runner --collect` (or `Collect` task).  That step reads all the `*.<digits>.acv`, updates the XML report and then deletes all the `*.acv` files (coverage data and, if present, the control file too).
 
 ## Pause/Resume
 
@@ -13,6 +13,8 @@ From build `3.0.461-pre` (commit f94cb39b) AltCover supports controlling coverag
 * without `--save`, create and then delete the file mid-run -- captures some part of the execution
 
 and any other combination of on/off switching desired.
+
+While the recording is in paused state, the coverage data can be collected (`runner --collect`) to a report; in combination with the `--outputFile` option the report from this interval can be prepared, leaving the system in a clean state to switch on again after the the report is run.
 
 ## Background
 
