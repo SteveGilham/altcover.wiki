@@ -4,6 +4,7 @@ Get [the latest release from NuGet](https://www.nuget.org/packages/AltCover) by 
 
 Instead of `dotnet test` do (in the same directory)
 ```
+dotnet build
 dotnet <path to>/AltCover.dll -i=./bin/Debug/netcoreapp2.0 --inplace --save --opencover
 dotnet test --no-build
 dotnet <path to>/AltCover.dll runner --collect -r=./bin/Debug/netcoreapp2.0
@@ -16,12 +17,14 @@ The original binaries will be in `./__Saved` (the ones in `./bin/Debug/netcoreap
 
 Choose one or both of LCov or Cobertura like this
 ```
+dotnet build
 dotnet <path to>/AltCover.dll -i=./bin/Debug/netcoreapp2.0 --inplace --save --opencover
 dotnet test --no-build
 dotnet <path to>/AltCover.dll runner --collect -r=./bin/Debug/netcoreapp2.0 --cobertura=<path to file> --lcovReport=<path to file>
 ```
 or
 ```
+dotnet build
 dotnet <path to>/AltCover.dll -i=./bin/Debug/netcoreapp2.0 --inplace --save
 dotnet test --no-build
 dotnet <path to>/AltCover.dll runner --collect -r=./bin/Debug/netcoreapp2.0
