@@ -4,7 +4,7 @@ Instead of `dotnet test` do (in the same directory)
 ```
 dotnet <path to>/AltCover.dll -i=./bin/Debug/netcoreapp2.0 --inplace --save --opencover
 dotnet test --no-build
-dotnet <path to>/AltCover.dll runner -r=./bin/Debug/netcoreapp2.0
+dotnet <path to>/AltCover.dll runner --collect -r=./bin/Debug/netcoreapp2.0
 ```
 where `./bin/Debug/netcoreapp2.0` is the path to your binaries relative to the project (so if you're targeting a something other than netcoreapp2.0, amend to taste)
 
@@ -16,13 +16,13 @@ Choose one or both of LCov or Cobertura like this
 ```
 dotnet <path to>/AltCover.dll -i=./bin/Debug/netcoreapp2.0 --inplace --save --opencover
 dotnet test --no-build
-dotnet <path to>/AltCover.dll runner -r=./bin/Debug/netcoreapp2.0 --cobertura=<path to file> --lcovReport=<path to file>
+dotnet <path to>/AltCover.dll runner --collect -r=./bin/Debug/netcoreapp2.0 --cobertura=<path to file> --lcovReport=<path to file>
 ```
 or
 ```
 dotnet <path to>/AltCover.dll -i=./bin/Debug/netcoreapp2.0 --inplace --save
 dotnet test --no-build
-dotnet <path to>/AltCover.dll runner -r=./bin/Debug/netcoreapp2.0
+dotnet <path to>/AltCover.dll runner --collect -r=./bin/Debug/netcoreapp2.0
 ```
 for NCover format
 
