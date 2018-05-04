@@ -8,6 +8,7 @@ This is a non-exhaustive list of combinations
 * [Instrument in place and test now, runner mode](https://github.com/SteveGilham/altcover/wiki/Modes-of-Operation#instrument-in-place-and-test-now-runner-mode)
 * [Instrument now, test later, runner mode](https://github.com/SteveGilham/altcover/wiki/Modes-of-Operation#instrument-now-test-later-runner-mode)
 * [Instrument now, test later, collect coverage after that](https://github.com/SteveGilham/altcover/wiki/Modes-of-Operation#instrument-now-test-later-collect-coverage-after-that) -- most .net core friendly
+* [Instrument now, then gather coverage from a running application](https://github.com/SteveGilham/altcover/wiki/Pause%E2%95%B1Resume-and-the-Control-File) -- for web applications, services and the like
 
 In the following, when I say `altcover`, that will mean either `<path to>/AltCover.exe` or `dotnet <path to>/AltCover.dll` unless explicitly specified otherwise.
 
