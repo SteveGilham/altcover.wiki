@@ -2,12 +2,12 @@ AltCover can be used in a variety of ways, from being almost like the original `
 
 ### Contents
 This is a non-exhaustive list of combinations
-* [Instrument and test now, classic mode](https://github.com/SteveGilham/altcover/wiki/Modes-of-Operation#instrument-and-test-now-classic-mode)
+* [Instrument and test now, classic mode](https://github.com/SteveGilham/altcover/wiki/Modes-of-Operation#instrument-and-test-now-classic-mode) -- most "this is how I use OpenCover" for the full .net framework
 * [Instrument now, test later, classic mode](https://github.com/SteveGilham/altcover/wiki/Modes-of-Operation#instrument-now-test-later-classic-mode)
 * [Instrument and test now, runner mode](https://github.com/SteveGilham/altcover/wiki/Modes-of-Operation#instrument-and-test-now-runner-mode)
 * [Instrument in place and test now, runner mode](https://github.com/SteveGilham/altcover/wiki/Modes-of-Operation#instrument-in-place-and-test-now-runner-mode)
 * [Instrument now, test later, runner mode](https://github.com/SteveGilham/altcover/wiki/Modes-of-Operation#instrument-now-test-later-runner-mode)
-* [Instrument now, test later, collect coverage after that](https://github.com/SteveGilham/altcover/wiki/Modes-of-Operation#instrument-now-test-later-collect-coverage-after-that)
+* [Instrument now, test later, collect coverage after that](https://github.com/SteveGilham/altcover/wiki/Modes-of-Operation#instrument-now-test-later-collect-coverage-after-that) -- most .net core friendly
 
 In the following, when I say `altcover`, that will mean either `<path to>/AltCover.exe` or `dotnet <path to>/AltCover.dll` unless explicitly specified otherwise.  This is not an exhaustive list
 
