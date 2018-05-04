@@ -1,5 +1,7 @@
 # I really want coverage for my .net core unit test project right now
 
+Get [the latest release from NuGet](https://www.nuget.org/packages/AltCover) by your preferred mechanism (`NuGet`, `paket`, `dotnet add`, ...), and then...
+
 Instead of `dotnet test` do (in the same directory)
 ```
 dotnet <path to>/AltCover.dll -i=./bin/Debug/netcoreapp2.0 --inplace --save --opencover
