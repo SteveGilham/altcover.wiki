@@ -1,0 +1,33 @@
+# I really want coverage for my .net core unit test project right now
+
+Instead of `dotnet test` do (in the same directory)
+```
+dotnet <path to>/AltCover.dll -i=./bin/Debug/netcoreapp2.0 --inplace --save --opencover
+dotnet test --no-build
+dotnet <path to>/AltCover.dll runner -r=./bin/Debug/netcoreapp2.0
+```
+where `./bin/Debug/netcoreapp2.0` is the path to your binaries relative to the project (so if you're targeting a something other than netcoreapp2.0, amend to taste)
+
+The original binaries will be in `./__Saved` (the ones in `./bin/Debug/netcoreapp2.0` having bee), the OpenCover format output will be in `./coverage.xml`
+
+# I need a different output format
+
+Choose one or both of LCov or Cobertura like this
+```
+dotnet <path to>/AltCover.dll -i=./bin/Debug/netcoreapp2.0 --inplace --save --opencover
+dotnet test --no-build
+dotnet <path to>/AltCover.dll runner -r=./bin/Debug/netcoreapp2.0 --cobertura=<path to file> --lcovReport=<path to file>
+```
+or
+```
+dotnet <path to>/AltCover.dll -i=./bin/Debug/netcoreapp2.0 --inplace --save
+dotnet test --no-build
+dotnet <path to>/AltCover.dll runner -r=./bin/Debug/netcoreapp2.0
+```
+for NCover format
+
+# But what about ... ?
+
+You probably need to read [the full usage guide](https://github.com/SteveGilham/altcover/wiki/Usage).
+
+
