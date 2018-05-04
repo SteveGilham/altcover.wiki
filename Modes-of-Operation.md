@@ -1,6 +1,7 @@
 AltCover can be used in a variety of ways, from being almost like the original `NCover` or current `OpenCover`, where everything is done all in one, to a complete separation of the stages of instrumentation, testing and then reporting.
 
 ### Contents
+This is a non-exhaustive list of combinations
 * [Instrument and test now, classic mode](https://github.com/SteveGilham/altcover/wiki/Modes-of-Operation#instrument-and-test-now-classic-mode)
 * [Instrument now, test later, classic mode](https://github.com/SteveGilham/altcover/wiki/Modes-of-Operation#instrument-now-test-later-classic-mode)
 * [Instrument and test now, runner mode](https://github.com/SteveGilham/altcover/wiki/Modes-of-Operation#instrument-and-test-now-runner-mode)
