@@ -40,3 +40,5 @@ to instrument the code where it will be launched by pressing F5; then execute wh
 ```
 altcover runner --collect -r $(OutputDir)
 ```
+
+In deployment tests, the process remains the same, only with $(OutputDir) being replaced by the location of the deployed code.  In addition, coverage can be gathered without having to stop the server by use of the [pause and resume](https://github.com/SteveGilham/altcover/wiki/Pause%E2%95%B1Resume-and-the-Control-File) feature introduced in release 3.0.466
