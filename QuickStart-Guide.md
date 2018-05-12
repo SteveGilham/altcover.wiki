@@ -32,13 +32,13 @@ dotnet <path to>/AltCover.dll runner --collect -r=./bin/Debug/netcoreapp2.0
 for NCover format
 
 # I'm still using the full Framework on Windows or Mono on *nix
-
 ```
 MSBuild MySolution.sln
-<path to>/AltCover.exe -i=<Unit Test project $(OutputDir)> --inplace --save --opencover
-<run unit tests>
-<path to>/AltCover.exe runner --collect -r=<Unit Test project $(OutputDir)>
+cd <Unit Test project $(OutputDir)
+<path to>/AltCover.exe
+cd ./__Instrumented
 ```
+and run unit tests aginst the files there
 
 # But what about ... ?
 
