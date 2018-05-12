@@ -34,7 +34,7 @@ for NCover format
 # I'm still using the full Framework on Windows or Mono on *nix
 ```
 MSBuild MySolution.sln
-cd <Unit Test project $(OutputDir)
+cd <Unit Test project $(OutputDir)>
 <path to>/AltCover.exe
 cd ./__Instrumented
 ```
