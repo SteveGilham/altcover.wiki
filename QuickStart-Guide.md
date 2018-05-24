@@ -1,33 +1,24 @@
 # I really want coverage for my .net core unit test project right now
 
-Get [the latest release from NuGet](https://www.nuget.org/packages/AltCover) by your preferred mechanism (`NuGet`, `paket`, `dotnet add`, ...), and then...
-
-Instead of `dotnet test` do (in the same directory)
+Install into your test project 
 ```
-dotnet build
-dotnet <path to>/AltCover.dll -i=./bin/Debug/netcoreapp2.0 --inplace --save --opencover
-dotnet test --no-build
-dotnet <path to>/AltCover.dll runner --collect -r=./bin/Debug/netcoreapp2.0
+dotnet add package AltCover
 ```
-where `./bin/Debug/netcoreapp2.0` is the path to your binaries relative to the project (so if you're targeting a something other than netcoreapp2.0, amend to taste)
-
-The original binaries will be in `./__Saved` (the ones in `./bin/Debug/netcoreapp2.0` having bee), the OpenCover format output will be in `./coverage.xml`
+and run
+```
+dotnet test /p:AltCover=true
+```
+The OpenCover format output will be in file `coverage.xml` in the project directory
 
 # I need a different output format
 
 Choose one or both of LCov or Cobertura like this
 ```
-dotnet build
-dotnet <path to>/AltCover.dll -i=./bin/Debug/netcoreapp2.0 --inplace --save --opencover
-dotnet test --no-build
-dotnet <path to>/AltCover.dll runner --collect -r=./bin/Debug/netcoreapp2.0 --cobertura=<path to file> --lcovReport=<path to file>
+dotnet test /p:AltCover=true /p:Cobertura=<path to file> /p:LcovReport=<path to file>
 ```
 or
 ```
-dotnet build
-dotnet <path to>/AltCover.dll -i=./bin/Debug/netcoreapp2.0 --inplace --save
-dotnet test --no-build
-dotnet <path to>/AltCover.dll runner --collect -r=./bin/Debug/netcoreapp2.0
+dotnet test /p:AltCover=true /p:OpenCover=false
 ```
 for NCover format
 
@@ -38,7 +29,7 @@ cd <Unit Test project $(OutputDir)>
 <path to>/AltCover.exe
 cd ./__Instrumented
 ```
-and run unit tests aginst the files there
+and run unit tests against the files there
 
 # But what about ... ?
 
