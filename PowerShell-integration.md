@@ -38,7 +38,7 @@ SYNTAX
     ConvertTo-Cobertura [-XmlDocument] <xml> [[-OutputFile] <string>]  [<CommonParameters>]
 ```
 Takes either OpenCover or classic NCover format input as an `XmlDocument` (type `[xml]` in PowerShell terms), as an argument or from the object pipeline.
-Writes the Cobertura report to the object pipeline as an `[xml]`, and optionally to a file
+Writes the Cobertura report to the object pipeline as an `XDocument`, and optionally to a file
 
 ```
 NAME
