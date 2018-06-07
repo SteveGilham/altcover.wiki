@@ -96,8 +96,8 @@ ALIASES
 REMARKS
     None
 ```
-Takes either OpenCover format input as an `XmlDocument` (type `[xml]` in PowerShell terms), as an argument or from the object pipeline.
-Writes the classic NCover report to a file
+Takes OpenCover format input either as an `XmlDocument` (type `[xml]` in PowerShell terms) from the object pipeline or from a file.
+Writes the classic NCover format report to a file
 
 ```
 NAME
