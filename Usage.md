@@ -59,7 +59,7 @@ or
 *  -o, --outputFile=VALUE     Optional: write the recorded coverage to this file rather than overwriting the original report file.
 *  -?, --help, -h             Prints out the options.
 
-†  = Mono/.net Framework build only
+†  = Mono/.net Framework build only   
 ‡  = .net core builds only
 
 ### Notes
