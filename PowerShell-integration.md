@@ -20,7 +20,7 @@ SYNTAX
     <string[]>]  [<CommonParameters>]
 
     Invoke-AltCover [-CommandLine <string[]>] [-InputDirectory <string>] [-OutputDirectory <string>] [-SymbolDirectory
-    <string[]>] [-Key <string[]>] [-StrongNameKey <string>] [-XmlReport <string>] [-FileFilter <string[]>]
+    <string[]>] [-Dependency <string[]>‡] [-Key <string[]>†] [-StrongNameKey <string>†] [-XmlReport <string>] [-FileFilter <string[]>]
     [-AssemblyFilter <string[]>] [-AssemblyExcludeFilter <string[]>] [-TypeFilter <string[]>] [-MethodFilter
     <string[]>] [-AttributeFilter <string[]>] [-CallContext <string[]>] [-OpenCover] [-InPlace] [-Save]
     [<CommonParameters>]
@@ -33,6 +33,9 @@ ALIASES
 REMARKS
     None
 ```
+
+† = Mono/.net Framework build only
+‡ = .net core builds only  
 
 The arguments parallel the command-line executable; the main difference is that `-Runner` is a switch parameter that selects the runner-mode parameter set if present.
 
@@ -97,7 +100,7 @@ REMARKS
     None
 ```
 Takes OpenCover format input either as an `XmlDocument` (type `[xml]` in PowerShell terms) from the object pipeline or from a file.
-Writes the classic NCover format report to a file
+Writes the classic NCover format report to the pipeline as an `[xml]`, and, optionally, to a file.
 
 ```
 NAME
