@@ -3,6 +3,7 @@ Both the .net framework/mono and .net core releases publish MSBuld tasks from th
 InputDirectory
 OutputDirectory
 SymbolDirectories†
+Dependencies†*
 Keys†⁋
 StrongNameKey⁋
 XmlReport
@@ -22,6 +23,7 @@ where these parameters are all optional strings (default empty) except as noted
 † = optional array of strings, default empty  
 ‡ = Boolean, default `true`  
 ⁋ = Mono/.net Framework build only  
+* =  .net core builds only
 
 and
 ```
