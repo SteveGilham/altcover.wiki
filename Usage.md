@@ -1,6 +1,7 @@
-For use cases, see [Use Cases](https://github.com/SteveGilham/altcover/wiki/Use-Cases)  
-For modes of operation, see [Modes of Operation](https://github.com/SteveGilham/altcover/wiki/Modes-of-Operation)  
-For driving AltCover from MSBuild, see [MSBuild Tasks](https://github.com/SteveGilham/altcover/wiki/MSBuild-tasks)
+For use cases, see [Use Cases](https://github.com/SteveGilham/altcover/wiki/Use-Cases).  
+For modes of operation, see [Modes of Operation](https://github.com/SteveGilham/altcover/wiki/Modes-of-Operation).  
+For driving AltCover from MSBuild, see [MSBuild Tasks](https://github.com/SteveGilham/altcover/wiki/MSBuild-tasks).  
+For driving AltCover and associated tools with Windows PowerShell or PowerShell Core, see [PowerShell integration](https://github.com/SteveGilham/altcover/wiki/PowerShell-integration).  
 
 The full command line is 
 
