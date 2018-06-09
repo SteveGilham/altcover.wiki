@@ -29,6 +29,7 @@ And if you want more control over what happens to the files, then is is still po
 * `/p:AltCoverLcovReport=`"path to lcov format result"
 * `/p:AltCoverCobertura=`"path to cobertura format result"
 * `/p:AltCoverThreshold=`"percentage statement coverage required"
+* `/p:AltCoverDependencyList=`"pipe '|' separated list of paths"
 
 ## Example
 ```
