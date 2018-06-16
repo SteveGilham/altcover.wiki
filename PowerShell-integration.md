@@ -2,12 +2,18 @@ Use `Import-Module` either by specific path, or add the appropriate directory to
 
 ## Windows Powershell (5.x, powershell.exe)
 ```
-Import-Module path/to/tools/net45/AltCover.PowerShell.dll
+Import-Module path/to/packges/altcover/<version>/tools/net45/AltCover.PowerShell.dll
 ```
 ## PowerShell Core (6.x, pwsh/pwsh.exe)
 ```
-Import-Module path/to/tools/netcoreapp2.0/AltCover.PowerShell.dll
+Import-Module path/to/altcover/<version>/tools/netcoreapp2.0/AltCover.PowerShell.dll
 ```
+e.g.
+```
+Import-Module  $env:USERPROFILE/.nuget/packages/altcover/<version>/tools/netcoreapp2.0/AltCover.PowerShell.dll
+```
+or `$env:HOME` for non-Windows platforms.
+
 ## Cmdlets
 
 ```
@@ -101,6 +107,44 @@ REMARKS
 ```
 Takes OpenCover format input either as an `XmlDocument` (type `[xml]` in PowerShell terms) from the object pipeline or from a file.
 Writes the classic NCover format report to the pipeline as an `[xml]`, and, optionally, to a file.
+```
+NAME
+    ConvertFrom-NCover
+
+SYNTAX
+    ConvertFrom-NCover [-XmlDocument] <IXPathNavigable> [-Assembly] <string[]> [[-OutputFile] <string>]
+    [<CommonParameters>]
+
+    ConvertFrom-NCover [-InputFile] <string> [-Assembly] <string[]> [[-OutputFile] <string>]  [<CommonParameters>]
+
+
+ALIASES
+    None
+
+
+REMARKS
+    None
+```
+Takes classic NCover format input either as an `XmlDocument` (type `[xml]` in PowerShell terms) from the object pipeline or from a file.
+Writes the OpenCover format report to the pipeline as an `[xml]`, and, optionally, to a file.  The report will contain data for the assemblies listed as the `-Assembly` argument and that are in the NCover input.
+```
+NAME
+    ConvertTo-BarChart
+
+SYNTAX
+    ConvertTo-BarChart [-XmlDocument] <IXPathNavigable> [[-OutputFile] <string>]  [<CommonParameters>]
+
+    ConvertTo-BarChart [-InputFile] <string> [[-OutputFile] <string>]  [<CommonParameters>]
+
+
+ALIASES
+    None
+
+
+REMARKS
+    None
+```
+Generates an HTML report, based on the old NCover 1.5.8 XSLT, for both NCover and OpenCover coverage format data.  The input is as a file name or an `[xml]` from the pipeline, the output is to the pipeline as an `[xml]`, and, optionally, to a file. 
 
 ```
 NAME
