@@ -15,7 +15,7 @@ Import-Module  $env:USERPROFILE/.nuget/packages/altcover/<version>/tools/netcore
 or `$env:HOME` for non-Windows platforms.
 
 ## Cmdlets
-
+###    Invoke-AltCover
 ```
 NAME
     Invoke-AltCover
@@ -47,8 +47,8 @@ The arguments parallel the command-line executable; the main difference is that 
 
 The "working directory" used where mentioned in the parameter descriptions is the current set location in PowerShell, **_not_** the underlying current directory.
 
+###    ConvertTo-Cobertura
 ```
-
 NAME
     ConvertTo-Cobertura
 
@@ -67,7 +67,7 @@ REMARKS
 ```
 Takes either OpenCover or classic NCover format input as an `XmlDocument` (type `[xml]` in PowerShell terms), as an argument or from the object pipeline.
 Writes the Cobertura report to the object pipeline as an `XDocument`, and optionally to a file
-
+###    ConvertTo-Lcov
 ```
 NAME
     ConvertTo-Lcov
@@ -87,7 +87,7 @@ REMARKS
 ```
 Takes either OpenCover or classic NCover format input as an `XmlDocument` (type `[xml]` in PowerShell terms), as an argument or from the object pipeline.
 Writes the Lcov report to a file
-
+###    ConvertTo-NCover
 ```
 NAME
     ConvertTo-NCover
@@ -107,6 +107,7 @@ REMARKS
 ```
 Takes OpenCover format input either as an `XmlDocument` (type `[xml]` in PowerShell terms) from the object pipeline or from a file.
 Writes the classic NCover format report to the pipeline as an `[xml]`, and, optionally, to a file.
+###    ConvertFrom-NCover
 ```
 NAME
     ConvertFrom-NCover
@@ -127,6 +128,7 @@ REMARKS
 ```
 Takes classic NCover format input either as an `XmlDocument` (type `[xml]` in PowerShell terms) from the object pipeline or from a file.
 Writes the OpenCover format report to the pipeline as an `[xml]`, and, optionally, to a file.  The report will contain data for the assemblies listed as the `-Assembly` argument and that are in the NCover input.
+###    ConvertTo-BarChart
 ```
 NAME
     ConvertTo-BarChart
@@ -145,7 +147,7 @@ REMARKS
     None
 ```
 Generates an HTML report, based on the old NCover 1.5.8 XSLT, for both NCover and OpenCover coverage format data.  The input is as a file name or an `[xml]` from the pipeline, the output is to the pipeline as an `[xml]`, and, optionally, to a file. 
-
+###    ConvertTo-XDocument
 ```
 NAME
     ConvertTo-XDocument
@@ -162,7 +164,7 @@ REMARKS
     None
 ```
 Takes an `[xml]` in and puts an `XDocument` to the object pipeline
-
+###    ConvertTo-XmlDocument
 ```
 NAME
     ConvertTo-XmlDocument
