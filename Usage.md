@@ -12,6 +12,12 @@ or
 
 ```AltCover Runner [/r[ecordingDirectory]=VALUE] [/w[orkingDirectory]=VALUE] [/x|executable=VALUE] [--collect] [/l[covReport]=VALUE] [/t[hreshold]=VALUE] [/c[obertura]=VALUE] [/o[utputFile]=VALUE] [/?|h[elp]] [-- arguments]```
 
+or
+
+```
+AltCover ipmo
+```
+
 In detail
 
 *  -i, --inputDirectory=VALUE Optional: The folder containing assemblies to instrument (default: current directory)
@@ -61,6 +67,10 @@ or
 *  -o, --outputFile=VALUE     Optional: write the recorded coverage to this file rather than overwriting the original report file.
 *  -?, --help, -h             Prints out the options.
 
+or
+
+*   ipmo                       Prints out the PowerShell script to import the associated PowerShell module
+
 †  = Mono/.net Framework build only   
 ‡  = .net core builds only
 
@@ -77,6 +87,8 @@ or
 * Filter values are semi-colon separated regular expressions, applied by type in the order as they are defined in the command line; any item whose name matches the expression will be excluded from the coverage reporting.  In the simplest case, with no special regex items, this means that a name containing the filter item as a sub-string will be excluded.
 
 * Except where being driven by AltCover in "runner" mode, coverage statistics are written to the file nominated by the `x|xmlReport=` parameter as instrumented assemblies are unloaded from an executing AppDomain, even if this is days or weeks later.  In practice the instrumented assemblies should be deleted after the relevant testing has been run, and the report file will thus be freed up.
+
+* `ipmo` will print a string on Mono/non-Windows, but Windows PowerShell won't be there to make use of it.
 
 #### `-e` vs `-s` : what gives?
 
