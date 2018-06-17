@@ -30,6 +30,7 @@ And if you want more control over what happens to the files, then is is still po
 * `/p:AltCoverCobertura=`"path to cobertura format result"
 * `/p:AltCoverThreshold=`"percentage statement coverage required"
 * `/p:AltCoverDependencyList=`"pipe '|' separated list of paths"
+* `/p:AltCoverIpmo=true` to emit the `Import-Module` command needed to register the `pwsh` support
 
 ## Example
 ```
