@@ -1,18 +1,4 @@
-Use `Import-Module` either by specific path, or add the appropriate directory to your `PSModulePath` and do a simple `ipmo`
-
-## Windows Powershell (5.x, powershell.exe)
-```
-Import-Module path/to/packges/altcover/<version>/tools/net45/AltCover.PowerShell.dll
-```
-## PowerShell Core (6.x, pwsh/pwsh.exe)
-```
-Import-Module path/to/altcover/<version>/tools/netcoreapp2.0/AltCover.PowerShell.dll
-```
-e.g.
-```
-Import-Module  $env:USERPROFILE/.nuget/packages/altcover/<version>/tools/netcoreapp2.0/AltCover.PowerShell.dll
-```
-or `$env:HOME` for non-Windows platforms.
+Use `Import-Module` either by specific path using the command given by `AltCover ipmo`, or add the appropriate directory to your `PSModulePath` and do a simple import
 
 ## Cmdlets
 ###    Invoke-AltCover
@@ -40,8 +26,8 @@ REMARKS
     None
 ```
 
-† = Mono/.net Framework build only
-‡ = .net core builds only  
+† = .net Framework build/Windows PowerShell only
+‡ = .net core/`pwsh` builds only  
 
 The arguments parallel the command-line executable; the main difference is that `-Runner` is a switch parameter that selects the runner-mode parameter set if present.
 
