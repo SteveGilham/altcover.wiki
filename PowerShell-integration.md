@@ -33,7 +33,7 @@ REMARKS
     None
 ```
 
-† = .net Framework build/Windows PowerShell only
+† = .net Framework build/Windows PowerShell only  
 ‡ = .net core/`pwsh` builds only  
 
 The arguments parallel the command-line executable; the main difference is that `-Runner` is a switch parameter that selects the runner-mode parameter set if present.
