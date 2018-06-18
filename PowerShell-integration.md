@@ -1,4 +1,4 @@
-Use `Import-Module` either by specific path using the command given by `AltCover.exe ipmo` (or `dotnet AltCover.dll ipmo` or `dotnet altcover ipmo` or `altcover ipmo`), or add the appropriate directory to your `PSModulePath` and do a simple import
+Use `Import-Module` either by specific path using the command given by `AltCover.exe ipmo` (or `dotnet AltCover.dll ipmo` or `dotnet altcover ipmo` or `altcover ipmo`), or add the appropriate directory to your `PSModulePath` and do a simple import.
 
 The string output from `AltCover ipmo` is intended for convenient cutting and pasting; it can be used in a script like
 ```
