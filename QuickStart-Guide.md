@@ -10,7 +10,7 @@ dotnet test /p:AltCover=true
 ```
 The OpenCover format output will be in file `coverage.xml` in the project directory
 
-# I'm now getting `AltCover.targets(##,#): error : Failed to resolve assembly` or `AltCover.targets(##,#): warning : Resolved assembly reference`
+## I'm now getting `AltCover.targets(##,#): error : Failed to resolve assembly` or `AltCover.targets(##,#): warning : Resolved assembly reference`
 
 The instrumentation process needs to find one of the dependencies to do its work.  In the latter case, the assembly was found in the default user-level NuGet cache location; in the former, either the AltCover build is too old, the assembly isn't in the default NuGet cache location, or the wrong version was found.
 
