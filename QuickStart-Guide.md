@@ -14,13 +14,13 @@ The OpenCover format output will be in file `coverage.xml` in the project direct
 
 The instrumentation process needs to find one of the dependencies to do its work.  In the latter case, the assembly was found in the default user-level NuGet cache location; in the former, either the AltCover build is too old, the assembly isn't in the default NuGet cache location, or the wrong version was found.
 
-Adding
+Running 
 ```
-<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+dotnet test /p:AltCover="true" /p:CopyLocalLockFileAssemblies="true"
 ```
 may resolve the issue.  
 
-If this doesn't work, or interferes with your downstream process, update to the latest AltCover build and use the [`/p:AltCoverDependencyList=` parameter](https://github.com/SteveGilham/altcover/wiki/%60dotnet-test%60-integration) to point to the assembly in question
+If this doesn't work, or doing the equivalent of a `dotnet publish` into the binaries folder interferes with your downstream process, update to the latest AltCover build and use the [`/p:AltCoverDependencyList=` parameter](https://github.com/SteveGilham/altcover/wiki/%60dotnet-test%60-integration) instead to point to the assembly in question.
 
 # I need a different output format
 
