@@ -20,7 +20,7 @@ dotnet test /p:AltCover="true" /p:CopyLocalLockFileAssemblies="true"
 ```
 may resolve the issue.  
 
-If this doesn't work, or doing the equivalent of a `dotnet publish` into the binaries folder interferes with your downstream process, update to the latest (or at least >= v3.5.530) AltCover build and use the [`/p:AltCoverDependencyList=` parameter](https://github.com/SteveGilham/altcover/wiki/%60dotnet-test%60-integration) instead to point to the assembly in question.
+If this doesn't work, or doing the equivalent of a `dotnet publish` into the binaries folder interferes with your downstream process, update to the latest (or at least >= v3.5.530) AltCover build and use the [`/p:AltCoverDependencyList=` parameter](https://github.com/SteveGilham/altcover/wiki/%60dotnet-test%60-integration) instead to point to the assembly or assemblies in question.
 
 # I need a different output format
 
