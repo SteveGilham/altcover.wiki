@@ -32,7 +32,7 @@ And if you want more control over what happens to the files, then is is still po
 * `/p:AltCoverDependencyList=`"pipe '|' separated list of paths"
 * `/p:AltCoverIpmo=true` to emit the `Import-Module` command needed to register the `pwsh` support
 
-As MSBuild informational output is suppressed by default with `dotnet test`, the `-v n` option is needed to show the progress and summary information for the process if this is desired.
+**Note**: As MSBuild informational output is suppressed by default with `dotnet test`, and log verbosity has no fine-grained control, the `-v n` (`--verbosity normal`) option is needed to show the progress and summary information for the instrumentation and collection process if this is desired.
 
 ## Example
 ```
