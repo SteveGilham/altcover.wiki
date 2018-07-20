@@ -32,6 +32,8 @@ And if you want more control over what happens to the files, then is is still po
 * `/p:AltCoverDependencyList=`"pipe '|' separated list of paths"
 * `/p:AltCoverIpmo=true` to emit the `Import-Module` command needed to register the `pwsh` support
 
+As MSBuild informational output is suppressed by default with `dotnet test`, the `-v n` option is needed to show the progress and summary information for the process if this is desired.
+
 ## Example
 ```
 dotnet test /p:AltCover=true /p:AltCoverXmlreport=".\altcover.xml" /p:AltCoverAssemblyFilter=NUnit
