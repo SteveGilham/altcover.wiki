@@ -40,6 +40,8 @@ The arguments parallel the command-line executable; the main difference is that 
 
 The "working directory" used where mentioned in the parameter descriptions is the current set location in PowerShell, **_not_** the underlying current directory.
 
+As Powershell informational output is suppressed by default in PowerShell 5+, the `-InformationAction Continue` option is needed to show the progress and summary information for the process if this is desired.
+
 ###    ConvertTo-Cobertura
 ```
 NAME
