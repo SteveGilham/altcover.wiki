@@ -20,13 +20,17 @@ CallContext†
 OpenCover‡
 InPlace‡
 Save‡
+Single⁑ 
+LineCover⁑ 
+BranchCover⁑ 
 CommandLine
 ```
 where these parameters are all optional strings (default empty) except as noted  
 † = optional array of strings, default empty  
 ‡ = Boolean, default `true`  
 ⁋ = Mono/.net Framework build only  
-* =  .net core builds only
+* =  .net core builds only  
+⁑ = Boolean, default `false`
 
 ## Task `AltCover.Collect`
 This is `runner` mode with `--collect` as default.  Associated parameters are
@@ -46,6 +50,9 @@ with all these parameters being optional strings (default empty) except as noted
 
 ## Task `AltCover.PowerShell`
 This is the `ipmo` option and takes no parameters
+
+## Task `AltCover.GetVersion`
+This is the `version` option and takes no parameters
 
 ## General
 The task parameters match the command line arguments in name and function, except that `SymbolDirectories` is pluralised, and `CommandLine` is everything after a `--` as one single string.  If `AltCover.Collect`'s `Executable` parameter is set, that switches the virtual `--collect` flag off.
