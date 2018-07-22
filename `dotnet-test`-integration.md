@@ -30,7 +30,11 @@ And if you want more control over what happens to the files, then is is still po
 * `/p:AltCoverCobertura=`"path to cobertura format result"
 * `/p:AltCoverThreshold=`"percentage statement coverage required"
 * `/p:AltCoverDependencyList=`"pipe '|' separated list of paths"
+* `/p:AltCoverSingle="true|false"` - set "true" to record only the first visit to each point
+* `/p:AltCoverLineCover="true|false"` - set "true" to record only line coverage in OpenCover format
+* `/p:AltCoverBranchCover="true|false"` - set "true" to record only branch coverage in OpenCover format
 * `/p:AltCoverIpmo=true` to emit the `Import-Module` command needed to register the `pwsh` support
+* `/p:AltCoverGetVersion=true` to emit the current AltCover version
 
 **Note**: As MSBuild informational output is suppressed by default with `dotnet test`, and log verbosity has no fine-grained control, the `-v n` (`--verbosity normal`) option is needed to show the progress and summary information for the instrumentation and collection process if this is desired.
 
