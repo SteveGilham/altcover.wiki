@@ -64,7 +64,7 @@ In detail
 * --branchcover          Optional: Do not record line coverage.  Implies,
                                and is compatible with, the --opencover option.  
                                    Incompatible with --linecover.
-  -?, --help, -h             Prints out the options.
+*  -?, --help, -h             Prints out the options.
 
 or
 
