@@ -24,7 +24,7 @@ SYNTAX
     <string[]>] [-CallContext <string[]>] [-OpenCover] [-InPlace] [-Save] [-Single] [-LineCover] [-BranchCover]
     [<CommonParameters>]
 
-    Invoke-AltCover [-Version] [-CommandLine <string[]>]  [<CommonParameters>]
+    Invoke-AltCover [-Version] [<CommonParameters>]
 
 ALIASES
     None
