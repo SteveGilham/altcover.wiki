@@ -6,16 +6,16 @@ For driving AltCover and associated tools with Windows PowerShell or PowerShell 
 
 The full command line is 
 
-```AltCover [/i[nputDirectory]=VALUE] [/o[utputDirectory]=VALUE] [/y|symbolDirectory=VALUE]  [/d[ependency]=VALUE‡] [/sn|strongNameKey=VALUE†] [/k[ey]=VALUE†] [/x[mlReport]=VALUE] [/f[ileFilter]=VALUE] [/s|assemblyFilter=VALUE] [/e|assemblyExcludeFilter=VALUE] [/t|typeFilter=VALUE] [/m|methodFilter=VALUE] [/a|attributeFilter=VALUE] [/c[allContext]=VALUE] [--opencover] [--inplace] [--save] [/?|h[elp]] [-- command arguments]```
-
+```AltCover [/i[nputDirectory]=VALUE] [/o[utputDirectory]=VALUE] [/y|symbolDirectory=VALUE] [/d[ependency]=VALUE] [/sn|strongNameKey=VALUE] [/k[ey]=VALUE] [/x[mlReport]=VALUE] [/f[ileFilter]=VALUE] [/s|assemblyFilter=VALUE] [/t|typeFilter=VALUE] [/m|methodFilter=VALUE] [/a|attributeFilter=VALUE] [/c[allContext]=VALUE] [--opencover] [--inplace] [--save] [--single] [--linecover|branchcover] [/?|h[elp]] [-- ] [...]```
 or
-
-```AltCover Runner [/r[ecordingDirectory]=VALUE] [/w[orkingDirectory]=VALUE] [/x|executable=VALUE] [--collect] [/l[covReport]=VALUE] [/t[hreshold]=VALUE] [/c[obertura]=VALUE] [/o[utputFile]=VALUE] [/?|h[elp]] [-- arguments]```
-
+```AltCover Runner [/r[ecordingDirectory]=VALUE] [/w[orkingDirectory]=VALUE] [/x|executable=VALUE] [--collect] [/l[covReport]=VALUE] [/t[hreshold]=VALUE] [/c[obertura]=VALUE] [/o[utputFile]=VALUE] [/?|h[elp]] [-- ] [...]```
 or
-
 ```
 AltCover ipmo
+```
+or
+```
+AltCover version
 ```
 
 In detail
@@ -48,9 +48,19 @@ In detail
                                    Other strings are interpreted as method
                                names (fully qualified if the string contains
                                any "." characters).
+                                   Incompatible with --single
 * --opencover            Optional: Generate the report in OpenCover format
 * --inplace              Optional: Instrument the inputDirectory, rather than the outputDirectory (e.g. for dotnet test)
 * --save                 Optional: Write raw coverage data to file for later processing
+* --single               Optional: only record the first hit at any
+                               location.
+                                   Incompatible with --callContext.
+* --linecover            Optional: Do not record branch coverage.  Implies,
+                               and is compatible with, the --opencover option.
+                                   Incompatible with --branchcover.
+* --branchcover          Optional: Do not record line coverage.  Implies,
+                               and is compatible with, the --opencover option.
+                                   Incompatible with --linecover.
   -?, --help, -h             Prints out the options.
 
 or
@@ -70,6 +80,10 @@ or
 or
 
 *   ipmo                       Prints out the PowerShell script to import the associated PowerShell module
+
+or
+
+*   version                    Prints out the AltCover build version
 
 †  = Mono/.net Framework build only   
 ‡  = .net core builds only
