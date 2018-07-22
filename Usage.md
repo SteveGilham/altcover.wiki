@@ -37,32 +37,32 @@ In detail
 *  -m, --methodFilter=VALUE   Optional, multiple: method name to exclude from instrumentation
 *  -a, --attributeFilter=VALUE Optional, multiple: attribute name to exclude from instrumentation
 *  -c, --callContext=VALUE    Optional, multiple: Tracking either times of visits in ticks or designated method calls
-                               leading to the visits.
+                               leading to the visits.  
                                    A single digit 0-7 gives the number of
                                decimal places of seconds to report; everything
                                else is at the mercy of the system clock
-                               information available through DateTime.UtcNow
+                               information available through DateTime.UtcNow  
                                    A string in brackets "[]" is interpreted as
                                an attribute type name (the trailing "Attribute"
                                is optional), so [Test] or [TestAttribute] will
                                match; if the name contains one or more ".",
                                then it will be matched against the full name of
-                               the attribute type.
+                               the attribute type.  
                                    Other strings are interpreted as method
                                names (fully qualified if the string contains
-                               any "." characters).
-                                   Incompatible with --single
+                               any "." characters).  
+                                   Incompatible with --single  
 * --opencover            Optional: Generate the report in OpenCover format
 * --inplace              Optional: Instrument the inputDirectory, rather than the outputDirectory (e.g. for dotnet test)
 * --save                 Optional: Write raw coverage data to file for later processing
 * --single               Optional: only record the first hit at any
-                               location.
+                               location.  
                                    Incompatible with --callContext.
 * --linecover            Optional: Do not record branch coverage.  Implies,
-                               and is compatible with, the --opencover option.
+                               and is compatible with, the --opencover option.  
                                    Incompatible with --branchcover.
 * --branchcover          Optional: Do not record line coverage.  Implies,
-                               and is compatible with, the --opencover option.
+                               and is compatible with, the --opencover option.  
                                    Incompatible with --linecover.
   -?, --help, -h             Prints out the options.
 
