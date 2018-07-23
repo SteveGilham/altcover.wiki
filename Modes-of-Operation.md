@@ -14,7 +14,7 @@ In the following, when I say `altcover`, that will mean either `<path to>/AltCov
 
 ### Instrument and test now, classic mode
 
-1. Run `altcover` to instrument your binaries, using any of the options up to and including `--opencover` with the test command line being specified after a `-- ` to execute the tests on the assemblies in the new location, and rely on the `ProcessExit` handler to write from memory into the XML file.
+1. Run `altcover` to instrument your binaries, using any of the options up to and including `--opencover`, with the test command line being specified after a `-- ` to execute the tests on the assemblies in the new location, and rely on the `ProcessExit` handler to write from memory into the XML file.
 
 This is closest in style to running with OpenCover or the old NCover, and is sufficient for moderately large coverage sets in the full .net framework, where the handler has a couple of seconds to work.
 
@@ -37,7 +37,7 @@ Disadvantages
 
 ### Instrument and test now, runner mode
 
-1. Run `altcover` to instrument your binaries, using any of the options up to and including `--opencover`; then specify `altcover runner` after a `-- ` with the test command line being specified after yet another `-- ` to execute the tests on the assemblies in the new location.
+1. Run `altcover` to instrument your binaries, using any of the options up to and including `--opencover`, plus any of `[--single]` `[--linecover|branchcover]`; then specify `altcover runner` after a `-- ` with the test command line being specified after yet another `-- ` to execute the tests on the assemblies in the new location.
 
 This is close in style to running with OpenCover or the old NCover, and will produce all the supported OpenCover format output
 
@@ -47,7 +47,7 @@ Disadvantages
 
 ### Instrument in place and test now, runner mode
 
-1. Run `altcover` to instrument your binaries, using any of the options up to and including `--opencover` and `--inplace`; then specify `altcover runner` after a `-- ` with the test command line being specified after yet another `-- ` to execute the tests on the assemblies in the built location.
+1. Run `altcover` to instrument your binaries, using any of the options up to and including `--opencover`, plus any of `[--single]` `[--linecover|branchcover]`, also specifying `--inplace`; then specify `altcover runner` after a `-- ` with the test command line being specified after yet another `-- ` to execute the tests on the assemblies in the built location.
 
 This is close in style to running with OpenCover or the old NCover, and will produce all the supported OpenCover format output
 
@@ -57,7 +57,7 @@ Disadvantages
 
 ### Instrument now, test later, runner mode
 
-1. Run `altcover` to instrument your binaries, using any of the options up to and including `--opencover`
+1. Run `altcover` to instrument your binaries, using any of the options up to and including `--opencover`, plus any of `[--single]` `[--linecover|branchcover]`
 3. Run `altcover runner` to generate the XML report with the test command arguments being specified after a `-- ` to execute the tests on the assemblies in the built location.
 
 With `--inplace` as part of step 1, this will work with `dotnet test`
@@ -67,7 +67,7 @@ Disadvantages
 
 ### Instrument now, test later, collect coverage after that
 
-1. Run `altcover` to instrument your binaries, using any of the options up to and including `--opencover`, and `--save`
+1. Run `altcover` to instrument your binaries, using any of the options up to and including `--opencover`, plus any of `[--single]` `[--linecover|branchcover]`, also specifying `--save`
 2. Execute the tests on the assemblies in the new location.
 3. Run `altcover runner --collect -r <path to instrumented folder>` to generate the XML report
 
