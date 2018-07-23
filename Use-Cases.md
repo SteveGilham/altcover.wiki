@@ -12,9 +12,9 @@ If there are symbol-bearing third-party assemblies (e.g. from NuGet packages suc
 
 ## Use Case : Unit tests (.net core)
 
-Given the way that `dotnet`, and in particular, `dotnet test` works, there is a manual step (or some customization of the project) involved here. [See the wiki for various proven recipes.](https://github.com/SteveGilham/altcover/wiki/.net-core----practical-examples)
+The simplest approach is the `dotnet test` integration.  
 
-**NOTE:** On old-fashioned .net framework, the process exit handling window of (~2s) is sufficient for processing significant bodies of code under test (several 10s of kloc); under `dotnet test` the window seems to be rather tighter (about 100ms, experimentally, about enough for 1kloc as of the current check-in).  The preferred way to perform coverage gathering for .net core, except for the smallest programs, is to run with AltCover in the runner mode.  By their nature, unit tests invoking significant frameworks are not small programs, even if the system under test is itself small.
+If more customisation is required, then any of the `dotnet` focussed [Examples of Use](https://github.com/SteveGilham/altcover/wiki/Examples-of-use) indicate how this can be achieved.
 
 ## Use Case : Windows Service
 
