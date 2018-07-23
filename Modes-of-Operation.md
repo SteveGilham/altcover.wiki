@@ -14,7 +14,7 @@ In the following, when I say `altcover`, that will mean either `<path to>/AltCov
 
 ### Instrument and test now, classic mode
 
-1. Run `altcover` to instrument your binaries, using any of the options up to and including `--opencover`, with the test command line being specified after a `-- ` to execute the tests on the assemblies in the new location, and rely on the `ProcessExit` handler to write from memory into the XML file.
+1. Run `altcover` to instrument your binaries, using any of the options up to and including `--opencover`, plus any of `[--single]` `[--linecover|branchcover]`, with the test command line being specified after a `-- ` to execute the tests on the assemblies in the new location, and rely on the `ProcessExit` handler to write from memory into the XML file.
 
 This is closest in style to running with OpenCover or the old NCover, and is sufficient for moderately large coverage sets in the full .net framework, where the handler has a couple of seconds to work.
 
@@ -25,7 +25,7 @@ Disadvantages
 
 ### Instrument now, test later, classic mode
 
-1. Run `altcover` to instrument your binaries, using any of the options up to and including `--opencover`
+1. Run `altcover` to instrument your binaries, using any of the options up to and including `--opencover`, plus any of `[--single]` `[--linecover|branchcover]`
 2. Execute the tests on the assemblies in the new location, and rely on the `ProcessExit` handler to write from memory into the XML file.
 
 This is sufficient for moderately large coverage sets in the full .net framework, where the handler has a couple of seconds to work
