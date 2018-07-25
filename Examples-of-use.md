@@ -35,31 +35,31 @@ C:\Program Files\dotnet\dotnet.EXE    C:\projects\altcover\_Binaries\AltCover\Re
 
 ## Direct MSBuild use
 This is another example of "Instrument now, test later, collect coverage after that" mode, just with each step as an MSBuild task.  This shows an example of setting an array property; in this case tracking for unit tests and timing information through `CallContext`.  The `CallContext` parameter is of fairly specialized use; it's just that this example is taken from a test that runs through some of the corner cases
-```
-&lt;Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003"&gt;
-  &lt;UsingTask TaskName="AltCover.Prepare"   
-        AssemblyFile="$(MSBuildThisFileDirectory)../_Packaging/Unpack/tools/netcoreapp2.0/AltCover.dll"/&gt;  
-  &lt;UsingTask TaskName="AltCover.Collect"   
-        AssemblyFile="$(MSBuildThisFileDirectory)../_Packaging/Unpack/tools/netcoreapp2.0/AltCover.dll"/&gt;  
+```xml
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <UsingTask TaskName="AltCover.Prepare"   
+        AssemblyFile="$(MSBuildThisFileDirectory)../_Packaging/Unpack/tools/netcoreapp2.0/AltCover.dll"/>  
+  <UsingTask TaskName="AltCover.Collect"   
+        AssemblyFile="$(MSBuildThisFileDirectory)../_Packaging/Unpack/tools/netcoreapp2.0/AltCover.dll"/>  
 
-  &lt;ItemGroup&gt;
-    &lt;CallContext Include="0" /&gt;
-    &lt;CallContext Include="[Fact]" /&gt;
-  &lt;/ItemGroup&gt;
-  &lt;Target Name="MSBuildTest"&gt;
-    &lt;Exec Command="dotnet build $(MSBuildThisFileDirectory)../Sample4/sample4.core.fsproj" /&gt;
-    &lt;AltCover.Prepare 
+  <ItemGroup>
+    <CallContext Include="0" />
+    <CallContext Include="[Fact]" />
+  </ItemGroup>
+  <Target Name="MSBuildTest">
+    <Exec Command="dotnet build $(MSBuildThisFileDirectory)../Sample4/sample4.core.fsproj" />
+    <AltCover.Prepare 
       InputDirectory="$(MSBuildThisFileDirectory)../Sample4/_Binaries/Sample4/Debug+AnyCPU/netcoreapp2.0"  
       OutputDirectory="$(MSBuildThisFileDirectory)../Sample4/_Binaries/Sample4/Debug+AnyCPU/netcoreapp2.0/__Saved$([System.DateTime]::UtcNow.ToString().Replace(':','-').Replace('/','-').Replace(' ','+'))"  
       XmlReport="$(MSBuildThisFileDirectory)../_Reports/MSBuildTest.xml"
       CallContext="@(CallContext)"
-      /&gt;  
-    &lt;Exec Command="dotnet test --no-build $(MSBuildThisFileDirectory)../Sample4/sample4.core.fsproj" /&gt;
-    &lt;AltCover.Collect 
+      />  
+    <Exec Command="dotnet test --no-build $(MSBuildThisFileDirectory)../Sample4/sample4.core.fsproj" />
+    <AltCover.Collect 
       RecorderDirectory="$(MSBuildThisFileDirectory)../Sample4/_Binaries/Sample4/Debug+AnyCPU/netcoreapp2.0"   
-      /&gt;  
-  &lt;/Target&gt;
-&lt;/Project&gt;
+      />  
+  </Target>
+</Project>
 ```
 
 ## `dotnet test` directly -- the one-stop shop
