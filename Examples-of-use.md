@@ -65,7 +65,7 @@ This is another example of "Instrument now, test later, collect coverage after t
 ## `dotnet test` directly -- the one-stop shop
 Having previously added the nuget package 
 ```
-C:\Program Files\dotnet\dotnet.EXE  test  -v n /p:AltCover=true /p:AltCoverCallContext=[Fact]|0
+C:\Program Files\dotnet\dotnet.EXE  test  -v n /p:AltCover=true
 ```
 
 ## Using `dotnet altcover` in "Instrument now, test later, runner mode"
