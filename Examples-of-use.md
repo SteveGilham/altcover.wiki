@@ -1,4 +1,4 @@
-These are drawn from the AltCover build process, and refer to the [Modes of Operation](https://github.com/SteveGilham/altcover/wiki/Modes-of-Operation) page in places. **They are emphatically not exhaustive** -- AltCover is amenable to mixing-and-matching each mode of operation with each of its instances (classic tool, running the `dotnet` dll, the various `dotnet` tools, the cmdlet, the MSBuild tasks) against any sort of target.  It's only the `dotnet test` integration which implies a "One True Way" of working.
+These are drawn directly from the AltCover build process, and the notes here refer to the [Modes of Operation](https://github.com/SteveGilham/altcover/wiki/Modes-of-Operation) page in places. **They are emphatically not exhaustive** -- AltCover is amenable to mixing-and-matching each mode of operation with each of its instances (classic tool, running the `dotnet` dll, the various `dotnet` tools, the cmdlet, the MSBuild tasks) against any sort of target; and there are many different controlling parameters to use.  It's only the `dotnet test` integration which implies a "One True Way" of working; and that one still provides a lot of parameters for controlling what you get out.
 
 ## Unit testing the .net framework/mono build 
 
@@ -34,7 +34,7 @@ C:\Program Files\dotnet\dotnet.EXE    C:\projects\altcover\_Binaries\AltCover\Re
 ```
 
 ## Direct MSBuild use
-This is another example of "Instrument now, test later, collect coverage after that" mode, just with each step as an MSBuild task
+This is another example of "Instrument now, test later, collect coverage after that" mode, just with each step as an MSBuild task.  This shows an example of setting an array property; in this case tracking for unit tests and timing information through `CallContext`.  The `CallContext` parameter is of fairly specialized use; it's just that this example is taken from a test that runs through some of the corner cases
 ```
 &lt;Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003"&gt;
   &lt;UsingTask TaskName="AltCover.Prepare"   
@@ -70,13 +70,13 @@ C:\Program Files\dotnet\dotnet.EXE  test  -v n /p:AltCover=true /p:AltCoverCallC
 
 ## Using `dotnet altcover` in "Instrument now, test later, runner mode"
 ```
-C:\Program Files\dotnet\dotnet.EXE  altcover   --opencover --inplace -c=0 "-c=[Fact]" -x "C:\projects\altcover\_Reports\DotnetCLIIntegration.xml" -i "C:\projects\altcover\_DotnetCLITest\_Binaries\Sample4\Debug+AnyCPU\netcoreapp2.0"
+C:\Program Files\dotnet\dotnet.EXE  altcover   --opencover --inplace -x "C:\projects\altcover\_Reports\DotnetCLIIntegration.xml" -i "C:\projects\altcover\_DotnetCLITest\_Binaries\Sample4\Debug+AnyCPU\netcoreapp2.0"
 C:\Program Files\dotnet\dotnet.EXE  altcover   Runner -x "dotnet" -r "C:\projects\altcover\_DotnetCLITest\_Binaries\Sample4\Debug+AnyCPU\netcoreapp2.0" -- test --no-build --configuration Debug 
 ```
 
 ## Using the global `altcover` in "Instrument now, test later, runner mode"
 ```
-altcover  --opencover --inplace -c=0 "-c=[Fact]" -x "C:\projects\altcover\_Reports\DotnetGlobalIntegration.xml" -i "C:\projects\altcover\_DotnetGlobalTest\_Binaries\Sample4\Debug+AnyCPU\netcoreapp2.0"
+altcover  --opencover --inplace -x "C:\projects\altcover\_Reports\DotnetGlobalIntegration.xml" -i "C:\projects\altcover\_DotnetGlobalTest\_Binaries\Sample4\Debug+AnyCPU\netcoreapp2.0"
 altcover  Runner -x "dotnet" -r "C:\projects\altcover\_DotnetGlobalTest\_Binaries\Sample4\Debug+AnyCPU\netcoreapp2.0" -- test --no-build --configuration Debug 
 ```
 
