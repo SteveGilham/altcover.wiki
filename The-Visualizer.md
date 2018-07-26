@@ -8,7 +8,7 @@ Here's the simple naming of parts
 
 ![Annotated](images/Annotated.png)
 
-The menu items are stock GTK, including the recently accessed list drop-down as part of the file open button.  The Refresh option is there for reloading the file you're currently examining e.g. after doing another test run. Unfortunately, the APIs aren't there to restrict the font chooser to monospace fonts, so choose wisely (the default is "Monospace Normal 10" to select the default monospace font).
+The tool-bar items are stock GTK, including the recently accessed list drop-down as part of the file open button.  The Refresh option is there for reloading the file you're currently examining e.g. after doing another test run. Unfortunately, the APIs aren't there to restrict the font chooser to monospace fonts, so choose wisely (the default is "Monospace Normal 10" to select the default monospace font).
 
 The tree view opens with just the nodes for the assemblies in the coverage file.  Drill down to the method of interest and double-click to load the appropriate source file.
 
