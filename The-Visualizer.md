@@ -14,7 +14,7 @@ The tree view opens with just the nodes for the assemblies in the coverage file.
 
 The source is rendered by default in silver-on-white; covered sequence-points for the complete file are then painted a dark grey on pale green (from the starting line and column to the ending ones, wrapping across lines as required), and then uncovered code is painted in red-on-white.  This approach ensures that the uncovered code is shown explicitly and is not obscured when some of the line, or a multi-line enclosing sequence point, happens to be covered : it's the unflattering view for engineers, rather than the sea of green for managers.
 
-If the coverage file contains branch information, then an icon is shown in the left margin, on red for uncovered, yellow for partial coverage and green for complete coverage, with the details in tool-tip text for that icon.
+If the coverage file contains branch information, then an icon is shown in the left margin, in red-on-white for uncovered, black-on-yellow for partial coverage and black-on-pale green for complete coverage, with the details in tool-tip text for that icon.
 
 Configuration information -- screen size and location, recently accessed list, source font -- is stored in the registry (or the Mono file-based equivalent on non-Windows platforms) under `HKCU\SOFTWARE\AltCover\Visualizer`
 
