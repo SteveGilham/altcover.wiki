@@ -11,6 +11,7 @@ Keys†⁋
 StrongNameKey⁋
 XmlReport
 FileFilter†
+PathFilter†
 AssemblyFilter†
 AssemblyExcludeFilter†
 TypeFilter†
