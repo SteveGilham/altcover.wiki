@@ -5,13 +5,13 @@ For driving AltCover from MSBuild, see [MSBuild Tasks](https://github.com/SteveG
 For driving AltCover and associated tools with Windows PowerShell or PowerShell Core, see [PowerShell integration](https://github.com/SteveGilham/altcover/wiki/PowerShell-integration).  
 
 The full command line is 
-
-```AltCover [/i[nputDirectory]=VALUE] [/o[utputDirectory]=VALUE] [/y|symbolDirectory=VALUE] [/d[ependency]=VALUE] [/sn|strongNameKey=VALUE] [/k[ey]=VALUE] [/x[mlReport]=VALUE] [/f[ileFilter]=VALUE] [/s|assemblyFilter=VALUE] [/t|typeFilter=VALUE] [/m|methodFilter=VALUE] [/a|attributeFilter=VALUE] [/c[allContext]=VALUE] [--opencover] [--inplace] [--save] [--single] [--linecover|branchcover] [/?|h[elp]] [-- ] [...]```
-
+```
+AltCover [/i[nputDirectory]=VALUE] [/o[utputDirectory]=VALUE] [/y|symbolDirectory=VALUE] [/d[ependency]=VALUE] [/sn|strongNameKey=VALUE] [/k[ey]=VALUE] [/x[mlReport]=VALUE] [/f[ileFilter]=VALUE] [/p[athFilter]=VALUE] [/s|assemblyFilter=VALUE] [/t|typeFilter=VALUE] [/m|methodFilter=VALUE] [/a|attributeFilter=VALUE] [/c[allContext]=VALUE] [--opencover] [--inplace] [--save] [--single] [--linecover|branchcover] [/?|h[elp]] [-- ] [...]
+```
 or
-
-```AltCover Runner [/r[ecordingDirectory]=VALUE] [/w[orkingDirectory]=VALUE] [/x|executable=VALUE] [--collect] [/l[covReport]=VALUE] [/t[hreshold]=VALUE] [/c[obertura]=VALUE] [/o[utputFile]=VALUE] [/?|h[elp]] [-- ] [...]```  
-
+```
+AltCover Runner [/r[ecordingDirectory]=VALUE] [/w[orkingDirectory]=VALUE] [/x|executable=VALUE] [--collect] [/l[covReport]=VALUE] [/t[hreshold]=VALUE] [/c[obertura]=VALUE] [/o[utputFile]=VALUE] [/?|h[elp]] [-- ] [...]
+```  
 or
 ```
 AltCover ipmo
@@ -31,6 +31,7 @@ In detail
 *  --sn, --strongNameKey=VALUE Optional: The default strong naming key to apply to instrumented assemblies (default: None)†
 *  -x, --xmlReport=VALUE      Optional: The output report template file (default: coverage.xml in the current directory)
 *  -f, --fileFilter=VALUE     Optional, multiple: source file name to exclude from instrumentation
+*   -p, --pathFilter=VALUE     Optional, multiple: source file path to exclude from instrumentation
 *  -s, --assemblyFilter=VALUE Optional, multiple: assembly name to exclude from instrumentation
 *  -e, --assemblyExcludeFilter=VALUE Optional, multiple: assembly which links other instrumented assemblies but for which internal details may be excluded
 *  -t, --typeFilter=VALUE     Optional, multiple: type name to exclude from instrumentation
@@ -110,6 +111,10 @@ or
 #### `-e` vs `-s` : what gives?
 
 In the case where you have Unit Tests => Code Under Test => Libraries, and the coverage of the unit tests is not of interest, then exclude those assemblies with `-e`, so their dependencies get rewritten, but their contents are not instrumented or added to the coverage file.  The stable libraries consumed by the code under test (and stable libraries for the unit test framework) should be marked as `-s` to be left untouched.
+
+#### `-p` vs `-f` : what gives?
+
+The distinction is that a single `-p` can exclude a folder `$(SolutionRoot)Generated` (though it has to be specified with manual expansion of the MSBuild variable) and everything in it, while a single `-f` can be used to exclude all `.g.cs` files wherever they are. 
 
 #### `runner` mode : what gives?
 
