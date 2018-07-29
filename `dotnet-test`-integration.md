@@ -19,7 +19,8 @@ And if you want more control over what happens to the files, then is is still po
 
 * `/p:AltCoverXmlReport=`"path to the xml report"
 * `/p:AltCoverOpenCover="true|false"` - set "false" for NCover output
-* `/p:AltCoverFileFilter=`"pipe '|' separated list of names"
+* `/p:AltCoverFileFilter=`"pipe '|' separated list of file name regexes"
+* `/p:AltCoverPathFilter=`"pipe '|' separated list of file path regexes"
 * `/p:AltCoverAssemblyFilter=`"pipe '|' separated list of names"
 * `/p:AltCoverAssemblyExcludeFilter=`"pipe '|' separated list of names"
 * `/p:AltCoverTypeFilter=`"pipe '|' separated list of names"
