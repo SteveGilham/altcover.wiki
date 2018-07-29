@@ -1,4 +1,4 @@
-The first version, in [AppVeyor build 3.5.573-pre](https://ci.appveyor.com/project/SteveGilham/altcover/build/3.5.573-pre/artifacts) and later, is part of the original c.2010 work, using GTK#, to show what's in your NCover or OpenCover format output.
+The first version, in release 3.5.580 and later, is part of the original c.2010 work, using GTK#, to show what's in your NCover or OpenCover format output.
 
 ![GTK#-based visualizer](images/Screenshot-GTK.png)
 
