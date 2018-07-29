@@ -19,12 +19,13 @@ SYNTAX
     <string[]>]  [<CommonParameters>]
 
     Invoke-AltCover [-CommandLine <string[]>] [-InputDirectory <string>] [-OutputDirectory <string>] [-SymbolDirectory
-    <string[]>] [-Dependency <string[]>‡] [-Key <string[]>†] [-StrongNameKey <string>†] [-XmlReport <string>] [-FileFilter <string[]>]
-    [-AssemblyFilter <string[]>] [-AssemblyExcludeFilter <string[]>] [-TypeFilter <string[]>] [-MethodFilter
-    <string[]>] [-CallContext <string[]>] [-OpenCover] [-InPlace] [-Save] [-Single] [-LineCover] [-BranchCover]
-    [<CommonParameters>]
+    <string[]>] [-Key <string[]>] [-StrongNameKey <string>] [-XmlReport <string>] [-FileFilter <string[]>]
+    [-PathFilter <string[]>] [-AssemblyFilter <string[]>] [-AssemblyExcludeFilter <string[]>] [-TypeFilter <string[]>]
+    [-MethodFilter <string[]>] [-AttributeFilter <string[]>] [-CallContext <string[]>] [-OpenCover] [-InPlace] [-Save]
+    [-Single] [-LineCover] [-BranchCover]  [<CommonParameters>]
 
-    Invoke-AltCover [-Version] [<CommonParameters>]
+    Invoke-AltCover [-Version]  [<CommonParameters>]
+
 
 ALIASES
     None
