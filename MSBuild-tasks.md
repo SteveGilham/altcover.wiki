@@ -30,7 +30,7 @@ where these parameters are all optional strings (default empty) except as noted
 † = optional array of strings, default empty  
 ‡ = Boolean, default `true`  
 ⁋ = Mono/.net Framework build only  
-* =  .net core builds only  
+ * =  .net core builds only  
 ⁑ = Boolean, default `false`
 
 ## Task `AltCover.Collect`
