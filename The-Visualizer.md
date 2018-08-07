@@ -19,3 +19,9 @@ If the coverage file contains branch information, then an icon is shown in the l
 Configuration information -- screen size and location, recently accessed list, source font -- is stored in the registry (or the Mono file-based equivalent on non-Windows platforms) under `HKCU\SOFTWARE\AltCover\Visualizer`
 
 Command-line option `-r` clears the existing recent file list; `-g` clears the existing stored size and location.
+
+## Sneak Peek
+Very definitely work-in-progress : colouring the text is the big rock still remaining.
+
+![GTK#-based visualizer](images/Screenshot-Avalonia.png)
+
