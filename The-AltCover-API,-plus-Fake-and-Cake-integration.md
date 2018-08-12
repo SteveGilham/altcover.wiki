@@ -80,7 +80,7 @@ In `AltCover.FSApi.dll`
 * `ToTestArgumentList : PrepareParams -> CollectParams -> string list`
 * `ToTestArguments : PrepareParams -> CollectParams -> string`
 
-The former creates the `/p:AltCoverXXX="yyy"` elements for a `dotnet test` invocation as an array of strings, the latter concatenates the, with space separators, into a single command line string.
+The former creates the `/p:AltCoverXXX="yyy"` elements for a `dotnet test` invocation as an array of strings, the latter concatenates them, with space separators, into a single command line string.
 
 # C# core API
 
