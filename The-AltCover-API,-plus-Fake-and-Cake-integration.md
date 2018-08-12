@@ -1,6 +1,6 @@
 # F# core API
 
-## module `AltCover.Api`
+## `module AltCover.Api`
 In `AltCover.exe` (`.dll` for .net core) we find the core functions corresponding to the MSBuild tasks; this part of the API is available in all variants of the AltCover NuGet package, even if in .net core scenarios, `AltCover.dll` may not be suitably located for the automagic linking to dependencies in the NuGet cache
 
 * `Prepare : PrepareParams -> Logging -> int`
@@ -74,7 +74,7 @@ Collect and Prepare stage fields that are not applicable to the use case or plat
 
 The following types in the whole of the rest of the page are in assemblies only present in the `altcover.api` package
 
-## module `AltCover.DotNet`
+## `module AltCover.DotNet`
 In `AltCover.FSApi.dll`
 
 * `ToTestArgumentList : PrepareParams -> CollectParams -> string list`
@@ -84,7 +84,7 @@ The former creates the `/p:AltCoverXXX="yyy"` elements for a `dotnet test` invoc
 
 # C# core API
 
-## static class AltCover.CSApi
+## `static class AltCover.CSApi`
 
 In `AltCover.CSApi.dll`, provides the equivalents of the above
 
@@ -151,11 +151,11 @@ and
 # Fake integration 
 In `AltCover.Fake.dll` (.net core only)
 
-## module `AltCover.Fake.Trace`
+## `module AltCover.Fake.Trace`
 * `static member Default : Logging`
 Returns an instance of the core API Logging type that hooks into the `Fake.Core.Trace` facilities
 
-## type `AltCover.Fake.Api`
+## `type AltCover.Fake.Api`
 ```
 type Api =
   class
@@ -167,7 +167,7 @@ type Api =
 ```
 wraps the core API functions.  If the optional logging argument is not given, then `AltCover.Fake.Trace.Default` is assumed
 
-## type Fake.DotNet.DotNet.Options
+## `type Fake.DotNet.DotNet.Options` Extension method
 *     `member self.WithParameters (prepare:PrepareParams) (collect:CollectParams) : Fake.DotNet.DotNet.Options`
 
 Adds the result of `AltCover.DotNet.ToTestArguments` to the `CustomParams` member of the `Common` member
