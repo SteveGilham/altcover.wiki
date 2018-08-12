@@ -12,7 +12,7 @@ dotnet add package AltCover
 dotnet test /p:AltCover=true
 ```
 
-In the default operation it will produce OpenCover format output in a file `coverage.xml` in your project directory.
+In the default operation it will produce OpenCover format output in a file `coverage.xml` (or in the case of multiple target frameworks files of the form `coverage.$(TargetFramework).xml` for each such target) in your project directory.
 And if you want more control over what happens to the files, then is is still possible to use `AltCover` in its original, explicit, mode -- just don't use the `/p:AltCover=true` switch.
 
 ## Other parameters
@@ -38,6 +38,8 @@ And if you want more control over what happens to the files, then is is still po
 * `/p:AltCoverGetVersion=true` to emit the current AltCover version
 
 **Note**: As MSBuild informational output is suppressed by default with `dotnet test`, and log verbosity has no fine-grained control, the `-v m` (`--verbosity minimal`) option is needed to show the progress and summary information for the instrumentation and collection process if this is desired.
+
+**Note**: In the case of multiple target frameworks the framework identifier will be inserted ahead of the extension (if any) of the file name given in `/p:AltCoverXmlReport` just as for the default `coverage.xml` name.
 
 ## Example
 ```
