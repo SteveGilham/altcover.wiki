@@ -7,7 +7,7 @@ Install into your test project
 ```
 dotnet add package AltCover
 ```
-(or `package altcover.api` or `package altcover.dotnet`) and switch on to run
+(or `package altcover.api` from release 4.0.600 or `package altcover.dotnet` from release 3.5.550) and switch on to run
 ```
 dotnet test /p:AltCover=true
 ```
