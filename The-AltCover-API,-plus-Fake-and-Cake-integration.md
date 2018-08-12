@@ -77,8 +77,8 @@ The following types in the whole of the rest of the page are in assemblies only 
 ## module `AltCover.DotNet`
 In `AltCover.FSApi.dll`
 
-* `ToTestArgumentList : PrepareParams -> CollectParams -> string list
-* `ToTestArguments : PrepareParams -> CollectParams -> string
+* `ToTestArgumentList : PrepareParams -> CollectParams -> string list`
+* `ToTestArguments : PrepareParams -> CollectParams -> string`
 
 The former creates the `/p:AltCoverXXX="yyy"` elements for a `dotnet test` invocation as an array of strings, the latter concatenates the, with space separators, into a single command line string.
 
@@ -168,7 +168,7 @@ type Api =
 wraps the core API functions.  If the optional logging argument is not given, then `AltCover.Fake.Trace.Default` is assumed
 
 ## type Fake.DotNet.DotNet.Options
-*     member self.WithParameters (prepare:PrepareParams) (collect:CollectParams) : Fake.DotNet.DotNet.Options
+*     `member self.WithParameters (prepare:PrepareParams) (collect:CollectParams) : Fake.DotNet.DotNet.Options`
 
 Adds the result of `AltCover.DotNet.ToArguments` to the `CustomParams` member of the `Common` member
 
