@@ -1,0 +1,222 @@
+# F# core API
+
+## module `AltCover.Api`
+In `AltCover.exe` (`.dll` for .net core) we find the core functions corresponding to the MSBuild tasks
+
+* `Prepare : PrepareParams -> Logging -> int`
+* `Collect : PrepareParams -> Logging -> int`
+* `Ipmo : unit -> string`
+* `Version : unit -> string`
+
+where
+
+```
+type CollectParams =
+  {RecorderDirectory: String;
+   WorkingDirectory: String;
+   Executable: String;
+   LcovReport: String;
+   Threshold: String;
+   Cobertura: String;
+   OutputFile: String;
+   CommandLine: String;}
+  with
+    static member Default : CollectParams
+  end
+```
+where the `Default` instance has all string values empty
+```
+type PrepareParams =
+  {InputDirectory: String;
+   OutputDirectory: String;
+   SymbolDirectories: string array;
+   Dependencies: string array;
+   Keys: string array;
+   StrongNameKey: String;
+   XmlReport: String;
+   FileFilter: string array;
+   AssemblyFilter: string array;
+   AssemblyExcludeFilter: string array;
+   TypeFilter: string array;
+   MethodFilter: string array;
+   AttributeFilter: string array;
+   PathFilter: string array;
+   CallContext: string array;
+   OpenCover: bool;
+   InPlace: bool;
+   Save: bool;
+   Single: bool;
+   LineCover: bool;
+   BranchCover: bool;
+   CommandLine: String;}
+  with
+    static member Default : PrepareParams
+  end
+```
+where the `Default` instance has all empty or `false` fields except `OpenCover`, `InPlace` and `Save` are `true`
+and
+```
+type Logging =
+  {Info: String -> unit;
+   Warn: String -> unit;
+   Error: String -> unit;
+   Echo: String -> unit;}
+  with
+    static member ActionAdapter : a:Action<String> -> (String -> unit)
+    static member Default : Logging
+  end
+```
+The `Default` instance just discards all strings input.  For your particular use, direct message severities appropriately.  `Echo` is used to echo the synthetic command line in case of inconsistent inputs.
+
+Collect and Prepare stage fields that are not applicable to the use case or platform are silently ignored.
+
+## module `AltCover.DotNet`
+In `AltCover.FSApi.dll`
+
+* `ToTestArgumentList : PrepareParams -> CollectParams -> string list
+* `ToTestArguments : PrepareParams -> CollectParams -> string
+
+The former creates the `/p:AltCoverXXX="yyy"` elements for a `dotnet test` invocation as an array of strings, the latter concatenates the, with space separators, into a single command line string.
+
+# C# core API
+
+## static class AltCover.CSApi
+
+In `AltCover.CSApi.dll`, provides the equivalents of the above
+
+* `public static int Prepare(PrepareArgs p, LogArgs l)
+* `public static int Collect(CollectArgs c, LogArgs l)
+* `public static string Ipmo()
+* `public static string Version()
+* `public static string ToTestArguments(PrepareArgs p, CollectArgs c)
+* `public static string[] ToTestArgumentList(PrepareArgs p, CollectArgs c)
+
+where
+```
+    public class CollectArgs
+    {
+        public string RecorderDirectory { get; set; }
+        public string WorkingDirectory { get; set; }
+        public string Executable { get; set; }
+        public string LcovReport { get; set; }
+        public string Threshold { get; set; }
+        public string Cobertura { get; set; }
+        public string OutputFile { get; set; }
+
+        public string CommandLine { get; set; }
+    }
+```
+
+```
+    public class PrepareArgs
+    {
+        public string InputDirectory { get; set; }
+        public string OutputDirectory { get; set; }
+        public string[] SymbolDirectories { get; set; }
+        public string[] Dependencies { get; set; }
+        public string[] Keys { get; set; }
+        public string StrongNameKey { get; set; }
+        public string XmlReport { get; set; }
+        public string[] FileFilter { get; set; }
+        public string[] AssemblyFilter { get; set; }
+        public string[] AssemblyExcludeFilter { get; set; }
+        public string[] TypeFilter { get; set; }
+        public string[] MethodFilter { get; set; }
+        public string[] AttributeFilter { get; set; }
+        public string[] PathFilter { get; set; }
+        public string[] CallContext { get; set; }
+
+        public bool OpenCover { get; set; }
+        public bool InPlace { get; set; }
+        public bool Save { get; set; }
+        public bool Single { get; set; }
+        public bool LineCover { get; set; }
+        public bool BranchCover { get; set; }
+        public string CommandLine { get; set; }    }
+```
+and
+```
+    public class LogArgs
+    {
+        public Action<String> Info { get; set; }
+        public Action<String> Warn { get; set; }
+        public Action<String> Error { get; set; }
+        public Action<String> Echo { get; set; }
+    }
+```
+# Fake integration 
+In `AltCover.Fake.dll` (.net core only)
+
+## module `AltCover.Fake.Trace`
+* `static member Default : Logging`
+Returns an instance of the core API Logging type that hooks into the `Fake.Core.Trace` facilities
+
+## type `AltCover.Fake.Api`
+```
+type Api =
+  class
+    static member Collect : args:CollectParams * ?log:Logging -> int
+    static member Ipmo : unit -> string
+    static member Prepare : args:PrepareParams * ?log:Logging -> int
+    static member Version : unit -> string
+  end
+```
+wraps the core API functions.  If the optional logging argument is not given, then `AltCover.Fake.Trace.Default` is assumed
+
+## type Fake.DotNet.DotNet.Options
+*     member self.WithParameters (prepare:PrepareParams) (collect:CollectParams) : Fake.DotNet.DotNet.Options
+
+Adds the result of `AltCover.DotNet.ToArguments` to the `CustomParams` member of the `Common` member
+
+### Example
+```
+  let p2 = { AltCover.PrepareParams.Default with CallContext = [| "[Fact]"; "0" |] }
+  let c2 = AltCover.CollectParams.Default
+
+  let setBaseOptions (o:DotNet.Options) =
+    { o with WorkingDirectory = Path.getFullName "./_DotnetTest"
+             Verbosity = Some DotNet.Verbosity.Minimal }
+
+  DotNet.test (fun to' -> to'.WithCommon(setBaseOptions).WithParameters p2 c2) "dotnettest.fsproj"
+```
+
+# Cake integration 
+In `AltCover.Cake.dll`
+```
+    public static class Api
+    {
+        [CakeMethodAlias]
+        public static int Prepare(this ICakeContext context, PrepareArgs p, LogArgs l = null)
+        [CakeMethodAlias]
+        public static int Collect(this ICakeContext context, CollectArgs c, LogArgs l = null)
+        [CakeMethodAlias]
+        public static string Ipmo(this ICakeContext context)
+        [CakeMethodAlias]
+        public static string Version(this ICakeContext context)
+    }
+```
+which wrap the core API; if no logging support is supplied, then Cake logging at an appropriate severity is used.
+```
+    public class AltCoverSettings
+    {
+        public PrepareArgs PreparationPhase { get; set; }
+        public CollectArgs CollectionPhase { get; set; }
+    }
+```
+combines the arguments into one object, and
+```
+    [CakeAliasCategory("DotNetCore")]
+    public static class DotNet
+    {
+        [CakeMethodAlias]
+        [CakeAliasCategory("Test")]
+        public static void DotNetCoreTest(
+                    this ICakeContext context,
+                    FilePath project,
+                    DotNetCoreTestSettings settings,
+                    AltCoverSettings altcover)
+   }
+```
+hooks into the Cake wrapper for `dotnet test` and injects the AltCover command line arguments as specified.
+
+
