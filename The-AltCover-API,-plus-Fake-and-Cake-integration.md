@@ -170,7 +170,7 @@ wraps the core API functions.  If the optional logging argument is not given, th
 ## type Fake.DotNet.DotNet.Options
 *     `member self.WithParameters (prepare:PrepareParams) (collect:CollectParams) : Fake.DotNet.DotNet.Options`
 
-Adds the result of `AltCover.DotNet.ToArguments` to the `CustomParams` member of the `Common` member
+Adds the result of `AltCover.DotNet.ToTestArguments` to the `CustomParams` member of the `Common` member
 
 ### Example
 ```
