@@ -12,7 +12,7 @@ dotnet add package AltCover
 dotnet test /p:AltCover=true
 ```
 
-In the default operation it will produce OpenCover format output in a file `coverage.xml` (or in the case of multiple target frameworks files of the form `coverage.$(TargetFramework).xml` for each such target) in your project directory.
+In the default operation it will produce OpenCover format output in a file `coverage.xml` (or in the case of multiple target frameworks, and from release 4.0.600, files of the form `coverage.$(TargetFramework).xml` for each such target) in your project directory.
 And if you want more control over what happens to the files, then is is still possible to use `AltCover` in its original, explicit, mode -- just don't use the `/p:AltCover=true` switch.
 
 ## Other parameters
