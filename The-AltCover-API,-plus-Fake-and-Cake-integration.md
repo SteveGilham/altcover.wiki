@@ -11,7 +11,7 @@ In `AltCover.exe` (`.dll` for .net core) we find the core functions correspondin
 where `int` results are 0 for success and otherwise for failure (this would be the return code of the operation if run as a command-line function); and the other data types are
 
 ```
-type CollectParams =
+type AltCover.CollectParams =
   {RecorderDirectory: String;
    WorkingDirectory: String;
    Executable: String;
@@ -26,7 +26,7 @@ type CollectParams =
 ```
 where the `Default` instance has all string values empty
 ```
-type PrepareParams =
+type AltCover.PrepareParams =
   {InputDirectory: String;
    OutputDirectory: String;
    SymbolDirectories: string array;
@@ -56,7 +56,7 @@ type PrepareParams =
 where the `Default` instance has all empty or `false` fields except `OpenCover`, `InPlace` and `Save` are `true`
 and
 ```
-type Logging =
+type AltCover.Logging =
   {Info: String -> unit;
    Warn: String -> unit;
    Error: String -> unit;
@@ -97,7 +97,7 @@ In `AltCover.CSApi.dll`, provides the equivalents of the above
 
 where
 ```
-    public class CollectArgs
+    public class AltCover.CollectArgs
     {
         public string RecorderDirectory { get; set; }
         public string WorkingDirectory { get; set; }
@@ -112,7 +112,7 @@ where
 ```
 
 ```
-    public class PrepareArgs
+    public class AltCover.PrepareArgs
     {
         public string InputDirectory { get; set; }
         public string OutputDirectory { get; set; }
@@ -140,7 +140,7 @@ where
 ```
 and
 ```
-    public class LogArgs
+    public class AltCover.LogArgs
     {
         public Action<String> Info { get; set; }
         public Action<String> Warn { get; set; }
@@ -187,7 +187,7 @@ Adds the result of `AltCover.DotNet.ToTestArguments` to the `CustomParams` membe
 # Cake integration 
 In `AltCover.Cake.dll`
 ```
-    public static class Api
+    public static class AltCover.Cake.Api
     {
         [CakeMethodAlias]
         public static int Prepare(this ICakeContext context, PrepareArgs p, LogArgs l = null)
@@ -201,7 +201,7 @@ In `AltCover.Cake.dll`
 ```
 which wrap the core API; if no logging support is supplied, then Cake logging at an appropriate severity is used.
 ```
-    public class AltCoverSettings
+    public class AltCover.Cake.AltCoverSettings
     {
         public PrepareArgs PreparationPhase { get; set; }
         public CollectArgs CollectionPhase { get; set; }
@@ -210,7 +210,7 @@ which wrap the core API; if no logging support is supplied, then Cake logging at
 combines the arguments into one object, and
 ```
     [CakeAliasCategory("DotNetCore")]
-    public static class DotNet
+    public static class AltCover.Cake.DotNet
     {
         [CakeMethodAlias]
         [CakeAliasCategory("Test")]
