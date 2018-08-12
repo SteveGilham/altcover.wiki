@@ -72,7 +72,7 @@ Collect and Prepare stage fields that are not applicable to the use case or plat
 
 ***
 
-The following types are in assemblies only present in the `altcover.api` package
+The following types in the whole of the rest of the page are in assemblies only present in the `altcover.api` package
 
 ## module `AltCover.DotNet`
 In `AltCover.FSApi.dll`
