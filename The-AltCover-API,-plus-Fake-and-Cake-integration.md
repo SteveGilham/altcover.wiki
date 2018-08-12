@@ -88,12 +88,12 @@ The former creates the `/p:AltCoverXXX="yyy"` elements for a `dotnet test` invoc
 
 In `AltCover.CSApi.dll`, provides the equivalents of the above
 
-* `public static int Prepare(PrepareArgs p, LogArgs l)
-* `public static int Collect(CollectArgs c, LogArgs l)
-* `public static string Ipmo()
-* `public static string Version()
-* `public static string ToTestArguments(PrepareArgs p, CollectArgs c)
-* `public static string[] ToTestArgumentList(PrepareArgs p, CollectArgs c)
+* `public static int Prepare(PrepareArgs p, LogArgs l)`
+* `public static int Collect(CollectArgs c, LogArgs l)`
+* `public static string Ipmo()`
+* `public static string Version()`
+* `public static string ToTestArguments(PrepareArgs p, CollectArgs c)`
+* `public static string[] ToTestArgumentList(PrepareArgs p, CollectArgs c)`
 
 where
 ```
