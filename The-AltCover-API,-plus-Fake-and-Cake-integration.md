@@ -1,14 +1,14 @@
 # F# core API
 
 ## module `AltCover.Api`
-In `AltCover.exe` (`.dll` for .net core) we find the core functions corresponding to the MSBuild tasks
+In `AltCover.exe` (`.dll` for .net core) we find the core functions corresponding to the MSBuild tasks; this part of the API is available in all variants of the AltCover NuGet package, even if in .net core scenarios, may not be suitably located for the automagic linking to dependencies in the NuGet cache
 
 * `Prepare : PrepareParams -> Logging -> int`
 * `Collect : PrepareParams -> Logging -> int`
 * `Ipmo : unit -> string`
 * `Version : unit -> string`
 
-where
+where `int` results are 0 for success and otherwise for failure (this would be the return code of the operation if run as a command-line function); and the other data types are
 
 ```
 type CollectParams =
@@ -69,6 +69,10 @@ type Logging =
 The `Default` instance just discards all strings input.  For your particular use, direct message severities appropriately.  `Echo` is used to echo the synthetic command line in case of inconsistent inputs.
 
 Collect and Prepare stage fields that are not applicable to the use case or platform are silently ignored.
+
+***
+
+The following types are in assemblies only present in the `altcover.api` package
 
 ## module `AltCover.DotNet`
 In `AltCover.FSApi.dll`
