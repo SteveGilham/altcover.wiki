@@ -6,4 +6,5 @@ These are the most immediately useful pages for getting started
 * [`dotnet test` integration](https://github.com/SteveGilham/altcover/wiki/%60dotnet-test%60-integration)
 * [General usage/how-to](https://github.com/SteveGilham/altcover/wiki/Usage)
 * [MSBuild tasks](https://github.com/SteveGilham/altcover/wiki/MSBuild-tasks)
-* [PowerShell tools for coverage reports](https://github.com/SteveGilham/altcover/wiki/PowerShell-integration)
+* [PowerShell tools for coverage reports](https://github.com/SteveGilham/altcover/wiki/PowerShell-integration)  
+* [The AltCover API, plus Fake and Cake integration](https://github.com/SteveGilham/altcover/wiki/The-AltCover-API,-plus-Fake-and-Cake-integration)
