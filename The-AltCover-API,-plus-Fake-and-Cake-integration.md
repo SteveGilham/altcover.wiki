@@ -22,9 +22,10 @@ type AltCover.CollectParams =
    CommandLine: String;}
   with
     static member Default : CollectParams
+    member Validate : bool -> string array
   end
 ```
-where the `Default` instance has all string values empty
+where the `Default` instance has all string values empty; `Validate` does simple checking of the arguments without causing any changes to the system; set the input argument `true` if the Prepare step has already run (and there should be instrumented code the `RecorderDirectory`; returns all the problems that the application command-line could report, so empty is success.
 ```
 type AltCover.PrepareParams =
   {InputDirectory: String;
@@ -51,9 +52,10 @@ type AltCover.PrepareParams =
    CommandLine: String;}
   with
     static member Default : PrepareParams
+    member Validate : unit -> string array
   end
 ```
-where the `Default` instance has all empty or `false` fields except `OpenCover`, `InPlace` and `Save` are `true`
+where the `Default` instance has all empty or `false` fields except `OpenCover`, `InPlace` and `Save` are `true`; `Validate` does simple checking of the arguments without causing any changes to the system; returns all the problems that the application command-line could report, so empty is success.
 and
 ```
 type AltCover.Logging =
@@ -106,8 +108,9 @@ where
         public string Threshold { get; set; }
         public string Cobertura { get; set; }
         public string OutputFile { get; set; }
-
         public string CommandLine { get; set; }
+        public static CollectArgs Default { get; }
+        public string[] Validate(bool afterPreparation);
     }
 ```
 
@@ -136,7 +139,11 @@ where
         public bool Single { get; set; }
         public bool LineCover { get; set; }
         public bool BranchCover { get; set; }
-        public string CommandLine { get; set; }    }
+        public string CommandLine { get; set; }
+
+        public static PrepareArgs Default { get; }
+        public string[] Validate();
+    }
 ```
 and
 ```
