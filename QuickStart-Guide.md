@@ -26,11 +26,11 @@ If this doesn't work, or doing the equivalent of a `dotnet publish` into the bin
 
 Choose one or both of LCov or Cobertura like this
 ```
-dotnet test /p:AltCover=true /p:Cobertura=<path to file> /p:LcovReport=<path to file>
+dotnet test /p:AltCover=true /p:AltCoverCobertura=<path to file> /p:AltCoverLcovReport=<path to file>
 ```
 or
 ```
-dotnet test /p:AltCover=true /p:OpenCover=false
+dotnet test /p:AltCover=true /p:AltCoverOpenCover=false
 ```
 for NCover format
 
