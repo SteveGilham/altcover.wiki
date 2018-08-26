@@ -2,6 +2,10 @@ The first version, in release 3.5.580 and later, is part of the original c.2010 
 
 ![GTK#-based visualizer](images/Screenshot-GTK.png)
 
+A GTK+3/.net core based version was added in release 4.0.618; it's a straight port of (shares much of its code with, with mostly minor GTK API changes from) the original.
+
+![GTK3-based visualizer](images/Screenshot-GTK3.png)
+
 ## User Guide
 
 Here's the simple naming of parts
@@ -16,15 +20,11 @@ The source is rendered by default in silver-on-white; covered sequence-points fo
 
 If the coverage file contains branch information, then an icon is shown in the left margin, in red-on-white for uncovered, black-on-yellow for partial coverage and black-on-pale green for complete coverage, with the details in tool-tip text for that icon.
 
-Configuration information -- screen size and location, recently accessed list, source font -- is stored in the registry (or the Mono file-based equivalent on non-Windows platforms) under `HKCU\SOFTWARE\AltCover\Visualizer`
+Configuration information -- screen size and location, recently accessed list, source font -- is stored in the registry (or the Mono file-based equivalent on non-Windows platforms) under `HKCU\SOFTWARE\AltCover\Visualizer`; the newer version uses an XML config file `$(Environment.SpecialFolder.ApplicationData)/.altcover/Visualizer.xml`
 
 Command-line option `-r` clears the existing recent file list; `-g` clears the existing stored size and location.
 
 ## Sneak Peek
-A GTK+3/.net core based version
-
-![GTK3-based visualizer](images/Screenshot-GTK3.png)
-
 An AvaloniaUI based dotnet version.  Very definitely work-in-progress : colouring the text is the big rock still remaining.
 
 ![GTK#-based visualizer](images/Screenshot-Avalonia.png)
