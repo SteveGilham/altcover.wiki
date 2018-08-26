@@ -21,7 +21,11 @@ Configuration information -- screen size and location, recently accessed list, s
 Command-line option `-r` clears the existing recent file list; `-g` clears the existing stored size and location.
 
 ## Sneak Peek
-The AvaloniaUI based dotnet version.  Very definitely work-in-progress : colouring the text is the big rock still remaining.
+A GTK+3/.net core based version
+
+![GTK3-based visualizer](images/Screenshot-GTK3.png)
+
+An AvaloniaUI based dotnet version.  Very definitely work-in-progress : colouring the text is the big rock still remaining.
 
 ![GTK#-based visualizer](images/Screenshot-Avalonia.png)
 
