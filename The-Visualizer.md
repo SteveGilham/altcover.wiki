@@ -14,7 +14,7 @@ Here's the simple naming of parts
 
 The tool-bar items are stock GTK, including the recently accessed list drop-down as part of the file open button.  The Refresh option is there for reloading the file you're currently examining e.g. after doing another test run. Unfortunately, the APIs aren't there to restrict the font chooser to monospace fonts, so choose wisely (the default is "Monospace Normal 10" to select the default monospace font).
 
-The tree view opens with just the nodes for the assemblies in the coverage file.  Drill down to the method of interest and double-click to load the appropriate source file.
+The tree view opens with just the node for the coverage file shown.  Drill down to the method of interest and double-click to load the appropriate source file.
 
 The source is rendered by default in silver-on-white; covered sequence-points for the complete file are then painted a dark grey on pale green (from the starting line and column to the ending ones, wrapping across lines as required), and then uncovered code is painted in red-on-white.  This approach ensures that the uncovered code is shown explicitly and is not obscured when some of the line, or a multi-line enclosing sequence point, happens to be covered : it's the unflattering view for engineers, rather than the sea of green for managers.
 
