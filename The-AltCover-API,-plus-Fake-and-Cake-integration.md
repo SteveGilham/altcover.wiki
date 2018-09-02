@@ -72,9 +72,12 @@ The `Default` instance just discards all strings input.  For your particular use
 
 Collect and Prepare stage fields that are not applicable to the use case or platform are silently ignored.
 
-***
-
-The following types in the whole of the rest of the page are in assemblies only present in the `altcover.api` package
+## `module AltCover.CoverageFormats`
+In `AltCover.FSApi.dll`
+* `ConvertToLcov: XmlDocument -> Stream -> unit` and `public static void ConvertToLcov(XmlDocument xmlDocument, Stream stream)`
+* `ConvertToCobertura: XmlDocument -> XDocument` and `public static XDocument ConvertToCobertura(XmlDocument xmlDocument)`
+* `ConvertToNCover: IXPathNavigable -> XmlDocument` and `public static XmlDocument ConvertToNCover(IXPathNavigable navigable)`
+* `ConvertFromNCover: IXPathNavigable -> string array -> XmlDocument` and `public static XmlDocument ConvertFromNCover(IXPathNavigable navigable, string[] assemblies)`
 
 ## `module AltCover.DotNet`
 In `AltCover.FSApi.dll`
@@ -83,6 +86,26 @@ In `AltCover.FSApi.dll`
 * `ToTestArguments : PrepareParams -> CollectParams -> string`
 
 The former creates the `/p:AltCoverXXX="yyy"` elements for a `dotnet test` invocation as an array of strings, the latter concatenates them, with space separators, into a single command line string.
+
+## `module AltCover.OpenCoverUtilities`
+In `AltCover.FSApi.dll`
+
+* `CompressBranching: IXPathNavigable -> bool -> bool -> XmlDocument` and `public static XmlDocument CompressBranching(IXPathNavigable navigable, bool withinSequencePoint, bool sameSpan)`
+
+## `module AltCover.Xhtml`
+In `AltCover.FSApi.dll`
+
+* `ConvertToBarChar: IXPathNavigable -> XmlDocument` and `public static XmlDocument ConvertToBarChart(IXPathNavigable navigable)`
+
+## `module AltCover.XmlUtilities`
+In `AltCover.FSApi.dll`
+
+* `ToXmlDocument: XDocument -> XmlDocument` and `public static XmlDocument ToXmlDocument(XDocument xDocument)`
+* `ToXDocument: XmlDocument -> XDocument` and `public static XDocument ToXDocument(XmkDocument xmlDocument)`
+
+***
+
+The following types in the whole of the rest of the page are in assemblies only present in the `altcover.api` package
 
 # C# core API
 
