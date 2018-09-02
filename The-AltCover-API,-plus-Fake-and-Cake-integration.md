@@ -76,8 +76,13 @@ Collect and Prepare stage fields that are not applicable to the use case or plat
 In `AltCover.FSApi.dll`
 * `ConvertToLcov: XmlDocument -> Stream -> unit` and `public static void ConvertToLcov(XmlDocument xmlDocument, Stream stream)`
 * `ConvertToCobertura: XmlDocument -> XDocument` and `public static XDocument ConvertToCobertura(XmlDocument xmlDocument)`
+
+The input is either in NCover for OpenCover format; Cobertura, being XML, is returned as a document, the `lcov` format output is to a stream.
+
 * `ConvertToNCover: IXPathNavigable -> XmlDocument` and `public static XmlDocument ConvertToNCover(IXPathNavigable navigable)`
 * `ConvertFromNCover: IXPathNavigable -> string array -> XmlDocument` and `public static XmlDocument ConvertFromNCover(IXPathNavigable navigable, string[] assemblies)`
+
+The conversion is from or to OpenCover format, respectively
 
 ## `module AltCover.DotNet`
 In `AltCover.FSApi.dll`
@@ -92,16 +97,22 @@ In `AltCover.FSApi.dll`
 
 * `CompressBranching: IXPathNavigable -> bool -> bool -> XmlDocument` and `public static XmlDocument CompressBranching(IXPathNavigable navigable, bool withinSequencePoint, bool sameSpan)`
 
+The input is in OpenCover format; the F# arguments match the C# ones which match the cmdlet names.
+
 ## `module AltCover.Xhtml`
 In `AltCover.FSApi.dll`
 
 * `ConvertToBarChar: IXPathNavigable -> XmlDocument` and `public static XmlDocument ConvertToBarChart(IXPathNavigable navigable)`
+
+The input is in either NCover or OpenCover format
 
 ## `module AltCover.XmlUtilities`
 In `AltCover.FSApi.dll`
 
 * `ToXmlDocument: XDocument -> XmlDocument` and `public static XmlDocument ToXmlDocument(XDocument xDocument)`
 * `ToXDocument: XmlDocument -> XDocument` and `public static XDocument ToXDocument(XmkDocument xmlDocument)`
+
+General purpose interconversion utilities
 
 ***
 
