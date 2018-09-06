@@ -31,6 +31,13 @@ Fake.Testing.Common+FailedTestsException: NUnit test failed (251).
    at Fake.DotNet.Testing.NUnit3.NUnit3(FSharpFunc`2 setParams, IEnumerable`1 assemblies) in C:\proj\FAKE\src\app\Fake.DotNet.Testing.NUnit\NUnit3.fs:line 338
    at Targets.f@51-8(TargetParameter _arg10)
 ```
+***
+The use of SourceLink seems to have given rise to another set of intermittent issues; one is
+```
+FSC : error FS2014: A problem occurred writing the binary '/home/travis/build/SteveGilham/altcover/_Intermediate/AltCover.Visualizer/Release+AnyCPU/netcoreapp2.1/AltCover.Visualizer.dll': Warning: A call to SignFile failed (The process cannot access the file '/home/travis/build/SteveGilham/altcover/_Intermediate/AltCover.Visualizer/Release+AnyCPU/netcoreapp2.1/AltCover.Visualizer.dll' because it is being used by another process.) [/home/travis/build/SteveGilham/altcover/AltCover.Visualizer/altcover.visualizer.core.fsproj]
+```
+
+***
 
 Also, occasionally, something looking like a race in the depths of the FSharpLint MSBuild task
 ```
