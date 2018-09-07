@@ -46,7 +46,10 @@ or
 ```
 ***
 
-Also, occasionally, something looking like a race in the depths of the FSharpLint MSBuild task
+Of historical interest for the moment as FsharpLint is currently U/S for various reasons...
+
+
+Occasionally, something looking like a race in the depths of the FSharpLint MSBuild task
 ```
 error : Exception: Lint failed while analysing C:\projects\altcover\AltCover.Recorder\AltCover.Recorder.fsproj.
 error : Failed with: The CancellationTokenSource has been disposed.
