@@ -46,7 +46,7 @@ or
 ```
 ***
 
-Of historical interest for the moment as FsharpLint is currently U/S for various reasons...
+Of historical interest for the moment as FsharpLint is currently U/S (and thus omitted from the build anyway) for various reasons...
 
 
 Occasionally, something looking like a race in the depths of the FSharpLint MSBuild task
