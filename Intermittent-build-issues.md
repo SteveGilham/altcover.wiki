@@ -45,6 +45,8 @@ or
 /usr/share/dotnet/sdk/2.1.401/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.targets(129,5): error MSB4018: The "GenerateDepsFile" task failed unexpectedly. [/home/travis/build/SteveGilham/altcover/AltCover.Avalonia/altcover.avalonia.fsproj]
 ```
 ***
+***
+***
 
 Of historical interest for the moment as FsharpLint is currently U/S (and thus omitted from the build anyway) for various reasons...
 
