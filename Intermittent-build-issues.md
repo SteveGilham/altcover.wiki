@@ -32,13 +32,17 @@ Fake.Testing.Common+FailedTestsException: NUnit test failed (251).
    at Targets.f@51-8(TargetParameter _arg10)
 ```
 ***
-The use of SourceLink seems to have given rise to another set of intermittent issues; one is
+The use of SourceLink seems to have given rise to another set of intermittent issues like
 ```
 FSC : error FS2014: A problem occurred writing the binary '/home/travis/build/SteveGilham/altcover/_Intermediate/AltCover.Visualizer/Release+AnyCPU/netcoreapp2.1/AltCover.Visualizer.dll': Warning: A call to SignFile failed (The process cannot access the file '/home/travis/build/SteveGilham/altcover/_Intermediate/AltCover.Visualizer/Release+AnyCPU/netcoreapp2.1/AltCover.Visualizer.dll' because it is being used by another process.) [/home/travis/build/SteveGilham/altcover/AltCover.Visualizer/altcover.visualizer.core.fsproj]
 ```
-another
+or
 ```
 /usr/share/dotnet/sdk/2.1.401/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.targets(172,5): error MSB4018: The "GenerateRuntimeConfigurationFiles" task failed unexpectedly. [/home/travis/build/SteveGilham/altcover/AltCover.Avalonia/altcover.avalonia.fsproj]
+```
+or
+```
+/usr/share/dotnet/sdk/2.1.401/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.targets(129,5): error MSB4018: The "GenerateDepsFile" task failed unexpectedly. [/home/travis/build/SteveGilham/altcover/AltCover.Avalonia/altcover.avalonia.fsproj]
 ```
 ***
 
