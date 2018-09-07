@@ -3,6 +3,7 @@
 These are the most immediately useful pages for getting started
 
 * [Quick-start guide](https://github.com/SteveGilham/altcover/wiki/QuickStart-Guide)
+* [FAQ](https://github.com/SteveGilham/altcover/wiki/FAQ)
 * [`dotnet test` integration](https://github.com/SteveGilham/altcover/wiki/%60dotnet-test%60-integration)
 * [General usage/how-to](https://github.com/SteveGilham/altcover/wiki/Usage)
 * [MSBuild tasks](https://github.com/SteveGilham/altcover/wiki/MSBuild-tasks)
