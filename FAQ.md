@@ -1,0 +1,3 @@
+**If I use the Quick Start, I get the coverage including the unit test code. How do I exclude the unit test code?**
+
+Use the `-e` or `-assemblyExcludeFilter` command line argument (the `/p:AltCoverAssemblyExcludeFilter` MSBuild parameter). to exclude unit test assemblies (or other assemblies in the test stack which depend on the ones you're interested in covering e.g. test adapters).  This stops any visit instrumentation being written, but will still perform any necessary rewriting to link correctly against the instrumented assemblies, and to apply `--callContext` tracking.
