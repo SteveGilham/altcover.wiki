@@ -34,6 +34,10 @@ dotnet test /p:AltCover=true /p:AltCoverOpenCover=false
 ```
 for NCover format
 
+# I'm not interested in how well I cover my test code/I get coverage data from a third-party test runner, which is not of interest 
+
+Use the `/p:AltCoverAssemblyExcludeFilter` MSBuild property to exclude the test-related assemblies (unit tests, test runners) from coverage, while still fixing up linkage and supporting test call tracking.
+
 # I'm still using the full Framework on Windows or Mono on *nix
 ```
 MSBuild MySolution.sln
