@@ -65,7 +65,8 @@ In detail
 * --branchcover          Optional: Do not record line coverage.  Implies,
                                and is compatible with, the --opencover option.  
                                    Incompatible with --linecover.
-*  -?, --help, -h             Prints out the options.
+*  -?, --help, -h        Prints out the options.
+* -- ...                 Anything on the command line after a free-standing "--" is considered a separate command line to be executed after the instrumentation has been done.
 
 or
 
@@ -80,7 +81,7 @@ or
 *  -c, --cobertura=VALUE      Optional: File for Cobertura format version of the collected data
 *  -o, --outputFile=VALUE     Optional: write the recorded coverage to this file rather than overwriting the original report file.
 *  -?, --help, -h             Prints out the options.
-
+* -- ...                 Anything on the command line after a free-standing "--" is considered to be the command line arguments to pass to the executable.
 or
 
 *   ipmo                       Prints out the PowerShell script to import the associated PowerShell module
@@ -96,7 +97,7 @@ or
 
 * The `--callContext` argument is only used with `--opencover`, otherwise it has no effect.  Tracked methods are recorded at instrumentation time, but call context information is only recorded in runner mode, including `runner --collect`, which allows for heavier processing after the process terminates than the `ProcessExit` handler.
 
-* In runner mode, exactly one of a command to be executed (`-x`) or the `--collect` option is required.  
+* In runner mode, exactly one of a command to be executed (`-x`) or the `--collect` option is required.  If `--collect` is supplied then anything after a free-standing `--` is ignored.
 
 * In the `runner -x` case, before the executable is launched AltCover creates a file in the same folder as the previously nominated XML report, and while that file is present, the raw coverage data are written there, rather than being held in memory.  After the executable terminates, the data are read and processed into the XML report.  This file is the same one written by `altcover --save`
 
