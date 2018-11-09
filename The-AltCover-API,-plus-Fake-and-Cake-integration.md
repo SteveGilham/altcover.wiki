@@ -208,13 +208,15 @@ type Api =
 ```
 wraps the core API functions.  If the optional logging argument is not given, then `AltCover.Fake.Trace.Default` is assumed
 
-## `type Fake.DotNet.DotNet.Options` Extension method
+## `type Fake.DotNet.DotNet.Options` Extension method (in module `AltCover.Fake.DotNet`)
 * `member self.WithParameters (prepare:PrepareParams) (collect:CollectParams) : Fake.DotNet.DotNet.Options`
 
 Adds the result of `AltCover.DotNet.ToTestArguments` to the `CustomParams` member of the `Common` member
 
 ### Example
 ```
+open AltCover.Fake.DotNet
+...
   let p2 = { AltCover.PrepareParams.Default with CallContext = [| "[Fact]"; "0" |] }
   let c2 = AltCover.CollectParams.Default
 
