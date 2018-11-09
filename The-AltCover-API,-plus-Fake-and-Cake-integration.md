@@ -7,10 +7,19 @@ In `AltCover.exe` (`.dll` for .net core) we find the core functions correspondin
 * `Collect : CollectParams -> Logging -> int`
 * `Ipmo : unit -> string`
 * `Version : unit -> string`
+* `toolPath : Implementation -> string`
 
 where `int` results are 0 for success and otherwise for failure (this would be the return code of the operation if run as a command-line function); and the other data types are
 
 ```
+[<NoComparison>]
+type Implementation =
+  | DotNetCore
+  | Framework
+```
+to indicate which command-line executable from the current NuGet package to return
+```
+[<NoComparison>]
 type AltCover.CollectParams =
   {RecorderDirectory: String;
    WorkingDirectory: String;
@@ -21,28 +30,31 @@ type AltCover.CollectParams =
    OutputFile: String;
    CommandLine: String;}
   with
+    [<Obsolete>]
     static member Default : CollectParams
+    static member Create() : CollectParams
     member Validate : bool -> string array
   end
 ```
-where the `Default` instance has all string values empty; `Validate` does simple checking of the arguments without causing any changes to the system; set the input argument `true` if the Prepare step has already run (and there should be instrumented code the `RecorderDirectory`; returns all the problems that the application command-line could report, so empty is success.
+where the `Default` instance has all string values empty; `Create()` returns an instance with all string values empty; `Validate` does simple checking of the arguments without causing any changes to the system; set the input argument `true` if the Prepare step has already run (and there should be instrumented code the `RecorderDirectory`; returns all the problems that the application command-line could report, so empty is success.
 ```
+[<NoComparison>]
 type AltCover.PrepareParams =
   {InputDirectory: String;
    OutputDirectory: String;
-   SymbolDirectories: string array;
-   Dependencies: string array;
-   Keys: string array;
+   SymbolDirectories: string seq;
+   Dependencies: string seq;
+   Keys: string seq;
    StrongNameKey: String;
    XmlReport: String;
-   FileFilter: string array;
-   AssemblyFilter: string array;
-   AssemblyExcludeFilter: string array;
-   TypeFilter: string array;
-   MethodFilter: string array;
-   AttributeFilter: string array;
-   PathFilter: string array;
-   CallContext: string array;
+   FileFilter: string seq;
+   AssemblyFilter: string seq;
+   AssemblyExcludeFilter: string seq;
+   TypeFilter: string seq;
+   MethodFilter: string seq;
+   AttributeFilter: string seq;
+   PathFilter: string seq;
+   CallContext: string seq;
    OpenCover: bool;
    InPlace: bool;
    Save: bool;
@@ -51,11 +63,13 @@ type AltCover.PrepareParams =
    BranchCover: bool;
    CommandLine: String;}
   with
-    static member Default : PrepareParams
+    [<Obsolete>]
+    static member Default : CollectParams
+    static member Create() : CollectParams
     member Validate : unit -> string array
   end
 ```
-where the `Default` instance has all empty or `false` fields except `OpenCover`, `InPlace` and `Save` are `true`; `Validate` does simple checking of the arguments without causing any changes to the system; returns all the problems that the application command-line could report, so empty is success.
+where the `Default` instance has all empty or `false` fields except `OpenCover`, `InPlace` and `Save` are `true`; `Create()` returns an instance that has all empty or `false` fields except `OpenCover`, `InPlace` and `Save` are `true`; `Validate` does simple checking of the arguments without causing any changes to the system; returns all the problems that the application command-line could report, so empty is success.
 and
 ```
 type AltCover.Logging =
@@ -210,15 +224,18 @@ wraps the core API functions.  If the optional logging argument is not given, th
 
 ## `type Fake.DotNet.DotNet.Options` Extension method (in module `AltCover.Fake.DotNet`)
 * `member self.WithParameters (prepare:PrepareParams) (collect:CollectParams) : Fake.DotNet.DotNet.TestOptions`
-
 Adds the result of `AltCover.DotNet.ToTestArguments` to the `CustomParams` member of the `Common` member
+* `member self.WithImportModule () : Fake.DotNet.DotNet.TestOptions`
+Adds "/p:AltCoverIpmo=true"  to the `CustomParams` member of the `Common` member
+* `member self.WithGetVersion () : Fake.DotNet.DotNet.TestOptions`
+Adds "/p:AltCoverGetVersion=true"  to the `CustomParams` member of the `Common` member
 
 ### Example
 ```
 open AltCover.Fake.DotNet
 ...
-  let p2 = { AltCover.PrepareParams.Default with CallContext = [| "[Fact]"; "0" |] }
-  let c2 = AltCover.CollectParams.Default
+  let p2 = { AltCover.PrepareParams.Create () with CallContext = [| "[Fact]"; "0" |] }
+  let c2 = AltCover.CollectParams.Create ()
 
   let setBaseOptions (o:DotNet.Options) =
     { o with WorkingDirectory = Path.getFullName "./_DotnetTest"
