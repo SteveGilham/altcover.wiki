@@ -1,6 +1,6 @@
 # The AltCover.Fake package
 
-This provides helpers to drive command-line AltCover (or `dotnet test` with AltCover) from any of the other packages.  In these scenarios, AltCover operates outside the Fake buildprocess.
+This provides helpers to drive command-line AltCover (or `dotnet test` with AltCover) from any of the other packages.  In these scenarios, AltCover operates outside the Fake build process.
 The slightly awkward `AltCover_Fake` namespace was chosen to allow co-existence with the previous in-process API's `AltCover.Fake` names.
 
 ## `module AltCover_Fake.DotNet.Testing.AltCover`
@@ -54,7 +54,7 @@ type AltCover.PrepareParams =
     member withCommandLine args : string list -> CollectParams
   end
 ```
-with the same fields as the in-process version.  As before, `Create()` returns an instance with all empty or `false` fields except `OpenCover`, `InPlace` and `Save` are `true`; `withCommandLine` uses FAKE's CreateProcess APIs to create a suitable `CommandLine` field (enquoting as required and concatenating the individual arguments).
+with the same fields as the in-process version.  As before, `Create()` returns an instance with all empty or `false` fields except `OpenCover`, `InPlace` and `Save` are `true`; `withCommandLine` uses FAKE's `CreateProcess` APIs to create a suitable `CommandLine` field (enquoting as required and concatenating the individual arguments).
 ```
 [<NoComparison>]
 type AltCover.ArgType =
