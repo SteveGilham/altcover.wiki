@@ -118,7 +118,7 @@ open AltCover_Fake.DotNet.Testing
     |> AltCover.run
 ```
 
-## `type Fake.DotNet.DotNet.Options` Extension methods (in module `AltCover_Fake.DotNet.DotNet`)
+## `type Fake.DotNet.DotNet.TestOptions` Extension methods (in module `AltCover_Fake.DotNet.DotNet`)
 * `member self.WithParameters (prepare:AltCover.PrepareParams) (collect:AltCover.CollectParams) : Fake.DotNet.DotNet.TestOptions`
 Adds the specified set of arguments to the `CustomParams` member of the `Common` member
 * `member self.WithImportModule () : Fake.DotNet.DotNet.TestOptions`
