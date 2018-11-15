@@ -82,6 +82,7 @@ or
 *  -o, --outputFile=VALUE     Optional: write the recorded coverage to this file rather than overwriting the original report file.
 *  -?, --help, -h             Prints out the options.
 * -- ...                 Anything on the command line after a free-standing "--" is considered to be the command line arguments to pass to the executable.
+
 or
 
 *   ipmo                       Prints out the PowerShell script to import the associated PowerShell module
