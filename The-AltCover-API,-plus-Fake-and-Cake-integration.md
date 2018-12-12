@@ -1,3 +1,6 @@
+_**Note**_ -- there will be breaking API changes at v5.0
+_**Note**_ -- the deprecated `CommandLine` fields in the F# API cannot usefully be marked [<Obsolete>] without obsoleting the entire record, so there is a run-time rather than compile-time warning.
+
 # F# core API
 
 ## `module AltCover.Api`
@@ -28,7 +31,8 @@ type AltCover.CollectParams =
    Threshold: String;
    Cobertura: String;
    OutputFile: String;
-   CommandLine: String;}
+   CommandLine: String; // deprecated
+   Command: String seq; // preferred}
   with
     [<Obsolete>]
     static member Default : CollectParams
@@ -36,7 +40,7 @@ type AltCover.CollectParams =
     member Validate : bool -> string array
   end
 ```
-where the `Default` instance has all string values empty; `Create()` returns an instance with all string values empty; `Validate` does simple checking of the arguments without causing any changes to the system; set the input argument `true` if the Prepare step has already run (and there should be instrumented code the `RecorderDirectory`; returns all the problems that the application command-line could report, so empty is success.
+where the `Default` instance has all values empty; `Create()` returns an instance with all values empty; `Validate` does simple checking of the arguments without causing any changes to the system; set the input argument `true` if the Prepare step has already run (and there should be instrumented code the `RecorderDirectory`; returns all the problems that the application command-line could report, so empty is success.
 ```
 [<NoComparison>]
 type AltCover.PrepareParams =
@@ -61,7 +65,8 @@ type AltCover.PrepareParams =
    Single: bool;
    LineCover: bool;
    BranchCover: bool;
-   CommandLine: String;}
+   CommandLine: String; // deprecated
+   CommandLine: String; //preferred}
   with
     [<Obsolete>]
     static member Default : CollectParams
@@ -156,7 +161,9 @@ where
         public string Threshold { get; set; }
         public string Cobertura { get; set; }
         public string OutputFile { get; set; }
+        [Obsolete("Please use AltCover.CollectArgs.Command instead instead.")]
         public string CommandLine { get; set; }
+        public string[] Command { get; set; }
         public static CollectArgs Default { get; }
         public string[] Validate(bool afterPreparation);
     }
@@ -187,7 +194,10 @@ where
         public bool Single { get; set; }
         public bool LineCover { get; set; }
         public bool BranchCover { get; set; }
+        [Obsolete("Please use AltCover.PrepareArgs.Command instead instead.")]
         public string CommandLine { get; set; }
+        public string[] Command { get; set; }
+
 
         public static PrepareArgs Default { get; }
         public string[] Validate();
