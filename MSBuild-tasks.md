@@ -24,7 +24,8 @@ Save‡
 Single⁑ 
 LineCover⁑ 
 BranchCover⁑ 
-CommandLine
+CommandLine // [<Obsolete>]
+Command†
 ```
 where these parameters are all optional strings (default empty) except as noted  
 † = optional array of strings, default empty  
@@ -44,10 +45,12 @@ Threshold
 Cobertura
 OutputFile
 
-CommandLine
+CommandLine // [<Obsolete>]
+Command†
 ```
 with all these parameters being optional strings (default empty) except as noted  
 ⸸ denotes a `[Required]` parameter  
+† = optional array of strings, default empty  
 
 ## Task `AltCover.PowerShell`
 This is the `ipmo` option and takes no parameters
@@ -56,5 +59,5 @@ This is the `ipmo` option and takes no parameters
 This is the `version` option and takes no parameters
 
 ## General
-The task parameters match the command line arguments in name and function, except that `SymbolDirectories` is pluralised, and `CommandLine` is everything after a `--` as one single string.  If `AltCover.Collect`'s `Executable` parameter is set, that switches the virtual `--collect` flag off.
+The task parameters match the command line arguments in name and function, except that `SymbolDirectories` is pluralised, and the deprecated `CommandLine` is everything after a `--` as one single string.  If `AltCover.Collect`'s `Executable` parameter is set, that switches the virtual `--collect` flag off.
 
