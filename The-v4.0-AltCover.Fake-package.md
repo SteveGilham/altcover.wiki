@@ -1,4 +1,4 @@
-# The AltCover.Fake package
+# The v4.0 AltCover.Fake package
 
 This provides helpers to drive command-line AltCover (or `dotnet test` with AltCover) from any of the other packages.  In these scenarios, AltCover operates outside the Fake build process.
 The slightly awkward `AltCover_Fake` namespace was chosen to allow co-existence with the previous in-process API's `AltCover.Fake` names.
