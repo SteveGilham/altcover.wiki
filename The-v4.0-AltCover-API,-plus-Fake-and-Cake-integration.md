@@ -10,17 +10,9 @@ In `AltCover.exe` (`.dll` for .net core) we find the core functions correspondin
 * `Collect : CollectParams -> Logging -> int`
 * `Ipmo : unit -> string`
 * `Version : unit -> string`
-* `toolPath : Implementation -> string`
 
-where `int` results are 0 for success and otherwise for failure (this would be the return code of the operation if run as a command-line function); and the other data types are
+where `int` results are 0 for success and otherwise for failure (this would be the return code of the operation if run as a command-line function); 
 
-```
-[<NoComparison>]
-type Implementation =
-  | DotNetCore
-  | Framework
-```
-to indicate which command-line executable from the current NuGet package to return
 ```
 [<NoComparison>]
 type AltCover.CollectParams =
@@ -221,16 +213,26 @@ In `AltCover.Fake.dll` (.net core only)
 Returns an instance of the core API Logging type that hooks into the `Fake.Core.Trace` facilities
 
 ## `type AltCover.Fake.Api`
+
+wraps the core API functions.  
+
+* `static member Collect : args:CollectParams * ?log:Logging -> int`
+* `static member Ipmo : unit -> string`
+* `static member Prepare : args:PrepareParams * ?log:Logging -> int`
+* `static member Version : unit -> string`
+* `toolPath : Implementation -> string`
+
+where `int` results are 0 for success and otherwise for failure (this would be the return code of the operation if run as a command-line function); and the `Implementation` type is
+
 ```
-type Api =
-  class
-    static member Collect : args:CollectParams * ?log:Logging -> int
-    static member Ipmo : unit -> string
-    static member Prepare : args:PrepareParams * ?log:Logging -> int
-    static member Version : unit -> string
-  end
+[<NoComparison>]
+type Implementation =
+  | DotNetCore
+  | Framework
 ```
-wraps the core API functions.  If the optional logging argument is not given, then `AltCover.Fake.Trace.Default` is assumed
+to indicate which command-line executable from the current NuGet package to return
+
+If the optional logging argument is not given, then `AltCover.Fake.Trace.Default` is assumed
 
 ## `type Fake.DotNet.DotNet.TestOptions` Extension method (in module `AltCover.Fake.DotNet`)
 * `member self.WithParameters (prepare:PrepareParams) (collect:CollectParams) : Fake.DotNet.DotNet.TestOptions`

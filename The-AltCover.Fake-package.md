@@ -1,60 +1,20 @@
-# The v4.0 AltCover.Fake package
+# The AltCover.Fake package
 
 This provides helpers to drive command-line AltCover (or `dotnet test` with AltCover) from any of the other packages.  In these scenarios, AltCover operates outside the Fake build process.
 The slightly awkward `AltCover_Fake` namespace was chosen to allow co-existence with the previous in-process API's `AltCover.Fake` names.
 
+## `module AltCover_Fake.DotNet.Testing.Primitive`
+This module is declared `[<RequireQualifiedAccess>]`
+Included data types `CollectParams` and `PrepareParams` are otherwise identical to `module AltCover.Primitive` of the in-process API.  There is no `Logging` type.
+
 ## `module AltCover_Fake.DotNet.Testing.AltCover`
 This module is declared `[<RequireQualifiedAccess>]`
-Included data types are
+Included data types are otherwise identical to `module AltCover.Primitive` of the in-process API, with the following exceptions
 
-```
-[<NoComparison>]
-type AltCover.CollectParams =
-  {RecorderDirectory: String;
-   WorkingDirectory: String;
-   Executable: String;
-   LcovReport: String;
-   Threshold: String;
-   Cobertura: String;
-   OutputFile: String;
-   CommandLine: String;}
-  with
-    static member Create() : unit -> CollectParams
-    member withCommandLine args : string list -> CollectParams
-  end
-```
-with the same fields as the in-process version.  As before, `Create()` returns an instance with all string values empty; `withCommandLine` uses FAKE's CreateProcess APIs to create a suitable `CommandLine` field (enquoting as required and concatenating the individual arguments).
-```
-[<NoComparison>]
-type AltCover.PrepareParams =
-  {InputDirectory: String;
-   OutputDirectory: String;
-   SymbolDirectories: string seq;
-   Dependencies: string seq;
-   Keys: string seq;
-   StrongNameKey: String;
-   XmlReport: String;
-   FileFilter: string seq;
-   AssemblyFilter: string seq;
-   AssemblyExcludeFilter: string seq;
-   TypeFilter: string seq;
-   MethodFilter: string seq;
-   AttributeFilter: string seq;
-   PathFilter: string seq;
-   CallContext: string seq;
-   OpenCover: bool;
-   InPlace: bool;
-   Save: bool;
-   Single: bool;
-   LineCover: bool;
-   BranchCover: bool;
-   CommandLine: String;}
-  with
-    static member Create() : unit -> CollectParams
-    member withCommandLine args : string list -> CollectParams
-  end
-```
-with the same fields as the in-process version.  As before, `Create()` returns an instance with all empty or `false` fields except `OpenCover`, `InPlace` and `Save` are `true`; `withCommandLine` uses FAKE's `CreateProcess` APIs to create a suitable `CommandLine` field (enquoting as required and concatenating the individual arguments).
+* `CollectParams` has no `Validate : bool -> string array` method
+* `PrepareParams` has no `Validate : unit -> string array` method
+* There is no `Logging` type
+* There are the following extra types
 ```
 [<NoComparison>]
 type AltCover.ArgType =
@@ -118,8 +78,12 @@ open AltCover_Fake.DotNet.Testing
     |> AltCover.run
 ```
 
+## module `AltCover_Fake.DotNet.Testing,DotNet`
+
+Contains type `CLIArgs` otherwise identical to the one in `module AltCover.DotNet`
+
 ## `type Fake.DotNet.DotNet.TestOptions` Extension methods (in module `AltCover_Fake.DotNet.DotNet`)
-* `member self.WithParameters (prepare:AltCover.PrepareParams) (collect:AltCover.CollectParams) : Fake.DotNet.DotNet.TestOptions`
+* `member self.WithParameters (prepare:AltCover.PrepareParams) (collect:AltCover.CollectParams) (force : AltCover_Fake.DotNet.Testing.DotNet.CLIArgs)  : Fake.DotNet.DotNet.TestOptions`
 Adds the specified set of arguments to the `CustomParams` member of the `Common` member
 * `member self.WithImportModule () : Fake.DotNet.DotNet.TestOptions`
 Adds "/p:AltCoverIpmo=true"  to the `CustomParams` member of the `Common` member
@@ -129,7 +93,24 @@ Adds "/p:AltCoverGetVersion=true"  to the `CustomParams` member of the `Common` 
 ### Example
 ```
 open AltCover_Fake.DotNet.DotNet
+open AltCover_Fake.DotNet.Testing
+open Fake.Core
+open Fake.DotNet
 ...
+  let ForceTrue = DotNet.CLIArgs.Force true
+    let p0 = Primitive.PrepareParams.Create()
+    let pp0 = AltCover.PrepareParams.Primitive p0
+    let c0 = Primitive.CollectParams.Create()
+    let p1 = { p0 with CallContext = [ "[Fact]"; "0" ]
+                       AssemblyFilter = [| "xunit" |] }
+    let pp1 = AltCover.PrepareParams.Primitive p1
+    let cc0 = AltCover.CollectParams.Primitive c0
+    DotNet.test
+      (fun to' ->
+      (to'.WithParameters pp1 cc0 ForceTrue |> withCLIArgs)
+      "dotnettest.fsproj"
+
+
   let p2 = { AltCover.PrepareParams.Create () with CallContext = [| "[Fact]"; "0" |] }
   let c2 = AltCover.CollectParams.Create()
 
@@ -137,5 +118,5 @@ open AltCover_Fake.DotNet.DotNet
     { o with WorkingDirectory = Path.getFullName "./_DotnetTest"
              Verbosity = Some DotNet.Verbosity.Minimal }
 
-  DotNet.test (fun to' -> to'.WithCommon(setBaseOptions).WithParameters p2 c2) "dotnettest.fsproj"
+  DotNet.test (fun to' -> to'.WithCommon(setBaseOptions).WithParameters p2 c2 ForceTrue) "dotnettest.fsproj"
 ```
