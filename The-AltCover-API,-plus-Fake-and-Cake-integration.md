@@ -1,7 +1,146 @@
 # F# core API v5.0
 
-## `module AltCover.Api`
-In `AltCover.exe` (`.dll` for .net core) we find the core functions corresponding to the MSBuild tasks; this part of the API is available in all variants of the AltCover NuGet package, even if in .net core scenarios, `AltCover.dll` may not be suitably located for the automagic linking to dependencies in the NuGet cache
+## Basic types
+
+In `AltCover.exe` (`.dll` for .net core) we find the descriptions of the basic tasks; this part of the API is available in all variants of the AltCover NuGet package, even if in .net core scenarios, `AltCover.dll` may not be suitably located for the automagic linking to dependencies in the NuGet cache
+
+### `module AltCover.Primitive` (Requires qualified access)
+
+```
+[<NoComparison>]
+type CollectParams =
+  {RecorderDirectory: String;
+   WorkingDirectory: String;
+   Executable: String;
+   LcovReport: String;
+   Threshold: String;
+   Cobertura: String;
+   OutputFile: String;
+   CommandLine: String seq;}
+  static member Create() : CollectParams
+```
+`Create()` returns an instance with all values empty
+
+```
+[<NoComparison>]
+type AltCover.PrepareParams =
+  {InputDirectory: String;
+   OutputDirectory: String;
+   SymbolDirectories: string seq;
+   Dependencies: string seq;
+   Keys: string seq;
+   StrongNameKey: String;
+   XmlReport: String;
+   FileFilter: string seq;
+   AssemblyFilter: string seq;
+   AssemblyExcludeFilter: string seq;
+   TypeFilter: string seq;
+   MethodFilter: string seq;
+   AttributeFilter: string seq;
+   PathFilter: string seq;
+   CallContext: string seq;
+   OpenCover: bool;
+   InPlace: bool;
+   Save: bool;
+   Single: bool;
+   LineCover: bool;
+   BranchCover: bool;
+   CommandLine: String seq;}
+  static member Create() : CollectParams
+```
+`Create()` returns an instance that has all empty or `false` fields except `OpenCover`, `InPlace` and `Save` are `true`
+```
+[<NoComparison; NoEquality>]
+type Logging =
+  {Info: String -> unit;
+   Warn: String -> unit;
+   Error: String -> unit;
+   Echo: String -> unit;}
+   static member Create() : Logging
+```
+`Create()` returns an instance that just discards all strings input.  For your particular use, direct message severities appropriately.  `Echo` is used to echo the synthetic command line in case of inconsistent inputs.
+
+### namespace `AltCover.FSApi`
+
+This contains the core functions and types corresponding to the MSBuild tasks
+
+```
+[<NoComparison>]
+type CollectParams =
+  | Primitive of Primitive.CollectParams
+  ...
+  member Validate : bool -> string array
+  member RecorderDirectory : unit -> String
+  member WorkingDirectory : unit -> String
+  member Executable : unit -> String
+  member LcovReport : unit -> String
+  member Threshold : unit -> String
+  member Cobertura : unit -> String
+  member OutputFile : unit -> String
+  member CommandLine : unit -> String seq
+```
+`Validate` does simple checking of the arguments without causing any changes to the system; set the input argument `true` if the Prepare step has already run (and there should be instrumented code the `RecorderDirectory`; returns all the problems that the application command-line could report, so empty is success.
+The other members are simple properties reading the values from the contained instance; null strings will be retrurned as null, but null sequences will be returned as empty ones.
+```
+[<ExcludeFromCodeCoverage; NoComparison>]
+type PrepareParams =
+  | Primitive of Primitive.PrepareParams
+  ...
+  member Validate : unit -> string array
+  member InputDirectory : unit -> String
+  member OutputDirectory : unit -> String
+  member SymbolDirectories : unit -> String list
+  member Dependencies : unit -> String list
+  member Keys : unit -> String list
+  member StrongNameKey : unit -> String
+  member XmlReport : unit -> String
+  member FileFilter : unit -> String list
+  member AssemblyFilter : unit -> String list
+  member AssemblyExcludeFilter : unit -> String list
+  member TypeFilter : unit -> String list
+  member MethodFilter : unit -> String list
+  member AttributeFilter : unit -> String list
+  member PathFilter : unit -> String list
+  member CallContext : unit -> String list
+  member OpenCover : unit -> bool
+  member InPlace : unit -> bool
+  member Save : unit -> bool
+  member Single : unit -> bool
+  member LineCover : unit -> bool
+  member BranchCover : unit -> bool
+  member CommandLine : unit -> String seq
+```  
+`Validate` does simple checking of the arguments without causing any changes to the system; returns all the problems that the application command-line could report, so empty is success.
+The other members are simple properties reading the values from the contained instance; null strings will be retrurned as null, but null sequences will be returned as empty ones.
+```
+[<NoComparison; NoEquality>]
+type Logging =
+  | Primitive of Primitive.Logging
+
+  static member Create() =
+    Primitive.Logging.Create() |> Primitive
+
+  static member ActionAdapter(a : Action<String>) =
+    match a with
+    | null -> ignore
+    | _ -> a.Invoke
+
+  member self.Error =
+    match self with
+    | Primitive p -> p.Error
+
+  member self.Warn =
+    match self with
+    | Primitive p -> p.Warn
+
+  member self.Echo =
+    match self with
+    | Primitive p -> p.Echo
+
+  member self.Info =
+    match self with
+    | Primitive p -> p.Info
+
 
 * `Prepare : PrepareParams -> Logging -> int`
 * `Collect : CollectParams -> Logging -> int`
