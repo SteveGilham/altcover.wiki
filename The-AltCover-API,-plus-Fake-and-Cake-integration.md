@@ -5,6 +5,7 @@
 In `AltCover.exe` (`.dll` for .net core) we find the descriptions of the basic tasks; this part of the API is available in all variants of the AltCover NuGet package, even if in .net core scenarios, `AltCover.dll` may not be suitably located for the automagic linking to dependencies in the NuGet cache
 
 ### `module AltCover.Primitive` (Requires qualified access)
+This module contains the weakly-typed, all strings, data structures in the style of Fake
 
 ```
 [<NoComparison>]
@@ -116,36 +117,31 @@ The other members are simple properties reading the values from the contained in
 [<NoComparison; NoEquality>]
 type Logging =
   | Primitive of Primitive.Logging
+  ...
+  static member Create() : Logging
+  static member ActionAdapter: Action<String> -> (String -> unit)
+  member Error : unit -> (String -> unit)
+  member self.Warn : unit -> (String -> unit)
+  member self.Echo : unit -> (String -> unit)
+  member self.Info : unit -> (String -> unit)
+```  
+`Create()` returns a pure sink instance; `ActionAdapter` is a helper for C# use, and the others just return from the underlying structure.
 
-  static member Create() =
-    Primitive.Logging.Create() |> Primitive
+### module `AltCover.Api`
 
-  static member ActionAdapter(a : Action<String>) =
-    match a with
-    | null -> ignore
-    | _ -> a.Invoke
+This contains the core API methods
 
-  member self.Error =
-    match self with
-    | Primitive p -> p.Error
-
-  member self.Warn =
-    match self with
-    | Primitive p -> p.Warn
-
-  member self.Echo =
-    match self with
-    | Primitive p -> p.Echo
-
-  member self.Info =
-    match self with
-    | Primitive p -> p.Info
-
-
-* `Prepare : PrepareParams -> Logging -> int`
-* `Collect : CollectParams -> Logging -> int`
+* `Prepare : FSApi.PrepareParams -> FSApi.Logging -> int`
+* `Collect : FSApi.CollectParams -> FSApi.Logging -> int`
 * `Ipmo : unit -> string`
 * `Version : unit -> string`
+
+### namespace AltCover
+
+This contains the [MSBuild tasks](https://github.com/SteveGilham/altcover/wiki/MSBuild-tasks)
+
+
+
 * `toolPath : Implementation -> string`
 
 where `int` results are 0 for success and otherwise for failure (this would be the return code of the operation if run as a command-line function); and the other data types are
