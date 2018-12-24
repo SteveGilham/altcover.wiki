@@ -24,6 +24,9 @@ Save‡
 Single⁑ 
 LineCover⁑ 
 BranchCover⁑ 
+```
+plus for v 4.0
+```
 CommandLine // [<Obsolete>]
 Command†
 ```
@@ -44,7 +47,9 @@ LcovReport
 Threshold
 Cobertura
 OutputFile
-
+```
+plus for v4.0
+```
 CommandLine // [<Obsolete>]
 Command†
 ```
