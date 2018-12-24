@@ -66,7 +66,7 @@ type AltCover.PrepareParams =
    LineCover: bool;
    BranchCover: bool;
    CommandLine: String; // deprecated
-   CommandLine: String; //preferred}
+   Command: String seq; //preferred}
   with
     [<Obsolete>]
     static member Default : CollectParams
