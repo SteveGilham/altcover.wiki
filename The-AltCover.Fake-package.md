@@ -78,8 +78,8 @@ open AltCover_Fake.DotNet.Testing
     |> AltCover.run
 ```
 
-## module `AltCover_Fake.DotNet.Testing,DotNet`
-
+## module `AltCover_Fake.DotNet.Testing.DotNet`
+This module is declared `[<RequireQualifiedAccess>]`
 Contains type `CLIArgs` otherwise identical to the one in `module AltCover.DotNet`
 
 ## `type Fake.DotNet.DotNet.TestOptions` Extension methods (in module `AltCover_Fake.DotNet.DotNet`)
