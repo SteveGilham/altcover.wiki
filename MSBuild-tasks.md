@@ -25,7 +25,11 @@ Single⁑
 LineCover⁑ 
 BranchCover⁑ 
 ```
-plus for v 4.0
+plus for v 5.0+
+```
+CommandLine†
+```
+or for v 4.0
 ```
 CommandLine // [<Obsolete>]
 Command†
@@ -48,7 +52,11 @@ Threshold
 Cobertura
 OutputFile
 ```
-plus for v4.0
+plus for v 5.0+
+```
+CommandLine†
+```
+or for v 4.0
 ```
 CommandLine // [<Obsolete>]
 Command†
