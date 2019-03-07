@@ -1,4 +1,4 @@
-# F# core API v5.0
+# F# core API v5.x
 
 ## Basic types
 
@@ -17,7 +17,8 @@ type CollectParams =
    Threshold: String;
    Cobertura: String;
    OutputFile: String;
-   CommandLine: String seq;}
+   CommandLine: String seq;
+   ExposeReturnCode : bool;} // new at 5.1
   static member Create() : CollectParams
 ```
 `Create()` returns an instance with all values empty
@@ -47,8 +48,10 @@ type AltCover.PrepareParams =
    Single: bool;
    LineCover: bool;
    BranchCover: bool;
-   CommandLine: String seq;}
-  static member Create() : CollectParams
+   CommandLine: String seq;
+   ExposeReturnCode : bool; // new at 5.1
+   SourceLink : bool;} // new at 5.1
+  static member Create() : PrepareParams
 ```
 `Create()` returns an instance that has all empty or `false` fields except `OpenCover`, `InPlace` and `Save` are `true`
 Fields that are not applicable to the use case or platform are silently ignored.
@@ -82,6 +85,7 @@ type CollectParams =
   member Cobertura : unit -> String
   member OutputFile : unit -> String
   member CommandLine : unit -> String seq
+  member ExposeReturnCode : unit -> bool // new at 5.1
 ```
 `Validate` does simple checking of the arguments without causing any changes to the system; set the input argument `true` if the Prepare step has already run (and there should be instrumented code the `RecorderDirectory`; returns all the problems that the application command-line could report, so empty is success.
 The other members are simple properties reading the values from the contained instance; null strings will be retrurned as null, but null sequences will be returned as empty ones.
@@ -115,6 +119,8 @@ type PrepareParams =
   member LineCover : unit -> bool
   member BranchCover : unit -> bool
   member CommandLine : unit -> String seq
+  member ExposeReturnCode : unit -> bool // new at 5.1
+  member SourceLink : unit -> bool // new at 5.1
 ```  
 `Validate` does simple checking of the arguments without causing any changes to the system; returns all the problems that the application command-line could report, so empty is success.
 The other members are simple properties reading the values from the contained instance; null strings will be retrurned as null, but null sequences will be returned as empty ones.
@@ -220,6 +226,7 @@ In `AltCover.CSApi.dll`, provides the equivalents of the above
         string Threshold { get; }
         string Cobertura { get; }
         string OutputFile { get; }
+        bool ExposeReturnCode { get; } // new at 5.1
         string[] CommandLine { get; }
 
         FSApi.CollectParams ToParameters();
@@ -252,6 +259,8 @@ In `AltCover.CSApi.dll`, provides the equivalents of the above
         bool Single { get; }
         bool LineCover { get; }
         bool BranchCover { get; }
+        bool ExposeReturnCode { get; } // new at 5.1
+        bool SourceLink { get; } // new at 5.1
 
         string[] CommandLine { get; }
 
@@ -274,6 +283,11 @@ In `AltCover.CSApi.dll`, provides the equivalents of the above
     {
         bool Force { get; }
     }
+
+    public interface ICLIArg2 : ICLIArg // new at 5.0
+    {
+        bool FailFast { get; }
+    }
 ```
 ### `namespace AltCover.Parameters.Primitive`
 
@@ -288,6 +302,7 @@ Provides default implementations
         public string Threshold { get; set; }
         public string Cobertura { get; set; }
         public string OutputFile { get; set; }
+        public bool ExposeReturnCode { get; set; } // new at 5.1
         public string[] CommandLine { get; set; }
 
         public FSApi.CollectParams ToParameters();
@@ -322,6 +337,8 @@ Provides default implementations
         public bool Single { get; set; }
         public bool LineCover { get; set; }
         public bool BranchCover { get; set; }
+        public bool ExposeReturnCode { get; set; } // new at 5.1
+        public bool SourceLink { get; set; } // new at 5.1
 
         public string[] CommandLine { get; set; }
 
@@ -344,9 +361,10 @@ Provides default implementations
         public static LogArgs Create();
     }
 
-    public interface CLIArgs : ICLIArg
+    public class CLIArgs : ICLIArg2 // new at 5.0
     {
         public bool Force { get; set; }
+        public bool FailFast { get; set; } // new at 5.0
     }
 ```
 The `Create()` methods return instances with all values empty, false or pure sink functions as approptiate to their type.
