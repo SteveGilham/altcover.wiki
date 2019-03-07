@@ -6,11 +6,11 @@ For driving AltCover and associated tools with Windows PowerShell or PowerShell 
 
 The full command line is 
 ```
-AltCover [/i[nputDirectory]=VALUE] [/o[utputDirectory]=VALUE] [/y|symbolDirectory=VALUE] [/d[ependency]=VALUE] [/sn|strongNameKey=VALUE] [/k[ey]=VALUE] [/x[mlReport]=VALUE] [/f[ileFilter]=VALUE] [/p[athFilter]=VALUE] [/s|assemblyFilter=VALUE] [/t|typeFilter=VALUE] [/m|methodFilter=VALUE] [/a|attributeFilter=VALUE] [/c[allContext]=VALUE] [--opencover] [--inplace] [--save] [--single] [--linecover|branchcover] [/?|h[elp]] [-- ] [...]
+AltCover [/i[nputDirectory]=VALUE] [/o[utputDirectory]=VALUE] [/y|symbolDirectory=VALUE] [/d[ependency]=VALUE] [/sn|strongNameKey=VALUE] [/k[ey]=VALUE] [/x[mlReport]=VALUE] [/f[ileFilter]=VALUE] [/p[athFilter]=VALUE] [/s|assemblyFilter=VALUE] [/t|typeFilter=VALUE] [/m|methodFilter=VALUE] [/a|attributeFilter=VALUE] [/c[allContext]=VALUE] [--opencover] [--inplace] [--save] [--single] [--linecover|branchcover] [--dropReturnCode] [--sourceLink] [/?|h[elp]] [-- ] [...]
 ```
 or
 ```
-AltCover Runner [/r[ecordingDirectory]=VALUE] [/w[orkingDirectory]=VALUE] [/x|executable=VALUE] [--collect] [/l[covReport]=VALUE] [/t[hreshold]=VALUE] [/c[obertura]=VALUE] [/o[utputFile]=VALUE] [/?|h[elp]] [-- ] [...]
+AltCover Runner [/r[ecordingDirectory]=VALUE] [/w[orkingDirectory]=VALUE] [/x|executable=VALUE] [--collect] [/l[covReport]=VALUE] [/t[hreshold]=VALUE] [/c[obertura]=VALUE] [/o[utputFile]=VALUE] [--dropReturnCode] [/?|h[elp]] [-- ] [...]
 ```  
 or
 ```
@@ -65,6 +65,10 @@ In detail
 * --branchcover          Optional: Do not record line coverage.  Implies,
                                and is compatible with, the --opencover option.  
                                    Incompatible with --linecover.
+* --dropReturnCode       Optional: Do not report any non-zero return code
+                               from a launched process.
+* --sourcelink           Optional: Display sourcelink URLs rather than file
+                               paths if present.
 *  -?, --help, -h        Prints out the options.
 * -- ...                 Anything on the command line after a free-standing "--" is considered a separate command line to be executed after the instrumentation has been done.
 
@@ -80,6 +84,7 @@ or
 *  -t, --threshold=VALUE  Optional: minimum acceptable coverage percentage (integer, 0 to 100).  If the coverage result is below threshold, the return code of the process is (threshold - actual) rounded up to the nearest integer.
 *  -c, --cobertura=VALUE      Optional: File for Cobertura format version of the collected data
 *  -o, --outputFile=VALUE     Optional: write the recorded coverage to this file rather than overwriting the original report file.
+* --dropReturnCode            Optional: Do not report any non-zero return code from a launched process.
 *  -?, --help, -h             Prints out the options.
 * -- ...                 Anything on the command line after a free-standing "--" is considered to be the command line arguments to pass to the executable.
 
