@@ -24,6 +24,7 @@ Save‡
 Single⁑ 
 LineCover⁑ 
 BranchCover⁑ 
+ExposeReturnCode‡ 
 ```
 plus for v 5.0+
 ```
@@ -51,6 +52,7 @@ LcovReport
 Threshold
 Cobertura
 OutputFile
+ExposeReturnCode‡ 
 ```
 plus for v 5.0+
 ```
@@ -64,6 +66,7 @@ Command†
 with all these parameters being optional strings (default empty) except as noted  
 ⸸ denotes a `[Required]` parameter  
 † = optional array of strings, default empty  
+‡ = Boolean, default `true`  
 
 ## Task `AltCover.PowerShell`
 This is the `ipmo` option and takes no parameters
