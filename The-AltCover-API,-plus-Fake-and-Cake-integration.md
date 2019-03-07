@@ -284,7 +284,7 @@ In `AltCover.CSApi.dll`, provides the equivalents of the above
         bool Force { get; }
     }
 
-    public interface ICLIArg2 : ICLIArg // new at 5.0
+    public interface ICLIArg2 : ICLIArg // new at 5.1
     {
         bool FailFast { get; }
     }
@@ -361,10 +361,10 @@ Provides default implementations
         public static LogArgs Create();
     }
 
-    public class CLIArgs : ICLIArg2 // new at 5.0
+    public class CLIArgs : ICLIArg2 // new at 5.1
     {
         public bool Force { get; set; }
-        public bool FailFast { get; set; } // new at 5.0
+        public bool FailFast { get; set; } // new at 5.1
     }
 ```
 The `Create()` methods return instances with all values empty, false or pure sink functions as approptiate to their type.
