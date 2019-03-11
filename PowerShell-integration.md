@@ -14,9 +14,9 @@ NAME
     Invoke-AltCover
 
 SYNTAX
-    Invoke-AltCover [-Runner] -RecorderDirectory <string> [-WorkingDirectory <string>] [-Executable <string>]
+    Invoke-AltCover -Runner -RecorderDirectory <string> [-WorkingDirectory <string>] [-Executable <string>]
     [-LcovReport <string>] [-Threshold <string>] [-Cobertura <string>] [-OutputFile <string>] [-CommandLine
-    <string[]>] [-DropReturnCode]  [<CommonParameters>]
+    <string[]>] [-DropReturnCode] [-SummaryFormat <Summary>] [<CommonParameters>]
 
     Invoke-AltCover [-CommandLine <string[]>] [-InputDirectory <string>] [-OutputDirectory <string>] [-SymbolDirectory
     <string[]>] [-Key <string[]>] [-StrongNameKey <string>] [-XmlReport <string>] [-FileFilter <string[]>]
@@ -41,6 +41,13 @@ REMARKS
 The arguments parallel the command-line executable; the main difference is that `-Runner` is a switch parameter that selects the runner-mode parameter set if present.
 
 The "working directory" used where mentioned in the parameter descriptions is the current set location in PowerShell, **_not_** the underlying current directory.
+
+The `Summary` enumeration has values
+* `Default` -- OpenCover format
+* `R` -- TeamCity with R for bRanch
+* `B` -- TeamCity with B for Block representing branch coverage
+* `RPlus` -- `R` + `Default`
+* `BPlus` -- `B` + `Default`
 
 **Note**: As Powershell informational output is suppressed by default in PowerShell 5+, the `-InformationAction Continue` option is needed to show the progress and summary information for the process if this is desired.
 
