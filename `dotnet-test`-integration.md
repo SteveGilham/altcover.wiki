@@ -35,9 +35,12 @@ And if you want more control over what happens to the files, then is is still po
 * `/p:AltCoverLineCover="true|false"` - set "true" to record only line coverage in OpenCover format
 * `/p:AltCoverBranchCover="true|false"` - set "true" to record only branch coverage in OpenCover format
 * `/p:AltCoverIpmo=true` to emit the `Import-Module` command needed to register the `pwsh` support
-* `/p:AltCoverGetVersion=true` to emit the current AltCover version
-* `/p:AltCoverForce=true` to force delete any left-over `__Saved` folders from previous runs (new at v 5.0; see [Issue #46](https://github.com/SteveGilham/altcover/issues/46))
-* `/p:AltCoverFailFast=true` to skip coverage collection if the unit tests fail (new at v 5.1)
+* `/p:AltCoverGetVersion=true|false` to emit the current AltCover version
+* `/p:AltCoverForce=true|false` to force delete any left-over `__Saved` folders from previous runs (new at v 5.0; see [Issue #46](https://github.com/SteveGilham/altcover/issues/46))
+* `/p:AltCoverFailFast=true|false` to skip coverage collection if the unit tests fail (new at v 5.1)
+* `/p:AltCoverSourceLink=true|false` to opt for SourceLink document URLs for tracked files (new at v 5.2)
+* `/p:AltCoverShowSummary=true|[ConsoleColor]` to echo the coverage summary to stdout (in the colour of choice, modulo what else your build process might be doing) if the string is a valid ConsoleColor name) N.B. if this option is present, with any non-empty value then the summary will be echoed (new at v 5.2)
+* `/p:AltCoverSummaryFormat=[+][B|R]` to opt for a TeamCity summary with either `B` or `R` for branch coverage accordingly, with the OpenCover format summary also present if `+` is given (new at v 5.2)
 
 **Note**: As MSBuild informational output is suppressed by default with `dotnet test`, and log verbosity has no fine-grained control, the `-v m` (`--verbosity minimal`) option is needed to show the progress and summary information for the instrumentation and collection process if this is desired.
 
