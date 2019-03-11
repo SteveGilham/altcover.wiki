@@ -78,7 +78,7 @@ This is the `ipmo` option and takes no parameters
 ## Task `AltCover.GetVersion`
 This is the `version` option and takes no parameters
 
-## Task `AltCover.Echo`
+## Task `AltCover.Echo` (v5.2)
 This writes a string to `stdout`
 ```
 Text⸸
