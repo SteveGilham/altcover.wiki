@@ -9,7 +9,7 @@ Included data types `CollectParams` and `PrepareParams` are otherwise identical 
 
 ## `module AltCover_Fake.DotNet.Testing.AltCover`
 This module is declared `[<RequireQualifiedAccess>]`
-Included data types are otherwise identical to `module AltCover.Primitive` of the in-process API, with the following exceptions
+Included data types are otherwise identical to `module AltCover.FSApi` of the in-process API, with the following exceptions
 
 * `CollectParams` has no `Validate : bool -> string array` method
 * `PrepareParams` has no `Validate : unit -> string array` method
