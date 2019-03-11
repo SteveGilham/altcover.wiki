@@ -10,7 +10,7 @@ AltCover [/i[nputDirectory]=VALUE] [/o[utputDirectory]=VALUE] [/y|symbolDirector
 ```
 or
 ```
-AltCover Runner [/r[ecordingDirectory]=VALUE] [/w[orkingDirectory]=VALUE] [/x|executable=VALUE] [--collect] [/l[covReport]=VALUE] [/t[hreshold]=VALUE] [/c[obertura]=VALUE] [/o[utputFile]=VALUE] [--dropReturnCode] [/?|h[elp]] [-- ] [...]
+AltCover Runner [/r[ecordingDirectory]=VALUE] [/w[orkingDirectory]=VALUE] [/x|executable=VALUE] [--collect] [/l[covReport]=VALUE] [/t[hreshold]=VALUE] [/c[obertura]=VALUE] [/o[utputFile]=VALUE] [--dropReturnCode] [--teamcity[:[+][R|B]]] [/?|h[elp]] [-- ] [...]
 ```  
 or
 ```
@@ -85,6 +85,7 @@ or
 *  -c, --cobertura=VALUE      Optional: File for Cobertura format version of the collected data
 *  -o, --outputFile=VALUE     Optional: write the recorded coverage to this file rather than overwriting the original report file.
 * --dropReturnCode            Optional: Do not report any non-zero return code from a launched process.
+* --teamcity[:VALUE]          Optional: Show summary in TeamCity format as well as/instead of the OpenCover summary
 *  -?, --help, -h             Prints out the options.
 * -- ...                 Anything on the command line after a free-standing "--" is considered to be the command line arguments to pass to the executable.
 
@@ -114,6 +115,8 @@ or
 * Filter values are semi-colon separated regular expressions, applied by type in the order as they are defined in the command line; any item whose name matches the expression will be excluded from the coverage reporting.  In the simplest case, with no special regex items, this means that a name containing the filter item as a sub-string will be excluded.
 
 * Except where being driven by AltCover in "runner" mode, coverage statistics are written to the file nominated by the `x|xmlReport=` parameter as instrumented assemblies are unloaded from an executing AppDomain, even if this is days or weeks later.  In practice the instrumented assemblies should be deleted after the relevant testing has been run, and the report file will thus be freed up.
+
+* valid arguments for `--teamcity` are `B`, `R`, `+B`, `+R` or nothing at all (same as `B`).  The letter indicates which symbol to use in the TeamCity format for branch coverage (`B` is for `Block`, which by experiment did show in the build report, and `R` is for `bRanch` which is documented, but did not show when I tried it), the optional `+` indicates that the OpenCover summary should also be emitted.
 
 * `ipmo` will print a string on Mono/non-Windows, but Windows PowerShell won't be there to make use of it.
 
