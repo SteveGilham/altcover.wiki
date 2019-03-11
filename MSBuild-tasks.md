@@ -57,6 +57,9 @@ ExposeReturnCode‡
 plus for v 5.0+
 ```
 CommandLine†
+SummaryFormat (v 5.2)
+Summary ✣ (v5.2)
+
 ```
 or for v 4.0
 ```
@@ -67,12 +70,23 @@ with all these parameters being optional strings (default empty) except as noted
 ⸸ denotes a `[Required]` parameter  
 † = optional array of strings, default empty  
 ‡ = Boolean, default `true`  
+✣ = denotes a `[Output]` string parameter
 
 ## Task `AltCover.PowerShell`
 This is the `ipmo` option and takes no parameters
 
 ## Task `AltCover.GetVersion`
 This is the `version` option and takes no parameters
+
+## Task `AltCover.Echo`
+This writes a string to `stdout`
+```
+Text⸸
+Colour
+```
+with all these parameters being optional strings (default empty) except as noted  
+⸸ denotes a `[Required]` parameter  
+
 
 ## General
 The task parameters match the command line arguments in name and function, except that `SymbolDirectories` is pluralised, and the deprecated `CommandLine` is everything after a `--` as one single string.  If `AltCover.Collect`'s `Executable` parameter is set, that switches the virtual `--collect` flag off.
