@@ -18,7 +18,9 @@ type CollectParams =
    Cobertura: String;
    OutputFile: String;
    CommandLine: String seq;
-   ExposeReturnCode : bool;} // new at 5.1
+   ExposeReturnCode : bool; // new at 5.1
+   SummaryFormat : String; // new at 5.2
+}
   static member Create() : CollectParams
 ```
 `Create()` returns an instance with all values empty
@@ -86,6 +88,7 @@ type CollectParams =
   member OutputFile : unit -> String
   member CommandLine : unit -> String seq
   member ExposeReturnCode : unit -> bool // new at 5.1
+  member SummaryFormat : unit -> String // new at 5.2
 ```
 `Validate` does simple checking of the arguments without causing any changes to the system; set the input argument `true` if the Prepare step has already run (and there should be instrumented code the `RecorderDirectory`; returns all the problems that the application command-line could report, so empty is success.
 The other members are simple properties reading the values from the contained instance; null strings will be retrurned as null, but null sequences will be returned as empty ones.
@@ -164,7 +167,12 @@ The API is extended in `AltCover.FSApi.dll`, which includes APIs used by the Pow
 ```
 type CLIArgs =
   | Force of bool
+  | FailFast of bool // new at v5.1
+  | ShowSummary of String // new at v5.2
+  | Many of CLIArgs seq // new at v5.1
   member ForceDelete : unit -> bool
+  member Fast : unit -> bool  // new at v5.1
+  member Summary : unit -> String // new at v5.2
 ```
 controls whether a left-over `__Saved` directory from a previous run should be forcibly deleted (default `false`) -- see Issue #46
 
@@ -226,7 +234,8 @@ In `AltCover.CSApi.dll`, provides the equivalents of the above
         string Threshold { get; }
         string Cobertura { get; }
         string OutputFile { get; }
-        bool ExposeReturnCode { get; } // new at 5.1
+        bool ExposeReturnCode { get; } // new at v5.1
+        string SummaryFormat { get; } // new at v5.2
         string[] CommandLine { get; }
 
         FSApi.CollectParams ToParameters();
@@ -284,9 +293,14 @@ In `AltCover.CSApi.dll`, provides the equivalents of the above
         bool Force { get; }
     }
 
-    public interface ICLIArg2 : ICLIArg // new at 5.1
+    public interface ICLIArg2 : ICLIArg // new at v5.1
     {
         bool FailFast { get; }
+    }
+
+    public interface ICLIArg3 : ICLIArg2 // new at v5.2
+    {
+        string ShowSummary { get; }
     }
 ```
 ### `namespace AltCover.Parameters.Primitive`
@@ -302,7 +316,8 @@ Provides default implementations
         public string Threshold { get; set; }
         public string Cobertura { get; set; }
         public string OutputFile { get; set; }
-        public bool ExposeReturnCode { get; set; } // new at 5.1
+        public bool ExposeReturnCode { get; set; } // new at v5.1
+        public string SummaryFormat { get; set; } // new at v5.2
         public string[] CommandLine { get; set; }
 
         public FSApi.CollectParams ToParameters();
@@ -361,10 +376,11 @@ Provides default implementations
         public static LogArgs Create();
     }
 
-    public class CLIArgs : ICLIArg2 // new at 5.1
+    public class CLIArgs : ICLIArg3 // new at v5.2 (as ICLIArg2 at v5.1, ICLIArg at v5.0)
     {
         public bool Force { get; set; }
-        public bool FailFast { get; set; } // new at 5.1
+        public bool FailFast { get; set; } // new at v5.1
+        public string ShowSummary { get; set; } // new at v5.2
     }
 ```
 The `Create()` methods return instances with all values empty, false or pure sink functions as approptiate to their type.
