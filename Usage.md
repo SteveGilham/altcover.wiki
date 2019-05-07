@@ -6,7 +6,7 @@ For driving AltCover and associated tools with Windows PowerShell or PowerShell 
 
 The full command line is 
 ```
-AltCover [/i[nputDirectory]=VALUE] [/o[utputDirectory]=VALUE] [/y|symbolDirectory=VALUE] [/d[ependency]=VALUE] [/sn|strongNameKey=VALUE] [/k[ey]=VALUE] [/x[mlReport]=VALUE] [/f[ileFilter]=VALUE] [/p[athFilter]=VALUE] [/s|assemblyFilter=VALUE] [/t|typeFilter=VALUE] [/m|methodFilter=VALUE] [/a|attributeFilter=VALUE] [/c[allContext]=VALUE] [--opencover] [--inplace] [--save] [--single] [--linecover|branchcover] [--dropReturnCode] [--sourceLink] [/?|h[elp]] [-- ] [...]
+AltCover [/i[nputDirectory]=VALUE] [/o[utputDirectory]=VALUE] [/y|symbolDirectory=VALUE] [/d[ependency]=VALUE] [/sn|strongNameKey=VALUE] [/k[ey]=VALUE] [/x[mlReport]=VALUE] [/f[ileFilter]=VALUE] [/p[athFilter]=VALUE] [/s|assemblyFilter=VALUE] [/t|typeFilter=VALUE] [/m|methodFilter=VALUE] [/a|attributeFilter=VALUE] [/c[allContext]=VALUE] [--opencover] [--inplace] [--save] [--single] [--linecover|branchcover] [--dropReturnCode] [--sourceLink] [--defer[:[+|-]]] [/?|h[elp]] [-- ] [...]
 ```
 or
 ```
@@ -69,6 +69,7 @@ In detail
                                from a launched process.
 * --sourcelink           Optional: Display sourcelink URLs rather than file
                                paths if present.
+* --defer[:VALUE]        Optional: Defer writing runner-mode coverage data until process exit, unless `--defer:-` (default) is given
 *  -?, --help, -h        Prints out the options.
 * -- ...                 Anything on the command line after a free-standing "--" is considered a separate command line to be executed after the instrumentation has been done.
 
@@ -118,6 +119,8 @@ or
 
 * valid arguments for `--teamcity` are `B`, `R`, `+B`, `+R` or nothing at all (same as `B`).  The letter indicates which symbol to use in the TeamCity format for branch coverage (`B` is for `Block`, which by experiment did show in the build report, and `R` is for `bRanch` which is documented, but did not show when I tried it), the optional `+` indicates that the OpenCover summary should also be emitted.
 
+* valid arguments for `--defer` are `+`, `-` or nothing at all (same as `+`).  `+` keeps coverage data in memory until process exit, `-` writes promptly to file in runner mode, i.e. acts as in previous releases since 1.6).
+
 * `ipmo` will print a string on Mono/non-Windows, but Windows PowerShell won't be there to make use of it.
 
 #### `-e` vs `-s` : what gives?
@@ -132,6 +135,8 @@ The distinction is that a single `-p` can exclude a folder `$(SolutionRoot)Gener
 
 There are three stages to the coverage operation -- instrumenting the code, exercising it, then presenting the results.  Classic `altcover` does the first, and as part of the process, injects the result presentation code into the system under test, to be run when the test process exits (as an exit handler).
 
-This essentially doesn't work in .net core (the exit handler doesn't have enough time to work), so the `runner` mode was introduced to wrap the test processing, catching coverage data as it was generated, through a named pipe connection, and then doing the presentation work after the tests completed (release 1.5).  The named pipe implementation proved unreliable as a cross-platform mechanism, so a file-based mechanism was adopted instead (release 1.6) that does work reliably in all places.
+This essentially doesn't work with `dotnet test` in .net core (the exit handler doesn't have enough time to work), so the `runner` mode was introduced to wrap the test processing, catching coverage data as it was generated, through a named pipe connection, and then doing the presentation work after the tests completed (release 1.5).  The named pipe implementation proved unreliable as a cross-platform mechanism, so a file-based mechanism was adopted instead (release 1.6) that does work reliably in all places.
 
 With the data being buffered to disk, rather than being stored entirely in memory in one or other process, the `--save` and `runner --collect` options were introduced (release 3.0) to do, respectively, the signalling to the system under test that it should dump live to an intermediate file, and the translation of the intermediate information into the final report, with the testing to be done at some point between, rather than having to run the tests through `altcover runner`.
+
+In release 5.3, the writing the collected data has been offloaded to an in-process data handler, which removes this constraint; the data collector is automatically hooked into the MSBuild process.
