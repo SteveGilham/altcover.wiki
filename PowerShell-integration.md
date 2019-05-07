@@ -51,6 +51,9 @@ The `Summary` enumeration has values
 
 **Note**: As Powershell informational output is suppressed by default in PowerShell 5+, the `-InformationAction Continue` option is needed to show the progress and summary information for the process if this is desired.
 
+Summary information is also written to the object pipeline from version 5.3
+
+
 ###    ConvertTo-Cobertura
 ```
 NAME
