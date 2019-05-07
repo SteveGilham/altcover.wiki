@@ -52,7 +52,9 @@ type AltCover.PrepareParams =
    BranchCover: bool;
    CommandLine: String seq;
    ExposeReturnCode : bool; // new at 5.1
-   SourceLink : bool;} // new at 5.1
+   SourceLink : bool; // new at 5.1
+   Defer : bool; // new at 5.3
+}
   static member Create() : PrepareParams
 ```
 `Create()` returns an instance that has all empty or `false` fields except `OpenCover`, `InPlace` and `Save` are `true`
@@ -124,6 +126,7 @@ type PrepareParams =
   member CommandLine : unit -> String seq
   member ExposeReturnCode : unit -> bool // new at 5.1
   member SourceLink : unit -> bool // new at 5.1
+  member Defer : unit -> bool // new at 5.3
 ```  
 `Validate` does simple checking of the arguments without causing any changes to the system; returns all the problems that the application command-line could report, so empty is success.
 The other members are simple properties reading the values from the contained instance; null strings will be retrurned as null, but null sequences will be returned as empty ones.
@@ -270,6 +273,7 @@ In `AltCover.CSApi.dll`, provides the equivalents of the above
         bool BranchCover { get; }
         bool ExposeReturnCode { get; } // new at 5.1
         bool SourceLink { get; } // new at 5.1
+        bool Defer { get; } // new at 5.3
 
         string[] CommandLine { get; }
 
@@ -354,6 +358,7 @@ Provides default implementations
         public bool BranchCover { get; set; }
         public bool ExposeReturnCode { get; set; } // new at 5.1
         public bool SourceLink { get; set; } // new at 5.1
+        public bool Defer { get; set; } // new at 5.3
 
         public string[] CommandLine { get; set; }
 
