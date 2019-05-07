@@ -29,12 +29,15 @@ ExposeReturnCode‡
 plus for v 5.0+
 ```
 CommandLine†
+SourceLink⁑ (v5.1)
+Defer⁑ (v5.3)
 ```
 or for v 4.0
 ```
 CommandLine // [<Obsolete>]
 Command†
 ```
+plus for 
 where these parameters are all optional strings (default empty) except as noted  
 † = optional array of strings, default empty  
 ‡ = Boolean, default `true`  
