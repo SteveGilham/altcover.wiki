@@ -24,7 +24,7 @@ AltCover version
 In detail
 
 *  -i, --inputDirectory=VALUE Optional: The folder containing assemblies to instrument (default: current directory)
-*  -o, --outputDirectory=VALUE Optional: The folder to receive the instrumented assemblies and their companions (default: sub-folder '__Instrumented' of the current directory; or '__Saved' if '--inplace' is set : see also `--inplace`)
+*  -o, --outputDirectory=VALUE Optional: The folder to receive the instrumented assemblies and their companions (default: sub-folder '__Instrumented' of the current directory; or '__Saved' if `--inplace` is set : see also `--inplace`)
 *  -y, --symbolDirectory=VALUE Optional, multiple: Additional directory to search for matching symbols for the assemblies in the input directory
 *  -d, --dependency=VALUE     Optional,multiple: assembly path to resolve missing reference.‡
 *  -k, --key=VALUE            Optional, multiple: any other strong-name key to use†
