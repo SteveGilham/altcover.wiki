@@ -24,14 +24,14 @@ AltCover version
 In detail
 
 *  -i, --inputDirectory=VALUE Optional: The folder containing assemblies to instrument (default: current directory)
-*  -o, --outputDirectory=VALUE Optional: The folder to receive the instrumented assemblies and their companions (default: sub-folder '__Instrumented' of the current directory; or '__Saved' if `--inplace` is set : see also `--inplace`)
+*  -o, --outputDirectory=VALUE Optional: The folder to receive the instrumented assemblies and their companions (default: sub-folder '__Instrumented' of the current directory; or '__Saved' if `--inplace` is set). See also `--inplace`
 *  -y, --symbolDirectory=VALUE Optional, multiple: Additional directory to search for matching symbols for the assemblies in the input directory
 *  -d, --dependency=VALUE     Optional,multiple: assembly path to resolve missing reference.‡
 *  -k, --key=VALUE            Optional, multiple: any other strong-name key to use†
 *  --sn, --strongNameKey=VALUE Optional: The default strong naming key to apply to instrumented assemblies (default: None)†
 *  -x, --xmlReport=VALUE      Optional: The output report template file (default: coverage.xml in the current directory)
 *  -f, --fileFilter=VALUE     Optional, multiple: source file name to exclude from instrumentation
-*   -p, --pathFilter=VALUE     Optional, multiple: source file path to exclude from instrumentation
+*  -p, --pathFilter=VALUE     Optional, multiple: source file path to exclude from instrumentation
 *  -s, --assemblyFilter=VALUE Optional, multiple: assembly name to exclude from instrumentation
 *  -e, --assemblyExcludeFilter=VALUE Optional, multiple: assembly which links other instrumented assemblies but for which internal details may be excluded
 *  -t, --typeFilter=VALUE     Optional, multiple: type name to exclude from instrumentation
