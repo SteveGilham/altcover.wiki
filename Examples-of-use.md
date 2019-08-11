@@ -9,6 +9,13 @@ C:\projects\altcover\packages\NUnit.ConsoleRunner.3.8.0\tools\nunit3-console.exe
 ```
 This is the way I used the c.2010 version (in the pre-OpenCover days), inserting the instrumentation step (which injects the coverage tracking into the assemblies, and prepares the coverage report) ahead of the unit tests (during which, the instrumentation records the coverage, and then writes it to the previously prepared report), and is probably the simplest approach for the classic framework or mono use cases.
 
+This can be done as a single step in the "Instrument and test now, classic mode" by putting the test executable call after a `--` on the command line 
+```
+C:\projects\altcover\_Binaries\AltCover\Debug+AnyCPU\AltCover.exe  /sn=C:\projects\altcover\Build\SelfTest.snk -s=Adapter -s=Mono -s=\.Recorder -s=Sample -s=nunit -e=Tests -t=System. -t=Sample3\.Class2 /o=./__UnitTestWithAltCover -x=C:\projects\altcover\_Reports\UnitTestWithAltCover.xml -- "C:\projects\altcover\packages\NUnit.ConsoleRunner.3.8.0\tools\nunit3-console.exe" "--noheader" "--labels=All" "--work=." "--result=./_Reports/UnitTestWithAltCoverReport.xml" "C:\projects\altcover\_Binaries\AltCover.Tests\Debug+AnyCPU\__UnitTestWithAltCover\AltCover.Tests.dll" "C:\projects\altcover\_Binaries\AltCover.Tests\Debug+AnyCPU\__UnitTestWithAltCover\Sample2.dll" 
+```
+
+Note though that in `--opencover` mode this just fills in the visit counts, and does not compute the derived quantities (percentage visited,CRAP score and the like). 
+
 ## Unit testing the .net framework/mono build with the "Runner" option
 This is an example of "Instrument now, test later, runner mode" use.  It's similar to the above, but instead of handling the coverage in-memory in the unit test process, it gets written to file, and is processed by the enclosing AltCover instance
 ```
