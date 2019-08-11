@@ -14,7 +14,7 @@ This can be done as a single step in the "Instrument and test now, classic mode"
 C:\projects\altcover\_Binaries\AltCover\Debug+AnyCPU\AltCover.exe  /sn=C:\projects\altcover\Build\SelfTest.snk -s=Adapter -s=Mono -s=\.Recorder -s=Sample -s=nunit -e=Tests -t=System. -t=Sample3\.Class2 /o=./__UnitTestWithAltCover -x=C:\projects\altcover\_Reports\UnitTestWithAltCover.xml -- "C:\projects\altcover\packages\NUnit.ConsoleRunner.3.8.0\tools\nunit3-console.exe" "--noheader" "--labels=All" "--work=." "--result=./_Reports/UnitTestWithAltCoverReport.xml" "C:\projects\altcover\_Binaries\AltCover.Tests\Debug+AnyCPU\__UnitTestWithAltCover\AltCover.Tests.dll" "C:\projects\altcover\_Binaries\AltCover.Tests\Debug+AnyCPU\__UnitTestWithAltCover\Sample2.dll" 
 ```
 
-Note though that in `--opencover` mode this just fills in the visit counts, and does not compute the derived quantities (percentage visited, CRAP score and the like). 
+Note though that in `--opencover` mode this just fills in the visit counts, and does not compute the derived quantities (percentage visited, CRAP score and the like), whether you do it in one line or two, because this is all being done in the short time window allotted to a Process Exit handler. 
 
 ## Unit testing the .net framework/mono build with the "Runner" option
 This is an example of "Instrument now, test later, runner mode" use.  It's similar to the above, but instead of handling the coverage in-memory in the unit test process, it gets written to file, and is processed by the enclosing AltCover instance
