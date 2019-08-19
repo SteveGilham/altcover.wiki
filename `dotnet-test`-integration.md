@@ -41,6 +41,8 @@ And if you want more control over what happens to the files, then is is still po
 * `/p:AltCoverSourceLink=true|false` to opt for SourceLink document URLs for tracked files (new at v 5.2)
 * `/p:AltCoverShowSummary=true|[ConsoleColor]` to echo the coverage summary to stdout (in the colour of choice, modulo what else your build process might be doing) if the string is a valid ConsoleColor name) N.B. if this option is present, with any non-empty value then the summary will be echoed (new at v 5.2)
 * `/p:AltCoverSummaryFormat=[+][B|R]` to opt for a TeamCity summary with either `B` or `R` for branch coverage accordingly, with the OpenCover format summary also present if `+` is given (new at v 5.2)
+* `/p:AltCoverKeys=`"pipe '|' separated list of paths to strong-name keys for re-signing assemblies (new at v 6.0)"
+* `/p:AltCoverStrongNameKey=`"path to default strong-name key for assemblies (new at v 6.0)"
 
 **Note**: As MSBuild informational output is suppressed by default with `dotnet test`, and log verbosity has no fine-grained control, the `-v m` (`--verbosity minimal`) option is needed to show the progress and summary information for the instrumentation and collection process if this is desired.
 
