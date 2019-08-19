@@ -98,8 +98,8 @@ or
 
 *   version                    Prints out the AltCover build version
 
-†  = Mono/.net Framework build only   
-‡  = .net core builds only
+†  = Mono/.net Framework build only before v6.0   
+‡  = .net core builds only before v6.0
 
 ### Notes
 
