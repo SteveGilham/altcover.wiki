@@ -18,8 +18,8 @@ SYNTAX
     [-LcovReport <string>] [-Threshold <string>] [-Cobertura <string>] [-OutputFile <string>] [-CommandLine
     <string[]>] [-DropReturnCode] [-SummaryFormat <Summary>] [<CommonParameters>]
 
-    Invoke-AltCover [-CommandLine <string[]>] [-InputDirectory <string>] [-OutputDirectory <string>] [-SymbolDirectory
-    <string[]>] [-Key <string[]>] [-StrongNameKey <string>] [-XmlReport <string>] [-FileFilter <string[]>]
+    Invoke-AltCover [-CommandLine <string[]>] [-InputDirectory <string[]>⁋] [-OutputDirectory <string[]>⁋] [-SymbolDirectory
+    <string[]>] [-Dependency <string[]>‡] [-Key <string[]>†] [-StrongNameKey <string>†] [-XmlReport <string>] [-FileFilter <string[]>]
     [-PathFilter <string[]>] [-AssemblyFilter <string[]>] [-AssemblyExcludeFilter <string[]>] [-TypeFilter <string[]>]
     [-MethodFilter <string[]>] [-AttributeFilter <string[]>] [-CallContext <string[]>] [-OpenCover] [-InPlace] [-Save]
     [-Single] [-LineCover] [-BranchCover] [-DropReturnCode] [-SourceLink] [-Defer] [<CommonParameters>]
@@ -35,8 +35,9 @@ REMARKS
     None
 ```
 
-† = .net Framework build/Windows PowerShell only  
-‡ = .net core/`pwsh` builds only  
+† = .net Framework build/Windows PowerShell only before v6.0  
+‡ = .net core/`pwsh` builds only before v6.0  
+⁋ = just `<string>` before v6.0  
 
 The arguments parallel the command-line executable; the main difference is that `-Runner` is a switch parameter that selects the runner-mode parameter set if present.
 
