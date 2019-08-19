@@ -1,4 +1,6 @@
-# F# core API v5.x
+# F# core API v5.x/6.x
+
+v6.0 changes/replaces the `InputDirectory` and `OutputDirectory` fields
 
 ## Basic types
 
@@ -29,8 +31,8 @@ Fields that are not applicable to the use case or platform are silently ignored.
 ```
 [<NoComparison>]
 type AltCover.PrepareParams =
-  {InputDirectory: String;
-   OutputDirectory: String;
+  {InputDirectory: String; // InputDirectories : String seq at v6.x
+   OutputDirectory: String; // OutputDirectories : String seq at v6.x
    SymbolDirectories: string seq;
    Dependencies: string seq;
    Keys: string seq;
@@ -102,8 +104,8 @@ type PrepareParams =
   | Primitive of Primitive.PrepareParams
   ...
   member Validate : unit -> string array
-  member InputDirectory : unit -> String
-  member OutputDirectory : unit -> String
+  member InputDirectory : unit -> String // member InputDirectories : unit -> String list at v6.0
+  member OutputDirectory : unit -> String // member OutputDirectories : unit -> String list at v6.0
   member SymbolDirectories : unit -> String list
   member Dependencies : unit -> String list
   member Keys : unit -> String list
@@ -249,8 +251,8 @@ In `AltCover.CSApi.dll`, provides the equivalents of the above
 
     public interface IPrepareArgs
     {
-        string InputDirectory { get; }
-        string OutputDirectory { get; }
+        string InputDirectory { get; } // string[]  InputDirectories { get; } at v6.0
+        string OutputDirectory { get; } // string[]  OutputDirectories { get; } at v6.0
         string[] SymbolDirectories { get; }
         string[] Dependencies { get; }
         string[] Keys { get; }
@@ -334,8 +336,8 @@ Provides default implementations
 
     public interface PrepareArgs : IPrepareArgs
     {
-        public string InputDirectory { get; set; }
-        public string OutputDirectory { get; set; }
+        public string InputDirectory { get; set; } // public string[] InputDirectories { get; set; } at v6.0
+        public string OutputDirectory { get; set; } // public string[] OutputDirectory { get; set; } at v6.0
         public string[] SymbolDirectories { get; set; }
         public string[] Dependencies { get; set; }
         public string[] Keys { get; set; }
