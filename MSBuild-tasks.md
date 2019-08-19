@@ -41,8 +41,8 @@ plus for
 where these parameters are all optional strings (default empty) except as noted  
 † = optional array of strings, default empty  
 ‡ = Boolean, default `true`  
-⁋ = Mono/.net Framework build only (before v6.0) 
-_*_ =  .net core builds only (before v6.0) 
+⁋ = Mono/.net Framework build only (before v6.0)  
+_*_ =  .net core builds only (before v6.0)  
 ⁑ = Boolean, default `false`
 
 ## Task `AltCover.Collect`
