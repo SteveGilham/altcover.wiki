@@ -44,6 +44,8 @@ And if you want more control over what happens to the files, then is is still po
 * `/p:AltCoverKeys=`"pipe '|' separated list of paths to strong-name keys for re-signing assemblies (new at v 6.0)"
 * `/p:AltCoverStrongNameKey=`"path to default strong-name key for assemblies (new at v 6.0)"
 
+**Note**: The pipe character `|` is used as a separator because the previous choice of `;` didn't play nice with MSBuild. In v6.0.700 or later, to introduce a `|` into a regex, escape it in by doubling (`||`); if a triplet `|||` or longer is present, doubling gets grouped from the left.
+
 **Note**: As MSBuild informational output is suppressed by default with `dotnet test`, and log verbosity has no fine-grained control, the `-v m` (`--verbosity minimal`) option is needed to show the progress and summary information for the instrumentation and collection process if this is desired.
 
 **Note**: In the case of multiple target frameworks the framework identifier will be inserted ahead of the extension (if any) of the file name given in `/p:AltCoverXmlReport` just as for the default `coverage.xml` name.
