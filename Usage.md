@@ -113,7 +113,7 @@ or
 
 * Before v6.0 the strong-name key arguments (`-k`, `--sn`) were not available in the .net core build.  At v6.0, AltCover includes a work-around for what was a netstandard1.3 limitation in Mono.Cecil (suitable APIs weren't there), in anticipation of this being included formally in a future Mono.Cecil 0.11 release with netstandard2.0 support.
 
-* Filter values are semi-colon separated regular expressions, applied by type in the order as they are defined in the command line; any item whose name matches the expression will be excluded from the coverage reporting.  In the simplest case, with no special regex items, this means that a name containing the filter item as a sub-string will be excluded.
+* Filter values are semi-colon (`;`) separated regular expressions, applied by type in the order as they are defined in the command line; any item whose name matches the expression will be excluded from the coverage reporting.  In the simplest case, with no special regex items, this means that a name containing the filter item as a sub-string will be excluded.  In v6.0.700 or later, should the need ever arise to have a semi-colon in a regex, then escape it in by doubling (`;;`); if a triplet `;;;` or longer is present, doubling gets grouped from the left.
 
 * Except where being driven by AltCover in "runner" mode, coverage statistics are written to the file nominated by the `x|xmlReport=` parameter as instrumented assemblies are unloaded from an executing AppDomain, even if this is days or weeks later.  In practice the instrumented assemblies should be deleted after the relevant testing has been run, and the report file will thus be freed up.
 
