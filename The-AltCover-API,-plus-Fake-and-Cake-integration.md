@@ -56,6 +56,7 @@ type AltCover.PrepareParams =
    ExposeReturnCode : bool; // new at 5.1
    SourceLink : bool; // new at 5.1
    Defer : bool; // new at 5.3
+   LocalSource : bool; // new at 6.1
 }
   static member Create() : PrepareParams
 ```
@@ -129,6 +130,7 @@ type PrepareParams =
   member ExposeReturnCode : unit -> bool // new at 5.1
   member SourceLink : unit -> bool // new at 5.1
   member Defer : unit -> bool // new at 5.3
+  member LocalSource : unit -> bool // new at 6.1
 ```  
 `Validate` does simple checking of the arguments without causing any changes to the system; returns all the problems that the application command-line could report, so empty is success.
 The other members are simple properties reading the values from the contained instance; null strings will be retrurned as null, but null sequences will be returned as empty ones.
@@ -276,6 +278,7 @@ In `AltCover.CSApi.dll`, provides the equivalents of the above
         bool ExposeReturnCode { get; } // new at 5.1
         bool SourceLink { get; } // new at 5.1
         bool Defer { get; } // new at 5.3
+        bool LocalSource { get; } // new at 6.1
 
         string[] CommandLine { get; }
 
@@ -361,6 +364,7 @@ Provides default implementations
         public bool ExposeReturnCode { get; set; } // new at 5.1
         public bool SourceLink { get; set; } // new at 5.1
         public bool Defer { get; set; } // new at 5.3
+        public bool LocalSource { get; set; } // new at 6.1  
 
         public string[] CommandLine { get; set; }
 
