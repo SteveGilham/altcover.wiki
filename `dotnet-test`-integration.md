@@ -43,6 +43,7 @@ And if you want more control over what happens to the files, then is is still po
 * `/p:AltCoverSummaryFormat=[+][B|R]` to opt for a TeamCity summary with either `B` or `R` for branch coverage accordingly, with the OpenCover format summary also present if `+` is given (new at v 5.2)
 * `/p:AltCoverKeys=`"pipe '|' separated list of paths to strong-name keys for re-signing assemblies (new at v 6.0)"
 * `/p:AltCoverStrongNameKey=`"path to default strong-name key for assemblies (new at v 6.0)"
+* `/p:AltCoverLocalSource=true|false` to ignore assemblies with `.pdb`s that don't refer to local source (new at v 6.1)"
 
 **Note**: The pipe character `|` is used as a separator because the previous choice of `;` didn't play nice with MSBuild. In v6.0.700 or later, to introduce a `|` into a regex, escape it in by doubling (`||`); if a triplet `|||` or longer is present, doubling gets grouped from the left.  Sample use : `/p:AltCoverAssemblyExcludeFilter='^(?!(NameA||NameB)).*$'` to include only `NameA` or `NameB`.
 
