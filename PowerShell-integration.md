@@ -22,7 +22,7 @@ SYNTAX
     <string[]>] [-Dependency <string[]>‡] [-Key <string[]>†] [-StrongNameKey <string>†] [-XmlReport <string>] [-FileFilter <string[]>]
     [-PathFilter <string[]>] [-AssemblyFilter <string[]>] [-AssemblyExcludeFilter <string[]>] [-TypeFilter <string[]>]
     [-MethodFilter <string[]>] [-AttributeFilter <string[]>] [-CallContext <string[]>] [-OpenCover] [-InPlace] [-Save]
-    [-Single] [-LineCover] [-BranchCover] [-DropReturnCode] [-SourceLink] [-Defer] [<CommonParameters>]
+    [-Single] [-LineCover] [-BranchCover] [-DropReturnCode] [-SourceLink] [-Defer] [-LocalSource] [<CommonParameters>]
 
     Invoke-AltCover [-Version]  [<CommonParameters>]
 
