@@ -6,7 +6,7 @@ For driving AltCover and associated tools with Windows PowerShell or PowerShell 
 
 The full command line is 
 ```
-AltCover [/i[nputDirectory]=VALUE] [/o[utputDirectory]=VALUE] [/y|symbolDirectory=VALUE] [/d[ependency]=VALUE] [/sn|strongNameKey=VALUE] [/k[ey]=VALUE] [/x[mlReport]=VALUE] [/f[ileFilter]=VALUE] [/p[athFilter]=VALUE] [/s|assemblyFilter=VALUE] [/t|typeFilter=VALUE] [/m|methodFilter=VALUE] [/a|attributeFilter=VALUE] [/c[allContext]=VALUE] [--opencover] [--inplace] [--save] [--single] [--linecover|branchcover] [--dropReturnCode] [--sourceLink] [--defer[:[+|-]]] [/?|h[elp]] [-- ] [...]
+AltCover [/i[nputDirectory]=VALUE] [/o[utputDirectory]=VALUE] [/y|symbolDirectory=VALUE] [/d[ependency]=VALUE] [/sn|strongNameKey=VALUE] [/k[ey]=VALUE] [/x[mlReport]=VALUE] [/f[ileFilter]=VALUE] [/p[athFilter]=VALUE] [/s|assemblyFilter=VALUE] [/t|typeFilter=VALUE] [/m|methodFilter=VALUE] [/a|attributeFilter=VALUE] [/l[ocalSource]] [/c[allContext]=VALUE] [--opencover] [--inplace] [--save] [--single] [--linecover|branchcover] [--dropReturnCode] [--sourceLink] [--defer[:[+|-]]] [/?|h[elp]] [-- ] [...]
 ```
 or
 ```
@@ -37,6 +37,7 @@ In detail
 *  -t, --typeFilter=VALUE     Optional, multiple: type name to exclude from instrumentation
 *  -m, --methodFilter=VALUE   Optional, multiple: method name to exclude from instrumentation
 *  -a, --attributeFilter=VALUE Optional, multiple: attribute name to exclude from instrumentation
+*  -l, --localSource          Don't instrument code for which the source file is not present.
 *  -c, --callContext=VALUE    Optional, multiple: Tracking either times of visits in ticks or designated method calls
                                leading to the visits.  
                                    A single digit 0-7 gives the number of
@@ -102,6 +103,8 @@ or
 ‡  = .net core builds only before v6.0
 
 ### Notes
+
+* If the `--localSource` argument is given, the process checks the first source file path that it finds in the debug symbols for each assembly, and if that file is not found on the current machine, the assembly is treated as if the symbols file did not exist.
 
 * The `--dependency` argument will expand environment variables in the paths from release 4.0.653; %USERPROFILE%, %ProgramFiles% and %NUGET_PACKAGES% are likely to be the most useful here, e.g. `%ProgramFiles%/dotnet/shared/Microsoft.AspNetCore.App/2.1.5/Microsoft.AspNetCore.Cryptography.KeyDerivation.dll` or similar to pick up ASP.Net Core assemblies needed for type references
 
