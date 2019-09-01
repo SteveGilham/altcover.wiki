@@ -37,7 +37,11 @@ or for v 4.0
 CommandLine // [<Obsolete>]
 Command†
 ```
-plus for 
+plus for v6.1
+```
+LocalSource⁑
+```
+
 where these parameters are all optional strings (default empty) except as noted  
 † = optional array of strings, default empty  
 ‡ = Boolean, default `true`  
