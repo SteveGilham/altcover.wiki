@@ -17,7 +17,7 @@ And if you want more control over what happens to the files, then is is still po
 
 ## Other parameters
 
-* `/p:AltCoverXmlReport=`"path to the xml report"
+* `/p:AltCoverXmlReport=`"path to the xml report" default: `coverage.xml` in the project directory)
 * `/p:AltCoverOpenCover="true|false"` - set "false" for NCover output
 * `/p:AltCoverFileFilter=`"pipe '|' separated list of file name regexes"
 * `/p:AltCoverPathFilter=`"pipe '|' separated list of file path regexes"
