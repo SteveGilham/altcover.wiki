@@ -6,7 +6,7 @@ For driving AltCover and associated tools with Windows PowerShell or PowerShell 
 
 The full command line is 
 ```
-AltCover [/i[nputDirectory]=VALUE] [/o[utputDirectory]=VALUE] [/y|symbolDirectory=VALUE] [/d[ependency]=VALUE] [/sn|strongNameKey=VALUE] [/k[ey]=VALUE] [/x[mlReport]=VALUE] [/f[ileFilter]=VALUE] [/p[athFilter]=VALUE] [/s|assemblyFilter=VALUE] [/t|typeFilter=VALUE] [/m|methodFilter=VALUE] [/a|attributeFilter=VALUE] [/l[ocalSource]] [/c[allContext]=VALUE] [--opencover] [--inplace] [--save] [--single] [--linecover|branchcover] [--dropReturnCode] [--sourceLink] [--defer[:[+|-]]] [/?|h[elp]] [-- ] [...]
+AltCover [/i[nputDirectory]=VALUE] [/o[utputDirectory]=VALUE] [/y|symbolDirectory=VALUE] [/d[ependency]=VALUE] [/sn|strongNameKey=VALUE] [/k[ey]=VALUE] [/x[mlReport]=VALUE] [/f[ileFilter]=VALUE] [/p[athFilter]=VALUE] [/s|assemblyFilter=VALUE] [/t|typeFilter=VALUE] [/m|methodFilter=VALUE] [/a|attributeFilter=VALUE] [/l[ocalSource]] [/c[allContext]=VALUE] [--opencover] [--inplace] [--save] [--single] [--linecover|branchcover] [--dropReturnCode] [--sourceLink] [--defer[:[+|-]]] [/v[isibleBranches]] [/?|h[elp]] [-- ] [...]
 ```
 or
 ```
@@ -54,23 +54,25 @@ In detail
                                names (fully qualified if the string contains
                                any "." characters).  
                                    Incompatible with --single  
-* --opencover            Optional: Generate the report in OpenCover format
-* --inplace              Optional: Instrument the inputDirectory, rather than the outputDirectory (e.g. for dotnet test)
-* --save                 Optional: Write raw coverage data to file for later processing
-* --single               Optional: only record the first hit at any
-                               location.  
+* --opencover            Generate the report in OpenCover format
+* --inplace              Instrument the inputDirectory, rather than the outputDirectory (e.g. for dotnet test)
+* --save                 Write raw coverage data to file for later processing
+* --single               only record the first hit at any location.  
                                    Incompatible with --callContext.
-* --linecover            Optional: Do not record branch coverage.  Implies,
+* --linecover            Do not record branch coverage.  Implies,
                                and is compatible with, the --opencover option.  
                                    Incompatible with --branchcover.
-* --branchcover          Optional: Do not record line coverage.  Implies,
+* --branchcover          Do not record line coverage.  Implies,
                                and is compatible with, the --opencover option.  
                                    Incompatible with --linecover.
-* --dropReturnCode       Optional: Do not report any non-zero return code
+* --dropReturnCode       Do not report any non-zero return code
                                from a launched process.
-* --sourcelink           Optional: Display sourcelink URLs rather than file
+* --sourcelink           Display sourcelink URLs rather than file
                                paths if present.
 * --defer[:VALUE]        Optional: Defer writing runner-mode coverage data until process exit, unless `--defer:-` (default) is given
+*   -v, --visibleBranches  Hide complex internal IL branching implementation
+                               details in switch/match constructs, and just
+                               show what the source level logic implies.
 *  -?, --help, -h        Prints out the options.
 * -- ...                 Anything on the command line after a free-standing "--" is considered a separate command line to be executed after the instrumentation has been done.
 
