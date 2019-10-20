@@ -10,6 +10,6 @@ There is a regex to say "match all strings that don't have substring 'xyzzy'", w
 
 The `--inplace` option is probably what you need here; then you can point the unit tests at the instrumented assembly in `$(TargetDir)`. Alternatively, you need a manual copy step between instrumenting and testing.
 
-**What about using altcover on C++/CLI assemblies?**
+**What about using AltCover on C++/CLI assemblies?**
 
 The `Mono.Cecil` library used to instrument the assembles does not read the non-IL code in mixed-mode assemblies, and does not write assemblies without the `ILOnly` core flag set.  As the C++/CLI compiler does not reliably set that flag even using the now deprecated `/clr:pure` compiler option, that effectively excludes that language from support.
