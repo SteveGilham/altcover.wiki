@@ -3,6 +3,8 @@
 This provides helpers to drive command-line AltCover (or `dotnet test` with AltCover) from any of the other packages.  In these scenarios, AltCover operates outside the Fake build process.
 The slightly awkward `AltCover_Fake` namespace was chosen to allow co-existence with the previous in-process API's `AltCover.Fake` names.
 
+Before v6.3 required Fake 5.9.3 or later; at v6.3 requires Fake 5.18 or later
+
 ## `module AltCover_Fake.DotNet.Testing.Primitive`
 This module is declared `[<RequireQualifiedAccess>]`
 Included data types `CollectParams` and `PrepareParams` are otherwise identical to `module AltCover.Primitive` of the in-process API.  There is no `Logging` type.
@@ -25,7 +27,7 @@ type AltCover.ArgType =
 ```
 defining the AltCover operation wanted
 ```
-[<NoComparison>]
+[<NoComparison; Obsolete("Use Fake.DotNet.ToolType instead">] // Obsolete as of v6.3
 type AltCover.ToolType =
   | DotNet of string option
   | Mono of string option
@@ -34,31 +36,46 @@ type AltCover.ToolType =
 ```
 defining the AltCover executable type to be used (`Framework` defaults to running under Mono except on Windows, `Mono` means use Mono regardless).  The `string option` values allow for overriding the default `dotnet` or `mono` executables respectively.
 ```
-[<NoComparison>]
+[<NoComparison; NoEquality>] // NoEquality as of v6.3
 type Params =
   { /// Path to the Altcover executable.
     ToolPath : string
     /// Which version of the tool
     ToolType : ToolType
+    /// Define the tool through FAKE 5.18 ToolType -- if set, overrides
+    FakeToolType: Fake.DotNet.ToolType option // v6.3
     /// Working directory for relative file paths.  Default is the current working directory
     WorkingDirectory : string
     /// Command arguments
     Args : ArgType }
 
   static member Create a : ArgType -> Params
+  member WithToolType tool : Fake.DotNet.ToolType -> Params // v6.3; sets the FakeToolType field
+  member WithCreateProcess command : CreateProcess<_> -> Params // v6.3; sets Executable (if appropriate) and CommandLine
 ```
 where the `Create` member defaults to the `altcover` global tool, using the current working directory, to run the supplied arguments. 
 
-and finally, module-level functions
+And finally, module-level functions
+```
+AltCover.splitCommandLine : string -> string list (v6.3)
+```
+to safely break up the argument list from e.g. `Fake.DotNet.Testing.NUnit3.buildArgs` or ``Fake.DotNet.Testing.XUnit2.buildArgs` for constructing a `CommandLine` ([see example here](https://github.com/SteveGilham/altcover/blob/bf291c9485a737ff4b1d7034f1bdf74374d1d3f9/Build/targets.fsx#L966-L985))
+```
+AltCover.buildDotNetTestCommandLine: (DotNet.TestOptions -> DotNet.TestOptions) -> string -> (string * string list)
+```
+taking the arguments for `DotNet.test` and returning the `dotnet` path and the rest of the command line for again constructing a `CommandLine`; and `Executable` for `CollectParams`.  See example [setup](https://github.com/SteveGilham/altcover/blob/bf291c9485a737ff4b1d7034f1bdf74374d1d3f9/Build/targets.fsx#L192-L199) and [use](https://github.com/SteveGilham/altcover/blob/bf291c9485a737ff4b1d7034f1bdf74374d1d3f9/Build/targets.fsx#L1429-L1441).
 ```
 AltCover.composeCommandLine parameters : Params -> Fake.Core.CreateProcess<unit>
 ```
 which takes an `AltCover.Params` and synthesises the command to execute, from which the full command line can be read
-and
 ```
-AltCover.Run  parameters : Params -> unit
+AltCover.run  parameters : Params -> unit
 ```
-which actually does the work.
+which actually does the work, and
+```
+AltCover.runWithMono parameters : string option -> Params -> unit
+```
+which runs AltCover expressed as a `Fake.DotNet.ToolType.FullFramework` under the supplied mono path (defaulting to just `mono`) on Windows, just as the `AltCover.ToolType.MonoTool` did.
 
 ### Example
 ```
