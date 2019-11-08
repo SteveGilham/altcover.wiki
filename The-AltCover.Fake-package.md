@@ -100,7 +100,8 @@ This module is declared `[<RequireQualifiedAccess>]`
 Contains type `CLIArgs` otherwise identical to the one in `module AltCover.DotNet`
 
 ## `type Fake.DotNet.DotNet.TestOptions` Extension methods (in module `AltCover_Fake.DotNet.DotNet`)
-* `member self.WithParameters (prepare:AltCover.PrepareParams) (collect:AltCover.CollectParams) (force : AltCover_Fake.DotNet.Testing.DotNet.CLIArgs)  : Fake.DotNet.DotNet.TestOptions`
+* `member self.WithParameters (prepare:AltCover.PrepareParams) (collect:AltCover.CollectParams) (force : AltCover_Fake.DotNet.Testing.DotNet.CLIArgs)  : Fake.DotNet.DotNet.TestOptions` (obsolete at v6.5)
+* `member self.WithAltCoverParameters (prepare:AltCover.PrepareParams) (collect:AltCover.CollectParams) (force : AltCover_Fake.DotNet.Testing.DotNet.CLIArgs)  : Fake.DotNet.DotNet.TestOptions` (from v6.5)
 Adds the specified set of arguments to the `CustomParams` member of the `Common` member
 * `member self.WithImportModule () : Fake.DotNet.DotNet.TestOptions`
 Adds "/p:AltCoverIpmo=true"  to the `CustomParams` member of the `Common` member
