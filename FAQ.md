@@ -1,3 +1,7 @@
+**I only have .net core 3 or above on my machine -- how do I get things to work?**
+
+Before v6.5 the global tools should work anyway; the command-line tool `AltCover.dll` can also be run using the roll forwards option as in `dotnet --roll-forward Major AltCover.dll ...`, as should the old-style dotnet-cli tool as in `dotnet --roll-forward Major altcover ...`  If required, the blunt instrument is to set the environment variable `DOTNET_ROLL_FORWARD` to have value `Major`.
+
 **If I use the Quick Start, I get the coverage including the unit test code or a third-party test runner. How do I exclude the unit test related code like this?**
 
 Use the `-e` or `-assemblyExcludeFilter` command line argument (the `/p:AltCoverAssemblyExcludeFilter` MSBuild parameter). to exclude unit test assemblies (or other assemblies in the test stack which depend on the ones you're interested in covering e.g. test adapters).  This stops any visit instrumentation being written, but will still perform any necessary rewriting to link correctly against the instrumented assemblies, and to apply `--callContext` tracking.
