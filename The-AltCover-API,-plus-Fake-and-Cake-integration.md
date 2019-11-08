@@ -438,7 +438,8 @@ wraps the core API functions.  If the optional logging argument is not given, th
 The `int` results are 0 for success and otherwise for failure (this would be the return code of the operation if run as a command-line function); and string return is the location of the indicated command-line executable from the current NuGet package
 
 ## `type Fake.DotNet.DotNet.TestOptions` Extension method (in module `AltCover.Fake.DotNet`)
-* `member self.WithParameters (prepare:PrepareParams) (collect:CollectParams) : Fake.DotNet.DotNet.TestOptions`
+* `member self.WithParameters (prepare:PrepareParams) (collect:CollectParams) : Fake.DotNet.DotNet.TestOptions` (obsolete at v6.5)
+* `member self.WithAltCoverParameters (prepare:PrepareParams) (collect:CollectParams) : Fake.DotNet.DotNet.TestOptions` (from v6.5)
 Adds the result of `AltCover.DotNet.ToTestArguments` to the `CustomParams` member of the `Common` member
 * `member self.WithImportModule () : Fake.DotNet.DotNet.TestOptions`
 Adds "/p:AltCoverIpmo=true"  to the `CustomParams` member of the `Common` member
