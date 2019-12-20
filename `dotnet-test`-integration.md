@@ -45,6 +45,8 @@ And if you want more control over what happens to the files, then is is still po
 * `/p:AltCoverStrongNameKey=`"path to default strong-name key for assemblies (new at v 6.0)"
 * `/p:AltCoverLocalSource=true|false` to ignore assemblies with `.pdb`s that don't refer to local source (new at v 6.2)"
 * `/p:AltCoverVisibleBranches=true|false` to ignore compiler generated internal `switch`/`match` branches (new at v 6.2)"
+* `/p:AltCoverShowStatic=-|+|++` to mark simple code like auto-properties in the coverage file (new at v 6.6)"
+* `/p:AltCoverShowGenerated=true|false` to mark generated code in the coverage file (new at v 6.6)"
 
 **Note**: The pipe character `|` is used as a separator because the previous choice of `;` didn't play nice with MSBuild. In v6.0.700 or later, to introduce a `|` into a regex, escape it in by doubling (`||`); if a triplet `|||` or longer is present, doubling gets grouped from the left.  Sample use : `/p:AltCoverAssemblyExcludeFilter='^(?!(NameA||NameB)).*$'` to include only `NameA` or `NameB`.
 
