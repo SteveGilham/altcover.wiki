@@ -24,8 +24,20 @@ Configuration information -- screen size and location, recently accessed list, s
 
 Command-line option `-r` clears the existing recent file list; `-g` clears the existing stored size and location.
 
+### Version 6.6 enhancements
+
+![Annotated v6.6 - icons](images/Annotated66.png)
+
+This shows the virtual groupings for modules (classes that only contain classes, so have no presence in the XML reports) and for properties (`get_` and/or `set_`), and separately the groyping icon for events (`add_` and/or `remove_`); also where a type is just a function (i.e. only has an `Invoke` method), the separate icon for that.
+
+![Annotated v6.6 - static and generated code](images/Annotated66.png)
+
+As well as the original red text (uncovered) and green background (covered), with the `--showstatic` option, normally hidden code like auto-properties is shown in the report, and if not covered will appear as inverted colour, and with the `--showGenerated` option other code marked as `[GeneratedCode]` or `[CompilerGenerated]` shows as a yellow background if not covered.
+
+For purposes of demonstration, one test method has been manually decorated with the `[GeneratedCode]` attribute; if the system under test uses code generation, marking it as such should be standard practice.
+
 ## Sneak Peek
 An AvaloniaUI based dotnet version.  Very definitely work-in-progress : colouring the text is the big rock still remaining.
 
-![GTK#-based visualizer](images/Screenshot-Avalonia.png)
+![Avalonia-based visualizer](images/Screenshot-Avalonia.png)
 
