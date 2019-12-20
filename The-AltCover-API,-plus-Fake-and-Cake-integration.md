@@ -58,6 +58,8 @@ type AltCover.PrepareParams =
    Defer : bool; // new at 5.3
    LocalSource : bool; // new at 6.1
    VisibleBranches : bool; // new at 6.2
+   ShowStatic : string; // new at 6.6
+   ShowGenerated : bool; // new at 6.6
 }
   static member Create() : PrepareParams
 ```
@@ -133,6 +135,8 @@ type PrepareParams =
   member Defer : unit -> bool // new at 5.3
   member LocalSource : unit -> bool // new at 6.1
   member VisibleBranches : unit -> bool // new at 6.2
+  member ShowStatic : unit -> string // new at 6.6
+  member ShowGenerated : unit -> bool // new at 6.6
 ```  
 `Validate` does simple checking of the arguments without causing any changes to the system; returns all the problems that the application command-line could report, so empty is success.
 The other members are simple properties reading the values from the contained instance; null strings will be retrurned as null, but null sequences will be returned as empty ones.
@@ -282,6 +286,8 @@ In `AltCover.CSApi.dll`, provides the equivalents of the above
         bool Defer { get; } // new at 5.3
         bool LocalSource { get; } // new at 6.1
         bool VisibleBranches { get; } // new at 6.2
+        string ShowStatic { get; } // new at 6.6
+        bool ShowGenerated { get; } // new at 6.6
 
         string[] CommandLine { get; }
 
@@ -369,6 +375,8 @@ Provides default implementations
         public bool Defer { get; set; } // new at 5.3
         public bool LocalSource { get; set; } // new at 6.1  
         public bool VisibleBranches { get; set; } // new at 6.2  
+        public string ShowStatic { get; set; } // new at 6.6
+        public bool ShowGenerated { get; set; } // new at 6.6
 
         public string[] CommandLine { get; set; }
 
@@ -441,9 +449,11 @@ The `int` results are 0 for success and otherwise for failure (this would be the
 * `member self.WithParameters (prepare:PrepareParams) (collect:CollectParams) : Fake.DotNet.DotNet.TestOptions` (obsolete at v6.5)
 * `member self.WithAltCoverParameters (prepare:PrepareParams) (collect:CollectParams) : Fake.DotNet.DotNet.TestOptions` (from v6.5)
 Adds the result of `AltCover.DotNet.ToTestArguments` to the `CustomParams` member of the `Common` member
-* `member self.WithImportModule () : Fake.DotNet.DotNet.TestOptions`
+* `member self.WithImportModule () : Fake.DotNet.DotNet.TestOptions` (obsolete at v6.6)
+* `member self.WithAltCoverImportModule () : Fake.DotNet.DotNet.TestOptions` (from v6.6)
 Adds "/p:AltCoverIpmo=true"  to the `CustomParams` member of the `Common` member
-* `member self.WithGetVersion () : Fake.DotNet.DotNet.TestOptions`
+* `member self.WithGetVersion () : Fake.DotNet.DotNet.TestOptions` (obsolete at v6.6)
+* `member self.WithAltCoverGetVersion () : Fake.DotNet.DotNet.TestOptions` (from v6.6)
 Adds "/p:AltCoverGetVersion=true"  to the `CustomParams` member of the `Common` member
 
 ### Example
@@ -463,7 +473,7 @@ open AltCover
 
   DotNet.test
     (fun to' ->
-    { to'.WithCommon(setBaseOptions).WithParameters pp2 cc2 ForceTrue })
+    { to'.WithCommon(setBaseOptions).WithAltCoverParameters pp2 cc2 ForceTrue })
     "dotnettest.fsproj"
 ```
 
@@ -489,6 +499,9 @@ which wraps the core API; if no logging support is supplied, then Cake logging a
         public PrepareArgs PreparationPhase { get; set; }
         public CollectArgs CollectionPhase { get; set; }
         public ICLIArg Force { get; set; }
+        // Apply these settings in a pipeline
+        public Func<ProcessArgumentBuilder, ProcessArgumentBuilder> Customize() // new at v6.6
+        public Func<ProcessArgumentBuilder, ProcessArgumentBuilder> Concatenate(Func<ProcessArgumentBuilder, ProcessArgumentBuilder> customIn) // new at v6.6
     }
 ```
 combines the arguments into one object, and
@@ -505,4 +518,8 @@ combines the arguments into one object, and
                     AltCoverSettings altcover)
    }
 ```
-hooks into the Cake wrapper for `dotnet test` and injects the AltCover command line arguments as specified.
+hooks into the Cake wrapper for `dotnet test` and injects the AltCover command line arguments as specified.  Equivalent to
+```
+            settings.ArgumentCustomization = altcover.Concatenate(settings.ArgumentCustomization);
+            context.DotNetCoreTest(project.FullPath, settings);
+```
