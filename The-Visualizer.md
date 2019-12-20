@@ -24,6 +24,11 @@ Configuration information -- screen size and location, recently accessed list, s
 
 Command-line option `-r` clears the existing recent file list; `-g` clears the existing stored size and location.
 
+_**NOTE**_ if the program crashes when trying to open the `Open...` menu item, this probably means that the GTK3 environment isn't 100% set up.  Set environment variable `GSETTINGS_SCHEMA_DIR` to the path of the folder containing the GTK settings file `gschemas.compiled` e.g. 
+```
+$env:GSETTINGS_SCHEMA_DIR="C:\msys64\mingw64\share\glib-2.0\schemas"
+```
+
 ### Version 6.6 enhancements
 
 ![Annotated v6.6 - icons](images/Annotation66.png)
