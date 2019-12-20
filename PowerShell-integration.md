@@ -23,7 +23,7 @@ SYNTAX
     [-PathFilter <string[]>] [-AssemblyFilter <string[]>] [-AssemblyExcludeFilter <string[]>] [-TypeFilter <string[]>]
     [-MethodFilter <string[]>] [-AttributeFilter <string[]>] [-CallContext <string[]>] [-OpenCover] [-InPlace] [-Save]
     [-Single] [-LineCover] [-BranchCover] [-DropReturnCode] [-SourceLink] [-Defer] [-LocalSource] [-VisibleBranches]
-    [<CommonParameters>]
+    [-ShowStatic string] [-ShowGenerated] [<CommonParameters>]
 
     Invoke-AltCover [-Version]  [<CommonParameters>]
 
