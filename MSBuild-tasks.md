@@ -45,6 +45,11 @@ plus for v6.2
 ```
 VisibleBranches⁑
 ```
+plus for v6.6
+```
+ShowStatic
+ShowGenerated⁑
+```
 
 where these parameters are all optional strings (default empty) except as noted  
 † = optional array of strings, default empty  
