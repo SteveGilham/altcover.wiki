@@ -14,17 +14,17 @@ NAME
     Invoke-AltCover
 
 SYNTAX
-    Invoke-AltCover -Runner -RecorderDirectory <string> [-WorkingDirectory <string>] [-Executable <string>]
-    [-LcovReport <string>] [-Threshold <string>] [-Cobertura <string>] [-OutputFile <string>] [-CommandLine
-    <string[]>] [-DropReturnCode] [-SummaryFormat <Summary>] [<CommonParameters>]
-
-    Invoke-AltCover [-CommandLine <string[]>] [-InputDirectory <string[]>⁋] [-OutputDirectory <string[]>⁋] [-SymbolDirectory
-    <string[]>] [-Dependency <string[]>‡] [-Key <string[]>†] [-StrongNameKey <string>†] [-XmlReport <string>] [-FileFilter <string[]>]
-    [-PathFilter <string[]>] [-AssemblyFilter <string[]>] [-AssemblyExcludeFilter <string[]>] [-TypeFilter <string[]>]
-    [-MethodFilter <string[]>] [-AttributeFilter <string[]>] [-CallContext <string[]>] [-OpenCover] [-InPlace] [-Save]
-    [-Single] [-LineCover] [-BranchCover] [-DropReturnCode] [-SourceLink] [-Defer] [-LocalSource] [-VisibleBranches]
-    [-ShowStatic string] [-ShowGenerated] [<CommonParameters>]
-
+    Invoke-AltCover [-Runner] -RecorderDirectory <string> [-WorkingDirectory <string>] [-Executable <string>] 
+    [-LcovReport <string>] [-Threshold <string>] [-Cobertura <string>] [-OutputFile <string>] [-CommandLine 
+    <string[]>] [-DropReturnCode] [-SummaryFormat {Default | R | B | RPlus | BPlus}]  [<CommonParameters>]
+    
+    Invoke-AltCover [-CommandLine <string[]>] [-InputDirectory <string[]>] [-OutputDirectory <string[]>] 
+    [-SymbolDirectory <string[]>] [-Dependency <string[]>] [-Key <string[]>] [-StrongNameKey <string>] [-XmlReport 
+    <string>] [-FileFilter <string[]>] [-PathFilter <string[]>] [-AssemblyFilter <string[]>] [-AssemblyExcludeFilter 
+    <string[]>] [-TypeFilter <string[]>] [-MethodFilter <string[]>] [-AttributeFilter <string[]>] [-CallContext 
+    <string[]>] [-OpenCover] [-InPlace] [-Save] [-Single] [-LineCover] [-BranchCover] [-DropReturnCode] [-SourceLink] 
+    [-Defer] [-LocalSource] [-VisibleBranches] [-ShowGenerated] [-ShowStatic <string>]  [<CommonParameters>]
+    
     Invoke-AltCover [-Version]  [<CommonParameters>]
 
 
