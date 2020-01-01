@@ -82,11 +82,19 @@ type Logging =
 This contains wrappers for the primitive-based types to allow for future evolution -- one member of a discriminated union can be obsoleted without causing the whole type to fall into disarray (as is the case with obsoleting a field in a record).
 
 ```
+type ValidatedCommandLine = // new at v6.7
+  {
+    Command: string list
+    Errors: string array
+  }
+  with override self.ToString()
+
 [<NoComparison>]
 type CollectParams =
   | Primitive of Primitive.CollectParams
   ...
   member Validate : bool -> string array
+  member WhatIf : bool -> ValidatedCommandLine // new at v6.7
   member RecorderDirectory : unit -> String
   member WorkingDirectory : unit -> String
   member Executable : unit -> String
@@ -101,6 +109,7 @@ type CollectParams =
 `Validate` does simple checking of the arguments without causing any changes to the system; set the input argument `true` if the Prepare step has already run (and there should be instrumented code the `RecorderDirectory`; returns all the problems that the application command-line could report, so empty is success.
 The other members are simple properties reading the values from the contained instance; null strings will be retrurned as null, but null sequences will be returned as empty ones.
 Fields that are not applicable to the use case or platform are silently ignored.
+`WhatIf` compiles the effective command-line and the result of `Validate`
 
 ```
 [<ExcludeFromCodeCoverage; NoComparison>]
@@ -108,6 +117,7 @@ type PrepareParams =
   | Primitive of Primitive.PrepareParams
   ...
   member Validate : unit -> string array
+  member WhatIf : unit -> ValidatedCommandLine // new at v6.7
   member InputDirectory : unit -> String // member InputDirectories : unit -> String list at v6.0
   member OutputDirectory : unit -> String // member OutputDirectories : unit -> String list at v6.0
   member SymbolDirectories : unit -> String list
@@ -141,6 +151,7 @@ type PrepareParams =
 `Validate` does simple checking of the arguments without causing any changes to the system; returns all the problems that the application command-line could report, so empty is success.
 The other members are simple properties reading the values from the contained instance; null strings will be retrurned as null, but null sequences will be returned as empty ones.
 Fields that are not applicable to the use case or platform are silently ignored.
+`WhatIf` compiles the effective command-line and the result of `Validate`
 
 ```
 [<NoComparison; NoEquality>]
@@ -231,6 +242,15 @@ The following types in the whole of the rest of the page are in assemblies only 
 
 # C# core API
 
+## F# defined types 
+
+For C# programmers, the `ValidatedCommandLine` type has an interface that can be trated as 
+```
+	public IEnumerable<string> Command { get; }
+        public string[] Errors { get; }
+        public override string ToString()
+```
+
 ## Basic Types
 
 In `AltCover.CSApi.dll`, provides the equivalents of the above
@@ -254,6 +274,7 @@ In `AltCover.CSApi.dll`, provides the equivalents of the above
         FSApi.CollectParams ToParameters();
 
         string[] Validate(bool afterPreparation);
+        ValidatedCommandLine WhatIf(bool afterPreparation); // new at 6.7
     }
 
 
@@ -294,6 +315,7 @@ In `AltCover.CSApi.dll`, provides the equivalents of the above
         FSApi.PrepareParams ToParameters();
 
         string[] Validate();
+        ValidatedCommandLine WhatIf(); //new at v6.7
     }
 
     public interface ILogArgs
@@ -341,6 +363,7 @@ Provides default implementations
         public FSApi.CollectParams ToParameters();
 
         public string[] Validate(bool afterPreparation);
+        public ValidatedCommandLine WhatIf(bool afterPreparation); // new at 6.7
 
         public static CollectArgs Create();      
     }
@@ -383,6 +406,7 @@ Provides default implementations
         public FSApi.PrepareParams ToParameters();
 
         public string[] Validate();
+        public ValidatedCommandLine WhatIf(); // new at 6.7
 
         public static PrepareArgs Create();        
     }
