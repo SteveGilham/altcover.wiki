@@ -12,25 +12,25 @@ which unpeels the wrapper around the file path.  Just substitute in the appropri
 ```
 NAME
     Invoke-AltCover
-
+    
 SYNTAX
     Invoke-AltCover [-Runner] -RecorderDirectory <string> [-WorkingDirectory <string>] [-Executable <string>] 
     [-LcovReport <string>] [-Threshold <string>] [-Cobertura <string>] [-OutputFile <string>] [-CommandLine 
-    <string[]>] [-DropReturnCode] [-SummaryFormat {Default | R | B | RPlus | BPlus}]  [<CommonParameters>]
+    <string[]>] [-DropReturnCode] [-SummaryFormat {Default | R | B | RPlus | BPlus}] [-WhatIf] [-Confirm]  
+    [<CommonParameters>]
     
-    Invoke-AltCover [-CommandLine <string[]>] [-InputDirectory <string[]>⁋] [-OutputDirectory <string[]>⁋] 
-    [-SymbolDirectory <string[]>] [-Dependency <string[]>‡] [-Key <string[]>†] [-StrongNameKey <string>] [-XmlReport 
+    Invoke-AltCover [-CommandLine <string[]>] [-InputDirectory <string[]>] [-OutputDirectory <string[]>] 
+    [-SymbolDirectory <string[]>] [-Dependency <string[]>] [-Key <string[]>] [-StrongNameKey <string>] [-XmlReport 
     <string>] [-FileFilter <string[]>] [-PathFilter <string[]>] [-AssemblyFilter <string[]>] [-AssemblyExcludeFilter 
     <string[]>] [-TypeFilter <string[]>] [-MethodFilter <string[]>] [-AttributeFilter <string[]>] [-CallContext 
     <string[]>] [-OpenCover] [-InPlace] [-Save] [-Single] [-LineCover] [-BranchCover] [-DropReturnCode] [-SourceLink] 
-    [-Defer] [-LocalSource] [-VisibleBranches] [-ShowGenerated] [-ShowStatic <string>]  [<CommonParameters>]
+    [-Defer] [-LocalSource] [-VisibleBranches] [-ShowGenerated] [-ShowStatic {KeepHidden | Mark | Reveal}] [-WhatIf] 
+    [-Confirm]  [<CommonParameters>]
     
-    Invoke-AltCover [-Version]  [<CommonParameters>]
-
-
+    Invoke-AltCover [-Version] [-WhatIf] [-Confirm]  [<CommonParameters>]
+    
 ALIASES
     None
-
 
 REMARKS
     None
@@ -44,17 +44,23 @@ The arguments parallel the command-line executable; the main difference is that 
 
 The "working directory" used where mentioned in the parameter descriptions is the current set location in PowerShell, **_not_** the underlying current directory.
 
-The `Summary` enumeration has values
+The `Summary` enumeration values are
 * `Default` -- OpenCover format
 * `R` -- TeamCity with R for bRanch
 * `B` -- TeamCity with B for Block representing branch coverage
 * `RPlus` -- `R` + `Default`
 * `BPlus` -- `B` + `Default`
 
+`-ShowStatic` new at v6.6 takes the enum values as above or strings from v 6.7
+* `KeepHidden` -- or `-`
+* `Mark` -- or `+`
+* `Reveal` -- or `++`
+
 **Note**: As Powershell informational output is suppressed by default in PowerShell 5+, the `-InformationAction Continue` option is needed to show the progress and summary information for the process if this is desired.
 
 Summary information is also written to the object pipeline from version 5.3
 
+**Note**: `-WhatIf` includes validation for the command line arguments.  It is ignored for the purely read-only `-Version` option 
 
 ###    ConvertTo-Cobertura
 ```
