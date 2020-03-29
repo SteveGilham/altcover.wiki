@@ -222,4 +222,25 @@ REMARKS
 ```
 Takes output from the OpenCover program, and adjust from OpenCover's liberal idea of significant branches towards AltCover's more restricted approach -- chose either or both of `-SameSpan` to unify branches that go from the same start, and take the same trajectory to the same end (OpenCover issue #786 being one instance of this) and `-WithinSequencePoint` to remove branches interior to a statement (compiler generated things like stashing of lambdas, the hidden conditional `Dispose()` after a `using`, or inside F# inlines -- OpenCover issues #657, #807 being instances of this).
 
-Either takes an [xml] from the pipeline or from a file; emits the result as an [xm;] to the pipeline and optionally to a file.
+Either takes an [xml] from the pipeline or from a file; emits the result as an [xml] to the pipeline and optionally to a file.
+
+###    Format-FromCoverletOpenCover
+```
+NAME
+    Format-FromCoverletOpenCover
+
+SYNTAX
+    Format-FromCoverletOpenCover [-Report] <XDocument> [[-OutputFile] <string>]  [<CommonParameters>]
+
+    Format-FromCoverletOpenCover [-InputFile] <string> [[-OutputFile] <string>]  [<CommonParameters>]
+
+
+ALIASES
+    None
+
+
+REMARKS
+    None
+```
+
+Takes a coverage report in `coverlet`'s OpenCover dialect, and fills in most of the gaps, particularly giving somewhat meaningful start and end column values for its line-based paradigm, as well as summaries, npath coverage, branch exits and other such details.
