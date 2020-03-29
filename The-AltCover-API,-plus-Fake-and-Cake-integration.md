@@ -217,6 +217,10 @@ The input is either in NCover for OpenCover format; Cobertura, being XML, is ret
 
 The conversion is from or to OpenCover format, respectively
 
+* `PostProcess: XDocument -> Ordinal -> unit` and `public static void PostProcess(XDocument document, Ordinal ordinal)` to fill in the summary details in an OpenCover documentbased on the current coverage visit counts, where the `enum`
+ `AltCover.CoverageFormats.Ordinal` has values `Offset` for data where the `offset` attributes are present and meaningful for comparison purposes such as computing branch exits, relating sequence and branch point entries, and `SL` where start lines have to be used as a fall back instead
+* `FormatFromCoverlet: XDocument -> files:string array -> XDocument` and `public static XDocument FormatFromCoverlet(XDocument document, string[] assemblies) to fill in as many gaps as possible in coverlet's dialect of OpenCover 
+
 ## `module AltCover.OpenCoverUtilities` (Requires qualified access)
 
 * `CompressBranching: IXPathNavigable -> bool -> bool -> XmlDocument` and `public static XmlDocument CompressBranching(IXPathNavigable navigable, bool withinSequencePoint, bool sameSpan)`
