@@ -9,7 +9,7 @@ These are the most immediately useful pages for getting started
 * [MSBuild tasks](https://github.com/SteveGilham/altcover/wiki/MSBuild-tasks)
 * [PowerShell tools for coverage reports](https://github.com/SteveGilham/altcover/wiki/PowerShell-integration)  
 * [The v5.x╱6.x AltCover API, plus Fake and Cake integration](https://github.com/SteveGilham/altcover/wiki/The-v5.x%E2%95%B16.x-AltCover-API,-plus-Fake-and-Cake-integration)
-* [The `AltCover.Fake` package](https://github.com/SteveGilham/altcover/wiki/The-AltCover.Fake-package)
+* [The v5.x╱6.x `AltCover.Fake` package](https://github.com/SteveGilham/altcover/wiki/The-v5.x%E2%95%B16.x-AltCover.Fake-package)
 
 ## Legacy documentation (Obsolete)
 
