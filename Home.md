@@ -13,7 +13,13 @@ These are the most immediately useful pages for getting started
 
 ## Legacy documentation (Obsolete)
 
-* [The v4.0 AltCover API, plus Fake and Cake integration](https://github.com/SteveGilham/altcover/wiki/The-v4.0-AltCover-API,-plus-Fake-and-Cake-integration)
-* [The v4.0 `AltCover.Fake` package](https://github.com/SteveGilham/altcover/wiki/The-v4.0-AltCover.Fake-package)
+### To and including v6
+
 * [The v5.x╱6.x AltCover API, plus Fake and Cake integration](https://github.com/SteveGilham/altcover/wiki/The-v5.x%E2%95%B16.x-AltCover-API,-plus-Fake-and-Cake-integration)
 * [The v5.x╱6.x `AltCover.Fake` package](https://github.com/SteveGilham/altcover/wiki/The-v5.x%E2%95%B16.x-AltCover.Fake-package)
+* [PowerShell tools for coverage reports (v3-v6)](https://github.com/SteveGilham/altcover/wiki/v3.x--%E2%80%93-v6.x-PowerShell-integration)  
+
+### To and including v4
+
+* [The v4.0 AltCover API, plus Fake and Cake integration](https://github.com/SteveGilham/altcover/wiki/The-v4.0-AltCover-API,-plus-Fake-and-Cake-integration)
+* [The v4.0 `AltCover.Fake` package](https://github.com/SteveGilham/altcover/wiki/The-v4.0-AltCover.Fake-package)
