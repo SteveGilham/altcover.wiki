@@ -1,8 +1,8 @@
-Use `Import-Module` either by specific path using the command given by `AltCover.exe ipmo` (or `dotnet AltCover.dll ipmo` or `dotnet altcover ipmo` or `altcover ipmo`), or add the appropriate directory to your `PSModulePath` and do a simple import.
+Use `Import-Module` either by specific path using the command given by `AltCover.exe ImportModule` (or `dotnet AltCover.dll ImportModule` or `altcover ImportModule`), or add the appropriate directory to your `PSModulePath` and do a simple import.
 
-The string output from `AltCover ipmo` is intended for convenient cutting and pasting; it can be used in a script like
+The string output from `AltCover ImportModule` is intended for convenient cutting and pasting; it can be used in a script like
 ```
-$ipmo = (AltCover ipmo | Out-String).Trim().Split()[1].Trim(@('""'))
+$ipmo = (AltCover ImportModule | Out-String).Trim().Split()[1].Trim(@('""'))
 Import-Module $ipmo
 ```
 which unpeels the wrapper around the file path.  Just substitute in the appropriate invocation for the `AltCover`.
@@ -36,10 +36,6 @@ REMARKS
     None
 ```
 
-† = .net Framework build/Windows PowerShell only before v6.0  
-‡ = .net core/`pwsh` builds only before v6.0  
-⁋ = just `<string>` before v6.0  
-
 The arguments parallel the command-line executable; the main difference is that `-Runner` is a switch parameter that selects the runner-mode parameter set if present.
 
 The "working directory" used where mentioned in the parameter descriptions is the current set location in PowerShell, **_not_** the underlying current directory.
@@ -51,14 +47,14 @@ The `Summary` enumeration values are
 * `RPlus` -- `R` + `Default`
 * `BPlus` -- `B` + `Default`
 
-`-ShowStatic` new at v6.6 takes the enum values as above or strings from v 6.7
-* `KeepHidden` -- or `-`
-* `Mark` -- or `+`
-* `Reveal` -- or `++`
+The `ShowStatic` enumeration values are
+* `KeepHidden` -- default, don't show code ignored in static analysis
+* `Mark` -- show code ignored in static analysis with a special negative visit count if not visited
+* `Reveal` -- treat the code as normal
 
 **Note**: As Powershell informational output is suppressed by default in PowerShell 5+, the `-InformationAction Continue` option is needed to show the progress and summary information for the process if this is desired.
 
-Summary information is also written to the object pipeline from version 5.3
+Summary information is also written to the object pipeline.
 
 **Note**: `-WhatIf` includes validation for the command line arguments.  It is ignored for the purely read-only `-Version` option 
 
@@ -68,7 +64,7 @@ NAME
     ConvertTo-Cobertura
 
 SYNTAX
-    ConvertTo-Cobertura [-XmlDocument] <xml> [[-OutputFile] <string>]  [<CommonParameters>]
+    ConvertTo-Cobertura [-XDocument] <XDocument> [[-OutputFile] <string>]  [<CommonParameters>]
 
     ConvertTo-Cobertura [-InputFile] <string> [[-OutputFile] <string>]  [<CommonParameters>]
 
@@ -80,7 +76,7 @@ ALIASES
 REMARKS
     None
 ```
-Takes either OpenCover or classic NCover format input as an `XmlDocument` (type `[xml]` in PowerShell terms), as an argument or from the object pipeline.
+Takes either OpenCover or classic NCover format input as an `XDocument`, as an argument or from the object pipeline.
 Writes the Cobertura report to the object pipeline as an `XDocument`, and optionally to a file
 ###    ConvertTo-Lcov
 ```
@@ -88,7 +84,7 @@ NAME
     ConvertTo-Lcov
 
 SYNTAX
-    ConvertTo-Lcov [-XmlDocument] <xml> [-OutputFile] <string>  [<CommonParameters>]
+    ConvertTo-Lcov [-XDocument] <XDocument> [-OutputFile] <string>  [<CommonParameters>]
 
     ConvertTo-Lcov [-InputFile] <string> [-OutputFile] <string>  [<CommonParameters>]
 
@@ -100,7 +96,7 @@ ALIASES
 REMARKS
     None
 ```
-Takes either OpenCover or classic NCover format input as an `XmlDocument` (type `[xml]` in PowerShell terms), as an argument or from the object pipeline.
+Takes either OpenCover or classic NCover format input as an `XDocument`, as an argument or from the object pipeline.
 Writes the Lcov report to a file
 ###    ConvertTo-NCover
 ```
@@ -108,7 +104,7 @@ NAME
     ConvertTo-NCover
 
 SYNTAX
-    ConvertTo-NCover [-XmlDocument] <IXPathNavigable> [-OutputFile] <string>  [<CommonParameters>]
+    ConvertTo-NCover [-XDocument] <XDocument> [-OutputFile] <string>  [<CommonParameters>]
 
     ConvertTo-NCover [-InputFile] <string> [-OutputFile] <string>  [<CommonParameters>]
 
@@ -120,15 +116,15 @@ ALIASES
 REMARKS
     None
 ```
-Takes OpenCover format input either as an `XmlDocument` (type `[xml]` in PowerShell terms) from the object pipeline or from a file.
-Writes the classic NCover format report to the pipeline as an `[xml]`, and, optionally, to a file.
+Takes OpenCover format input either as an `XDocument` from the object pipeline or from a file.
+Writes the classic NCover format report to the pipeline as an `XDocument`, and, optionally, to a file.
 ###    ConvertFrom-NCover
 ```
 NAME
     ConvertFrom-NCover
 
 SYNTAX
-    ConvertFrom-NCover [-XmlDocument] <IXPathNavigable> [-Assembly] <string[]> [[-OutputFile] <string>]
+    ConvertFrom-NCover [-XDocument] <XDocument> [-Assembly] <string[]> [[-OutputFile] <string>]
     [<CommonParameters>]
 
     ConvertFrom-NCover [-InputFile] <string> [-Assembly] <string[]> [[-OutputFile] <string>]  [<CommonParameters>]
@@ -141,15 +137,15 @@ ALIASES
 REMARKS
     None
 ```
-Takes classic NCover format input either as an `XmlDocument` (type `[xml]` in PowerShell terms) from the object pipeline or from a file.
-Writes the OpenCover format report to the pipeline as an `[xml]`, and, optionally, to a file.  The report will contain data for the assemblies listed as the `-Assembly` argument and that are in the NCover input.
+Takes classic NCover format input either as an `XDocument` from the object pipeline or from a file.
+Writes the OpenCover format report to the pipeline as an `XDocument`, and, optionally, to a file.  The report will contain data for the assemblies listed as the `-Assembly` argument and that are in the NCover input.
 ###    ConvertTo-BarChart
 ```
 NAME
     ConvertTo-BarChart
 
 SYNTAX
-    ConvertTo-BarChart [-XmlDocument] <IXPathNavigable> [[-OutputFile] <string>]  [<CommonParameters>]
+    ConvertTo-BarChart [-XDocument] <XDocument> [[-OutputFile] <string>]  [<CommonParameters>]
 
     ConvertTo-BarChart [-InputFile] <string> [[-OutputFile] <string>]  [<CommonParameters>]
 
@@ -161,7 +157,7 @@ ALIASES
 REMARKS
     None
 ```
-Generates an HTML report, based on the old NCover 1.5.8 XSLT, for both NCover and OpenCover coverage format data.  The input is as a file name or an `[xml]` from the pipeline, the output is to the pipeline as an `[xml]`, and, optionally, to a file. 
+Generates an HTML report, based on the old NCover 1.5.8 XSLT, for both NCover and OpenCover coverage format data.  The input is as a file name or an `XDocument` from the pipeline, the output is to the pipeline as an `XDocument`, and, optionally, to a file. 
 ###    ConvertTo-XDocument
 ```
 NAME
@@ -202,10 +198,10 @@ NAME
     Compress-Branching
 
 SYNTAX
-    Compress-Branching [-XmlDocument] <IXPathNavigable> [[-OutputFile] <string>] [[-WithinSequencePoint]]
+    Compress-Branching [-XDocument] <XDocument> [[-OutputFile] <string>] [[-WithinSequencePoint]]
     [<CommonParameters>]
 
-    Compress-Branching [-XmlDocument] <IXPathNavigable> [[-OutputFile] <string>] [-WithinSequencePoint]
+    Compress-Branching [-XDocument] <XDocument> [[-OutputFile] <string>] [-WithinSequencePoint]
     [<CommonParameters>]
 
     Compress-Branching [-InputFile] <string> [[-OutputFile] <string>] [[-WithinSequencePoint]]  [<CommonParameters>]
