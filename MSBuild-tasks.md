@@ -89,7 +89,7 @@ with all these parameters being optional strings (default empty) except as noted
 ✣ = denotes a `[Output]` string parameter
 
 ## Task `AltCover.PowerShell`
-This is the `ipmo` option and takes no parameters
+This is the `ImportModule` (formerly `ipmo`, before v7.0) option and takes no parameters
 
 ## Task `AltCover.GetVersion`
 This is the `version` option and takes no parameters
