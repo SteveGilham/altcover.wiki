@@ -34,7 +34,7 @@ And if you want more control over what happens to the files, then is is still po
 * `/p:AltCoverSingle="true|false"` - set "true" to record only the first visit to each point
 * `/p:AltCoverLineCover="true|false"` - set "true" to record only line coverage in OpenCover format
 * `/p:AltCoverBranchCover="true|false"` - set "true" to record only branch coverage in OpenCover format
-* `/p:AltCoverIpmo=true` to emit the `Import-Module` command needed to register the `pwsh` support
+* `/p:AltCoverImportModule=true` to emit the `Import-Module` command needed to register the `pwsh` support (was `/p:AltCoverIpmo=true` before v7.0)
 * `/p:AltCoverGetVersion=true|false` to emit the current AltCover version
 * `/p:AltCoverForce=true|false` to force delete any left-over `__Saved` folders from previous runs (new at v 5.0; see [Issue #46](https://github.com/SteveGilham/altcover/issues/46))
 * `/p:AltCoverFailFast=true|false` to skip coverage collection if the unit tests fail (new at v 5.1)
