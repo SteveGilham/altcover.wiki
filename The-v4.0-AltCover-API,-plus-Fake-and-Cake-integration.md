@@ -1,5 +1,5 @@
 _**Note**_ -- there will be breaking API changes at v5.0
-_**Note**_ -- the deprecated `CommandLine` fields in the F# API cannot usefully be marked [<Obsolete>] without obsoleting the entire record, so there is a run-time rather than compile-time warning.
+_**Note**_ -- the deprecated `CommandLine` fields in the F# API cannot usefully be marked [Obsolete] without obsoleting the entire record, so there is a run-time rather than compile-time warning.
 
 # F# core API
 
