@@ -8,46 +8,46 @@ public class PrepareParameters
 
 | name | description |
 | --- | --- |
-| [PrepareParameters](CSApi.Primitive.PrepareParameters/PrepareParameters.md)() | The default constructor. |
-| static [Create](CSApi.Primitive.PrepareParameters/Create.md)() |  |
-| [AssemblyExcludeFilter](CSApi.Primitive.PrepareParameters/AssemblyExcludeFilter.md) { get; set; } |  |
-| [AssemblyFilter](CSApi.Primitive.PrepareParameters/AssemblyFilter.md) { get; set; } |  |
-| [AttributeFilter](CSApi.Primitive.PrepareParameters/AttributeFilter.md) { get; set; } |  |
-| [BranchCover](CSApi.Primitive.PrepareParameters/BranchCover.md) { get; set; } |  |
-| [CallContext](CSApi.Primitive.PrepareParameters/CallContext.md) { get; set; } |  |
-| [CommandLine](CSApi.Primitive.PrepareParameters/CommandLine.md) { get; set; } |  |
-| [Defer](CSApi.Primitive.PrepareParameters/Defer.md) { get; set; } |  |
-| [Dependencies](CSApi.Primitive.PrepareParameters/Dependencies.md) { get; set; } |  |
-| [ExposeReturnCode](CSApi.Primitive.PrepareParameters/ExposeReturnCode.md) { get; set; } |  |
-| [FileFilter](CSApi.Primitive.PrepareParameters/FileFilter.md) { get; set; } |  |
-| [InPlace](CSApi.Primitive.PrepareParameters/InPlace.md) { get; set; } |  |
-| [InputDirectories](CSApi.Primitive.PrepareParameters/InputDirectories.md) { get; set; } |  |
-| [Keys](CSApi.Primitive.PrepareParameters/Keys.md) { get; set; } |  |
-| [LineCover](CSApi.Primitive.PrepareParameters/LineCover.md) { get; set; } |  |
-| [LocalSource](CSApi.Primitive.PrepareParameters/LocalSource.md) { get; set; } |  |
-| [MethodFilter](CSApi.Primitive.PrepareParameters/MethodFilter.md) { get; set; } |  |
-| [MethodPoint](CSApi.Primitive.PrepareParameters/MethodPoint.md) { get; set; } |  |
-| [OutputDirectories](CSApi.Primitive.PrepareParameters/OutputDirectories.md) { get; set; } |  |
-| [PathFilter](CSApi.Primitive.PrepareParameters/PathFilter.md) { get; set; } |  |
-| [ReportFormat](CSApi.Primitive.PrepareParameters/ReportFormat.md) { get; set; } |  |
-| [Save](CSApi.Primitive.PrepareParameters/Save.md) { get; set; } |  |
-| [ShowGenerated](CSApi.Primitive.PrepareParameters/ShowGenerated.md) { get; set; } |  |
-| [ShowStatic](CSApi.Primitive.PrepareParameters/ShowStatic.md) { get; set; } |  |
-| [SingleVisit](CSApi.Primitive.PrepareParameters/SingleVisit.md) { get; set; } |  |
-| [SourceLink](CSApi.Primitive.PrepareParameters/SourceLink.md) { get; set; } |  |
-| [StrongNameKey](CSApi.Primitive.PrepareParameters/StrongNameKey.md) { get; set; } |  |
-| [SymbolDirectories](CSApi.Primitive.PrepareParameters/SymbolDirectories.md) { get; set; } |  |
-| [TypeFilter](CSApi.Primitive.PrepareParameters/TypeFilter.md) { get; set; } |  |
-| [VisibleBranches](CSApi.Primitive.PrepareParameters/VisibleBranches.md) { get; set; } |  |
-| [XmlReport](CSApi.Primitive.PrepareParameters/XmlReport.md) { get; set; } |  |
-| [ZipFile](CSApi.Primitive.PrepareParameters/ZipFile.md) { get; set; } |  |
-| [ToParameters](CSApi.Primitive.PrepareParameters/ToParameters.md)() |  |
-| [Validate](CSApi.Primitive.PrepareParameters/Validate.md)() |  |
-| [WhatIf](CSApi.Primitive.PrepareParameters/WhatIf.md)() |  |
+| [PrepareParameters](CSApi.Primitive.PrepareParameters/PrepareParameters-apidoc)() | The default constructor. |
+| static [Create](CSApi.Primitive.PrepareParameters/Create-apidoc)() |  |
+| [AssemblyExcludeFilter](CSApi.Primitive.PrepareParameters/AssemblyExcludeFilter-apidoc) { get; set; } |  |
+| [AssemblyFilter](CSApi.Primitive.PrepareParameters/AssemblyFilter-apidoc) { get; set; } |  |
+| [AttributeFilter](CSApi.Primitive.PrepareParameters/AttributeFilter-apidoc) { get; set; } |  |
+| [BranchCover](CSApi.Primitive.PrepareParameters/BranchCover-apidoc) { get; set; } |  |
+| [CallContext](CSApi.Primitive.PrepareParameters/CallContext-apidoc) { get; set; } |  |
+| [CommandLine](CSApi.Primitive.PrepareParameters/CommandLine-apidoc) { get; set; } |  |
+| [Defer](CSApi.Primitive.PrepareParameters/Defer-apidoc) { get; set; } |  |
+| [Dependencies](CSApi.Primitive.PrepareParameters/Dependencies-apidoc) { get; set; } |  |
+| [ExposeReturnCode](CSApi.Primitive.PrepareParameters/ExposeReturnCode-apidoc) { get; set; } |  |
+| [FileFilter](CSApi.Primitive.PrepareParameters/FileFilter-apidoc) { get; set; } |  |
+| [InPlace](CSApi.Primitive.PrepareParameters/InPlace-apidoc) { get; set; } |  |
+| [InputDirectories](CSApi.Primitive.PrepareParameters/InputDirectories-apidoc) { get; set; } |  |
+| [Keys](CSApi.Primitive.PrepareParameters/Keys-apidoc) { get; set; } |  |
+| [LineCover](CSApi.Primitive.PrepareParameters/LineCover-apidoc) { get; set; } |  |
+| [LocalSource](CSApi.Primitive.PrepareParameters/LocalSource-apidoc) { get; set; } |  |
+| [MethodFilter](CSApi.Primitive.PrepareParameters/MethodFilter-apidoc) { get; set; } |  |
+| [MethodPoint](CSApi.Primitive.PrepareParameters/MethodPoint-apidoc) { get; set; } |  |
+| [OutputDirectories](CSApi.Primitive.PrepareParameters/OutputDirectories-apidoc) { get; set; } |  |
+| [PathFilter](CSApi.Primitive.PrepareParameters/PathFilter-apidoc) { get; set; } |  |
+| [ReportFormat](CSApi.Primitive.PrepareParameters/ReportFormat-apidoc) { get; set; } |  |
+| [Save](CSApi.Primitive.PrepareParameters/Save-apidoc) { get; set; } |  |
+| [ShowGenerated](CSApi.Primitive.PrepareParameters/ShowGenerated-apidoc) { get; set; } |  |
+| [ShowStatic](CSApi.Primitive.PrepareParameters/ShowStatic-apidoc) { get; set; } |  |
+| [SingleVisit](CSApi.Primitive.PrepareParameters/SingleVisit-apidoc) { get; set; } |  |
+| [SourceLink](CSApi.Primitive.PrepareParameters/SourceLink-apidoc) { get; set; } |  |
+| [StrongNameKey](CSApi.Primitive.PrepareParameters/StrongNameKey-apidoc) { get; set; } |  |
+| [SymbolDirectories](CSApi.Primitive.PrepareParameters/SymbolDirectories-apidoc) { get; set; } |  |
+| [TypeFilter](CSApi.Primitive.PrepareParameters/TypeFilter-apidoc) { get; set; } |  |
+| [VisibleBranches](CSApi.Primitive.PrepareParameters/VisibleBranches-apidoc) { get; set; } |  |
+| [XmlReport](CSApi.Primitive.PrepareParameters/XmlReport-apidoc) { get; set; } |  |
+| [ZipFile](CSApi.Primitive.PrepareParameters/ZipFile-apidoc) { get; set; } |  |
+| [ToParameters](CSApi.Primitive.PrepareParameters/ToParameters-apidoc)() |  |
+| [Validate](CSApi.Primitive.PrepareParameters/Validate-apidoc)() |  |
+| [WhatIf](CSApi.Primitive.PrepareParameters/WhatIf-apidoc)() |  |
 
 ## See Also
 
-* class [Primitive](CSApi.Primitive.md)
-* namespace [AltCover](../AltCover.CSApi.md)
+* class [Primitive](CSApi.Primitive-apidoc)
+* namespace [AltCover](../AltCover.CSApi-apidoc)
 
 <!-- DO NOT EDIT: generated by xmldocmd for AltCover.CSApi.dll -->

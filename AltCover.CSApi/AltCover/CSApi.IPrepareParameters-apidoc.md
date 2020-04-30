@@ -8,44 +8,44 @@ public interface IPrepareParameters
 
 | name | description |
 | --- | --- |
-| [AssemblyExcludeFilter](CSApi.IPrepareParameters/AssemblyExcludeFilter.md) { get; } |  |
-| [AssemblyFilter](CSApi.IPrepareParameters/AssemblyFilter.md) { get; } |  |
-| [AttributeFilter](CSApi.IPrepareParameters/AttributeFilter.md) { get; } |  |
-| [BranchCover](CSApi.IPrepareParameters/BranchCover.md) { get; } |  |
-| [CallContext](CSApi.IPrepareParameters/CallContext.md) { get; } |  |
-| [CommandLine](CSApi.IPrepareParameters/CommandLine.md) { get; } |  |
-| [Defer](CSApi.IPrepareParameters/Defer.md) { get; } |  |
-| [Dependencies](CSApi.IPrepareParameters/Dependencies.md) { get; } |  |
-| [ExposeReturnCode](CSApi.IPrepareParameters/ExposeReturnCode.md) { get; } |  |
-| [FileFilter](CSApi.IPrepareParameters/FileFilter.md) { get; } |  |
-| [InPlace](CSApi.IPrepareParameters/InPlace.md) { get; } |  |
-| [InputDirectories](CSApi.IPrepareParameters/InputDirectories.md) { get; } |  |
-| [Keys](CSApi.IPrepareParameters/Keys.md) { get; } |  |
-| [LineCover](CSApi.IPrepareParameters/LineCover.md) { get; } |  |
-| [LocalSource](CSApi.IPrepareParameters/LocalSource.md) { get; } |  |
-| [MethodFilter](CSApi.IPrepareParameters/MethodFilter.md) { get; } |  |
-| [MethodPoint](CSApi.IPrepareParameters/MethodPoint.md) { get; } |  |
-| [OutputDirectories](CSApi.IPrepareParameters/OutputDirectories.md) { get; } |  |
-| [PathFilter](CSApi.IPrepareParameters/PathFilter.md) { get; } |  |
-| [ReportFormat](CSApi.IPrepareParameters/ReportFormat.md) { get; } |  |
-| [Save](CSApi.IPrepareParameters/Save.md) { get; } |  |
-| [ShowGenerated](CSApi.IPrepareParameters/ShowGenerated.md) { get; } |  |
-| [ShowStatic](CSApi.IPrepareParameters/ShowStatic.md) { get; } |  |
-| [SingleVisit](CSApi.IPrepareParameters/SingleVisit.md) { get; } |  |
-| [SourceLink](CSApi.IPrepareParameters/SourceLink.md) { get; } |  |
-| [StrongNameKey](CSApi.IPrepareParameters/StrongNameKey.md) { get; } |  |
-| [SymbolDirectories](CSApi.IPrepareParameters/SymbolDirectories.md) { get; } |  |
-| [TypeFilter](CSApi.IPrepareParameters/TypeFilter.md) { get; } |  |
-| [VisibleBranches](CSApi.IPrepareParameters/VisibleBranches.md) { get; } |  |
-| [XmlReport](CSApi.IPrepareParameters/XmlReport.md) { get; } |  |
-| [ZipFile](CSApi.IPrepareParameters/ZipFile.md) { get; } |  |
-| [ToParameters](CSApi.IPrepareParameters/ToParameters.md)() |  |
-| [Validate](CSApi.IPrepareParameters/Validate.md)() |  |
-| [WhatIf](CSApi.IPrepareParameters/WhatIf.md)() |  |
+| [AssemblyExcludeFilter](CSApi.IPrepareParameters/AssemblyExcludeFilter-apidoc) { get; } |  |
+| [AssemblyFilter](CSApi.IPrepareParameters/AssemblyFilter-apidoc) { get; } |  |
+| [AttributeFilter](CSApi.IPrepareParameters/AttributeFilter-apidoc) { get; } |  |
+| [BranchCover](CSApi.IPrepareParameters/BranchCover-apidoc) { get; } |  |
+| [CallContext](CSApi.IPrepareParameters/CallContext-apidoc) { get; } |  |
+| [CommandLine](CSApi.IPrepareParameters/CommandLine-apidoc) { get; } |  |
+| [Defer](CSApi.IPrepareParameters/Defer-apidoc) { get; } |  |
+| [Dependencies](CSApi.IPrepareParameters/Dependencies-apidoc) { get; } |  |
+| [ExposeReturnCode](CSApi.IPrepareParameters/ExposeReturnCode-apidoc) { get; } |  |
+| [FileFilter](CSApi.IPrepareParameters/FileFilter-apidoc) { get; } |  |
+| [InPlace](CSApi.IPrepareParameters/InPlace-apidoc) { get; } |  |
+| [InputDirectories](CSApi.IPrepareParameters/InputDirectories-apidoc) { get; } |  |
+| [Keys](CSApi.IPrepareParameters/Keys-apidoc) { get; } |  |
+| [LineCover](CSApi.IPrepareParameters/LineCover-apidoc) { get; } |  |
+| [LocalSource](CSApi.IPrepareParameters/LocalSource-apidoc) { get; } |  |
+| [MethodFilter](CSApi.IPrepareParameters/MethodFilter-apidoc) { get; } |  |
+| [MethodPoint](CSApi.IPrepareParameters/MethodPoint-apidoc) { get; } |  |
+| [OutputDirectories](CSApi.IPrepareParameters/OutputDirectories-apidoc) { get; } |  |
+| [PathFilter](CSApi.IPrepareParameters/PathFilter-apidoc) { get; } |  |
+| [ReportFormat](CSApi.IPrepareParameters/ReportFormat-apidoc) { get; } |  |
+| [Save](CSApi.IPrepareParameters/Save-apidoc) { get; } |  |
+| [ShowGenerated](CSApi.IPrepareParameters/ShowGenerated-apidoc) { get; } |  |
+| [ShowStatic](CSApi.IPrepareParameters/ShowStatic-apidoc) { get; } |  |
+| [SingleVisit](CSApi.IPrepareParameters/SingleVisit-apidoc) { get; } |  |
+| [SourceLink](CSApi.IPrepareParameters/SourceLink-apidoc) { get; } |  |
+| [StrongNameKey](CSApi.IPrepareParameters/StrongNameKey-apidoc) { get; } |  |
+| [SymbolDirectories](CSApi.IPrepareParameters/SymbolDirectories-apidoc) { get; } |  |
+| [TypeFilter](CSApi.IPrepareParameters/TypeFilter-apidoc) { get; } |  |
+| [VisibleBranches](CSApi.IPrepareParameters/VisibleBranches-apidoc) { get; } |  |
+| [XmlReport](CSApi.IPrepareParameters/XmlReport-apidoc) { get; } |  |
+| [ZipFile](CSApi.IPrepareParameters/ZipFile-apidoc) { get; } |  |
+| [ToParameters](CSApi.IPrepareParameters/ToParameters-apidoc)() |  |
+| [Validate](CSApi.IPrepareParameters/Validate-apidoc)() |  |
+| [WhatIf](CSApi.IPrepareParameters/WhatIf-apidoc)() |  |
 
 ## See Also
 
-* class [CSApi](CSApi.md)
-* namespace [AltCover](../AltCover.CSApi.md)
+* class [CSApi](CSApi-apidoc)
+* namespace [AltCover](../AltCover.CSApi-apidoc)
 
 <!-- DO NOT EDIT: generated by xmldocmd for AltCover.CSApi.dll -->
