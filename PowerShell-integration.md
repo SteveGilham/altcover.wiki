@@ -51,9 +51,7 @@ abbreviations are supplied as switch parameters, and then others can be added fr
 
 
 PARAMETERS
-```
--Mapping <Hashtable>
-```
+#### `-Mapping <Hashtable>` 
 Mapping of name to type
 
 `[Key.ToString()]` is the accelerator for `Value.GetType()` (or just `Value` if that is a `System.Type`
@@ -67,9 +65,7 @@ Accept pipeline input?       true (ByValue, ByPropertyName)
 Accept wildcard characters?  false
 ```
 
-```
--Accelerator <SwitchParameter>
-```
+#### `-Accelerator <SwitchParameter>` 
 Add [accelerators] for the accelerator type
 
 ```
@@ -80,9 +76,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--XDocument <SwitchParameter>
-```
+#### `-XDocument <SwitchParameter>` 
 Add [xdoc] for the `System.Xml.Linq.XDocument` type
 
 ```
@@ -93,9 +87,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
-<CommonParameters>
-```
+#### `<CommonParameters>` 
 This cmdlet supports the common parameters: Verbose, Debug,
 ErrorAction, ErrorVariable, WarningAction, WarningVariable,
 OutBuffer, PipelineVariable, and OutVariable. For more information, see
@@ -161,9 +153,7 @@ List all type abbreviations, like the built-in `[xml]` for `System.Xml.XmlDocume
 
 
 PARAMETERS
-```
-<CommonParameters>
-```
+#### `<CommonParameters>` 
 This cmdlet supports the common parameters: Verbose, Debug,
 ErrorAction, ErrorVariable, WarningAction, WarningVariable,
 OutBuffer, PipelineVariable, and OutVariable. For more information, see
@@ -234,9 +224,7 @@ and optionally to a file.
 
 
 PARAMETERS
-```
--XDocument <XDocument>
-```
+#### `-XDocument <XDocument>` 
 Input as `XDocument` value
 
 ```
@@ -247,9 +235,7 @@ Accept pipeline input?       true (ByValue)
 Accept wildcard characters?  false
 ```
 
-```
--InputFile <string>
-```
+#### `-InputFile <string>` 
 Input as file path
 
 ```
@@ -260,9 +246,7 @@ Accept pipeline input?       true (ByValue)
 Accept wildcard characters?  false
 ```
 
-```
--OutputFile <string>
-```
+#### `-OutputFile <string>` 
 Output as file path
 
 ```
@@ -273,9 +257,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--SameSpan <SwitchParameter>
-```
+#### `-SameSpan <SwitchParameter>` 
 Merge branches when start and end at the same place
 
 ```
@@ -286,9 +268,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--WithinSequencePoint <SwitchParameter>
-```
+#### `-WithinSequencePoint <SwitchParameter>` 
 Discard branches within a sequence point
 
 ```
@@ -299,9 +279,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
-<CommonParameters>
-```
+#### `<CommonParameters>` 
 This cmdlet supports the common parameters: Verbose, Debug,
 ErrorAction, ErrorVariable, WarningAction, WarningVariable,
 OutBuffer, PipelineVariable, and OutVariable. For more information, see
@@ -358,9 +336,7 @@ Takes an `XDocument` in and puts an `[xml]` to the object pipeline.
 
 
 PARAMETERS
-```
--XDocument <XDocument>
-```
+#### `-XDocument <XDocument>` 
 Input as `XDocument` value
 
 ```
@@ -371,9 +347,7 @@ Accept pipeline input?       true (ByValue)
 Accept wildcard characters?  false
 ```
 
-```
-<CommonParameters>
-```
+#### `<CommonParameters>` 
 This cmdlet supports the common parameters: Verbose, Debug,
 ErrorAction, ErrorVariable, WarningAction, WarningVariable,
 OutBuffer, PipelineVariable, and OutVariable. For more information, see
@@ -427,9 +401,7 @@ Takes an `[xml]` in and puts an `XDocument` to the object pipeline.
 
 
 PARAMETERS
-```
--XmlDocument <XmlDocument>
-```
+#### `-XmlDocument <XmlDocument>` 
 Input as `[xml]` value
 
 ```
@@ -440,9 +412,7 @@ Accept pipeline input?       true (ByValue)
 Accept wildcard characters?  false
 ```
 
-```
-<CommonParameters>
-```
+#### `<CommonParameters>` 
 This cmdlet supports the common parameters: Verbose, Debug,
 ErrorAction, ErrorVariable, WarningAction, WarningVariable,
 OutBuffer, PipelineVariable, and OutVariable. For more information, see
@@ -498,9 +468,7 @@ pipeline. Writes the Lcov report to a file.
 
 
 PARAMETERS
-```
--XDocument <XDocument>
-```
+#### `-XDocument <XDocument>` 
 Input as `XDocument` value
 
 ```
@@ -511,9 +479,7 @@ Accept pipeline input?       true (ByValue)
 Accept wildcard characters?  false
 ```
 
-```
--InputFile <string>
-```
+#### `-InputFile <string>` 
 Input as file path
 
 ```
@@ -524,9 +490,7 @@ Accept pipeline input?       true (ByValue)
 Accept wildcard characters?  false
 ```
 
-```
--OutputFile <string>
-```
+#### `-OutputFile <string>` 
 Output as file path
 
 ```
@@ -537,9 +501,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
-<CommonParameters>
-```
+#### `<CommonParameters>` 
 This cmdlet supports the common parameters: Verbose, Debug,
 ErrorAction, ErrorVariable, WarningAction, WarningVariable,
 OutBuffer, PipelineVariable, and OutVariable. For more information, see
@@ -600,9 +562,7 @@ Writes the Cobertura report to the object pipeline as an `XDocument`, and option
 
 
 PARAMETERS
-```
--XDocument <XDocument>
-```
+#### `-XDocument <XDocument>` 
 Input as `XDocument` value
 
 ```
@@ -613,9 +573,7 @@ Accept pipeline input?       true (ByValue)
 Accept wildcard characters?  false
 ```
 
-```
--InputFile <string>
-```
+#### `-InputFile <string>` 
 Input as file path
 
 ```
@@ -626,9 +584,7 @@ Accept pipeline input?       true (ByValue)
 Accept wildcard characters?  false
 ```
 
-```
--OutputFile <string>
-```
+#### `-OutputFile <string>` 
 Output as file path
 
 ```
@@ -639,9 +595,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
-<CommonParameters>
-```
+#### `<CommonParameters>` 
 This cmdlet supports the common parameters: Verbose, Debug,
 ErrorAction, ErrorVariable, WarningAction, WarningVariable,
 OutBuffer, PipelineVariable, and OutVariable. For more information, see
@@ -701,9 +655,7 @@ Writes the classic NCover format report to the pipeline as an ``XDocument``, and
 
 
 PARAMETERS
-```
--XDocument <XDocument>
-```
+#### `-XDocument <XDocument>` 
 Input as `XDocument` value
 
 ```
@@ -714,9 +666,7 @@ Accept pipeline input?       true (ByValue)
 Accept wildcard characters?  false
 ```
 
-```
--InputFile <string>
-```
+#### `-InputFile <string>` 
 Input as file path
 
 ```
@@ -727,9 +677,7 @@ Accept pipeline input?       true (ByValue)
 Accept wildcard characters?  false
 ```
 
-```
--OutputFile <string>
-```
+#### `-OutputFile <string>` 
 Output as file path
 
 ```
@@ -740,9 +688,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
-<CommonParameters>
-```
+#### `<CommonParameters>` 
 This cmdlet supports the common parameters: Verbose, Debug,
 ErrorAction, ErrorVariable, WarningAction, WarningVariable,
 OutBuffer, PipelineVariable, and OutVariable. For more information, see
@@ -805,9 +751,7 @@ contain data for the assemblies listed as the `-Assembly` argument and that are 
 
 
 PARAMETERS
-```
--XDocument <XDocument>
-```
+#### `-XDocument <XDocument>` 
 Input as `XDocument` value
 
 ```
@@ -818,9 +762,7 @@ Accept pipeline input?       true (ByValue)
 Accept wildcard characters?  false
 ```
 
-```
--InputFile <string>
-```
+#### `-InputFile <string>` 
 Input as file path
 
 ```
@@ -831,9 +773,7 @@ Accept pipeline input?       true (ByValue)
 Accept wildcard characters?  false
 ```
 
-```
--Assembly <string[]>
-```
+#### `-Assembly <string[]>` 
 Assemblies to use for generating the output
 
 ```
@@ -844,9 +784,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--OutputFile <string>
-```
+#### `-OutputFile <string>` 
 Output as file path
 
 ```
@@ -857,9 +795,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
-<CommonParameters>
-```
+#### `<CommonParameters>` 
 This cmdlet supports the common parameters: Verbose, Debug,
 ErrorAction, ErrorVariable, WarningAction, WarningVariable,
 OutBuffer, PipelineVariable, and OutVariable. For more information, see
@@ -923,9 +859,7 @@ branch exits and other such details.
 
 
 PARAMETERS
-```
--XDocument <XDocument>
-```
+#### `-XDocument <XDocument>` 
 Input as `XDocument` value
 
 ```
@@ -936,9 +870,7 @@ Accept pipeline input?       true (ByValue)
 Accept wildcard characters?  false
 ```
 
-```
--InputFile <string>
-```
+#### `-InputFile <string>` 
 Input as file path
 
 ```
@@ -949,9 +881,7 @@ Accept pipeline input?       true (ByValue)
 Accept wildcard characters?  false
 ```
 
-```
--Assembly <string[]>
-```
+#### `-Assembly <string[]>` 
 Assemblies to use for generating the output
 
 ```
@@ -962,9 +892,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--OutputFile <string>
-```
+#### `-OutputFile <string>` 
 Output as file path
 
 ```
@@ -975,9 +903,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
-<CommonParameters>
-```
+#### `<CommonParameters>` 
 This cmdlet supports the common parameters: Verbose, Debug,
 ErrorAction, ErrorVariable, WarningAction, WarningVariable,
 OutBuffer, PipelineVariable, and OutVariable. For more information, see
@@ -1039,9 +965,7 @@ and, optionally, to a file.
 
 
 PARAMETERS
-```
--XDocument <XDocument>
-```
+#### `-XDocument <XDocument>` 
 Input as `XDocument` value
 
 ```
@@ -1052,9 +976,7 @@ Accept pipeline input?       true (ByValue)
 Accept wildcard characters?  false
 ```
 
-```
--InputFile <string>
-```
+#### `-InputFile <string>` 
 Input as file path
 
 ```
@@ -1065,9 +987,7 @@ Accept pipeline input?       true (ByValue)
 Accept wildcard characters?  false
 ```
 
-```
--OutputFile <string>
-```
+#### `-OutputFile <string>` 
 Output as file path
 
 ```
@@ -1078,9 +998,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
-<CommonParameters>
-```
+#### `<CommonParameters>` 
 This cmdlet supports the common parameters: Verbose, Debug,
 ErrorAction, ErrorVariable, WarningAction, WarningVariable,
 OutBuffer, PipelineVariable, and OutVariable. For more information, see
@@ -1164,9 +1082,7 @@ Summary information is also written to the object pipeline.
 
 
 PARAMETERS
-```
--Runner <SwitchParameter>
-```
+#### `-Runner <SwitchParameter>` 
 Selects `Runner` mode
 
 ```
@@ -1177,9 +1093,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--RecorderDirectory <string>
-```
+#### `-RecorderDirectory <string>` 
 The folder containing the instrumented code to monitor (including the `AltCover.Recorder.g.dll` generated by
 previous a use of the .net core `AltCover`).
 
@@ -1191,9 +1105,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--WorkingDirectory <string>
-```
+#### `-WorkingDirectory <string>` 
 The working directory for the application launch
 
 ```
@@ -1204,9 +1116,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--Executable <string>
-```
+#### `-Executable <string>` 
 The executable to run e.g. dotnet
 
 ```
@@ -1217,9 +1127,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--LcovReport <string>
-```
+#### `-LcovReport <string>` 
 File for lcov format version of the collected data
 
 ```
@@ -1230,9 +1138,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--Threshold <string>
-```
+#### `-Threshold <string>` 
 One or more of minimum acceptable statement (S), branch (B) or method (M) coverage percentage (integer, 1 to
 100) or maximum acceptable CRAP score (C followed by integer, 1 to 255) e.g. M80C40B50. If the value starts
 with a number, a leading S is assumed. If any threshold is specified more than once, the last instance is
@@ -1248,9 +1154,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--Cobertura <string>
-```
+#### `-Cobertura <string>` 
 File for Cobertura format version of the collected data
 
 ```
@@ -1261,9 +1165,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--OutputFile <string>
-```
+#### `-OutputFile <string>` 
 Write the recorded coverage to this file rather than overwriting the original report file.
 
 ```
@@ -1274,9 +1176,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--CommandLine <string[]>
-```
+#### `-CommandLine <string[]>` 
 Arguments for a launched process
 
 ```
@@ -1287,9 +1187,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--InputDirectory <string[]>
-```
+#### `-InputDirectory <string[]>` 
 Folder or folders containing assemblies to instrument (default: current directory)
 
 ```
@@ -1300,9 +1198,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--OutputDirectory <string[]>
-```
+#### `-OutputDirectory <string[]>` 
 Folder or folders to receive the instrumented assemblies and their companions (default: sub-folder
 `__Instrumented` of the current directory; or `__Saved` if `-Inplace` is set).
 
@@ -1314,9 +1210,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--SymbolDirectory <string[]>
-```
+#### `-SymbolDirectory <string[]>` 
 Additional folder or folders to search for matching symbols for the assemblies in the input directory
 
 ```
@@ -1327,9 +1221,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--Dependency <string[]>
-```
+#### `-Dependency <string[]>` 
 Assembly paths to resolve missing references.
 
 ```
@@ -1340,9 +1232,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--Key <string[]>
-```
+#### `-Key <string[]>` 
 Strong name key or keys used to sign the inputs
 
 ```
@@ -1353,9 +1243,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--StrongNameKey <string>
-```
+#### `-StrongNameKey <string>` 
 The default strong naming key to apply to instrumented assemblies
 
 ```
@@ -1366,9 +1254,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--XmlReport <string>
-```
+#### `-XmlReport <string>` 
 The output report template file (default: coverage.xml in the current directory)
 
 ```
@@ -1379,9 +1265,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--FileFilter <string[]>
-```
+#### `-FileFilter <string[]>` 
 Source file names to exclude from instrumentation
 
 ```
@@ -1392,9 +1276,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--PathFilter <string[]>
-```
+#### `-PathFilter <string[]>` 
 Source file paths to exclude from instrumentation
 
 ```
@@ -1405,9 +1287,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--AssemblyFilter <string[]>
-```
+#### `-AssemblyFilter <string[]>` 
 Assembly names to exclude from instrumentation (linked by instrumented assemblies)
 
 ```
@@ -1418,9 +1298,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--AssemblyExcludeFilter <string[]>
-```
+#### `-AssemblyExcludeFilter <string[]>` 
 Assembly names to exclude from instrumentation (linked to instrumented assemblies)
 
 ```
@@ -1431,9 +1309,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--TypeFilter <string[]>
-```
+#### `-TypeFilter <string[]>` 
 Type names to exclude from instrumentation
 
 ```
@@ -1444,9 +1320,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--MethodFilter <string[]>
-```
+#### `-MethodFilter <string[]>` 
 Method names to exclude from instrumentation
 
 ```
@@ -1457,9 +1331,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--AttributeFilter <string[]>
-```
+#### `-AttributeFilter <string[]>` 
 Attribute names to exclude from instrumentation
 
 ```
@@ -1470,9 +1342,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--CallContext <string[]>
-```
+#### `-CallContext <string[]>` 
 Tracking either times of visits in ticks or designated method calls leading to the visits.
 
 A single digit 0-7 gives the number of decimal places of seconds to report; everything else is at the mercy of
@@ -1494,9 +1364,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--ReportFormat <ReportFormat>
-```
+#### `-ReportFormat <ReportFormat>` 
 Generate the report in the specified format (NCover or the default OpenCover)
 
 Possible values: NCover, OpenCover
@@ -1509,9 +1377,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--InPlace <SwitchParameter>
-```
+#### `-InPlace <SwitchParameter>` 
 Instrument the inputDirectory, rather than the outputDirectory (e.g. for `dotnet test`)
 
 ```
@@ -1522,9 +1388,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--Save <SwitchParameter>
-```
+#### `-Save <SwitchParameter>` 
 Write raw coverage data to file for later processing
 
 ```
@@ -1535,9 +1399,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--ZipFile <SwitchParameter>
-```
+#### `-ZipFile <SwitchParameter>` 
 Emit the XML report inside a zip archive.
 
 ```
@@ -1548,9 +1410,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--MethodPoint <SwitchParameter>
-```
+#### `-MethodPoint <SwitchParameter>` 
 record only whether a method has been visited or not. Overrides the `-LineCover` and `-BranchCover` options.
 
 ```
@@ -1561,9 +1421,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--Single <SwitchParameter>
-```
+#### `-Single <SwitchParameter>` 
 only record the first hit at any location. Incompatible with `-CallContext`.
 
 ```
@@ -1574,9 +1432,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--LineCover <SwitchParameter>
-```
+#### `-LineCover <SwitchParameter>` 
 Do not record branch coverage. Implies, and is compatible with, the -ReportFormat "opencover" option.
 Incompatible with `-BranchCover`.
 
@@ -1588,9 +1444,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--BranchCover <SwitchParameter>
-```
+#### `-BranchCover <SwitchParameter>` 
 Do not record line coverage. Implies, and is compatible with, the -ReportFormat "opencover" option.
 Incompatible with `-LineCover`.
 
@@ -1602,9 +1456,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--Version <SwitchParameter>
-```
+#### `-Version <SwitchParameter>` 
 Selects `Version` mode
 
 ```
@@ -1615,9 +1467,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--DropReturnCode <SwitchParameter>
-```
+#### `-DropReturnCode <SwitchParameter>` 
 Do not report any non-zero return code from a launched process.
 
 ```
@@ -1628,9 +1478,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--SourceLink <SwitchParameter>
-```
+#### `-SourceLink <SwitchParameter>` 
 Display sourcelink URLs rather than file paths if present.
 
 ```
@@ -1641,9 +1489,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--Defer <SwitchParameter>
-```
+#### `-Defer <SwitchParameter>` 
 Defers writing runner-mode coverage data until process exit.
 
 ```
@@ -1654,9 +1500,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--LocalSource <SwitchParameter>
-```
+#### `-LocalSource <SwitchParameter>` 
 Don't instrument code for which the source file is not present.
 
 ```
@@ -1667,9 +1511,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--VisibleBranches <SwitchParameter>
-```
+#### `-VisibleBranches <SwitchParameter>` 
 Hide complex internal IL branching implementation details in switch/match constructs, and just show what the
 source level logic implies.
 
@@ -1681,9 +1523,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--ShowGenerated <SwitchParameter>
-```
+#### `-ShowGenerated <SwitchParameter>` 
 Mark generated code with a visit count of -2 (Automatic) for the Visualizer if unvisited
 
 ```
@@ -1694,9 +1534,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--ShowStatic <ShowHidden>
-```
+#### `-ShowStatic <ShowHidden>` 
 Instrument and show code that is by default skipped as trivial.
 
 Possible values: KeepHidden, Mark, Reveal
@@ -1709,9 +1547,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
--SummaryFormat <Summary>
-```
+#### `-SummaryFormat <Summary>` 
 Selects summary format
 
 Possible values: Default, R, B, RPlus, BPlus
@@ -1724,9 +1560,7 @@ Accept pipeline input?       false
 Accept wildcard characters?  false
 ```
 
-```
-<CommonParameters>
-```
+#### `<CommonParameters>` 
 This cmdlet supports the common parameters: Verbose, Debug,
 ErrorAction, ErrorVariable, WarningAction, WarningVariable,
 OutBuffer, PipelineVariable, and OutVariable. For more information, see
