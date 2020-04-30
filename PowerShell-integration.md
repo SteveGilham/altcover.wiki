@@ -125,6 +125,7 @@ Add-Accelerator -XDocument
 ```
 
 Add `[xdoc]` the easy way
+
 ----------  EXAMPLE 2  ----------
 
 
