@@ -1,5 +1,7 @@
 # AltCoverSettings.Concatenate method
 
+For applying these settings in a pipeline; returns a delegate to transform a `ProcessArgumentBuilder` based on the current settings, combined with the input value
+
 ```csharp
 public Func<ProcessArgumentBuilder, ProcessArgumentBuilder> Concatenate(
     Func<ProcessArgumentBuilder, ProcessArgumentBuilder> customIn)
@@ -7,7 +9,11 @@ public Func<ProcessArgumentBuilder, ProcessArgumentBuilder> Concatenate(
 
 | parameter | description |
 | --- | --- |
-| customIn |  |
+| customIn | Another `ProcessArgumentBuilder` to `ProcessArgumentBuilder` transform to apply before the `AltCover` one. |
+
+## Return Value
+
+A concatenated `ProcessArgumentBuilder` to `ProcessArgumentBuilder` transform
 
 ## See Also
 

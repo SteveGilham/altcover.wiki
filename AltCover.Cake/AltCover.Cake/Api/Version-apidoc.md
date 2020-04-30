@@ -1,12 +1,20 @@
 # Api.Version method
 
+Performs the `AltCover Version` operation.
+
+This method is a `[CakeMethodAlias]` extension method on the Cake build script context.
+
 ```csharp
-public static string Version(this ICakeContext context)
+public static Version Version(this ICakeContext context)
 ```
 
 | parameter | description |
 | --- | --- |
-| context |  |
+| context | The Cake build script context; a `this` parameter |
+
+## Return Value
+
+The AltCover built version
 
 ## See Also
 

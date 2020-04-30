@@ -1,5 +1,9 @@
 # Api.Collect method
 
+Performs the collection phase of the coverage operation.
+
+This method is a `[CakeMethodAlias]` extension method on the Cake build script context.
+
 ```csharp
 public static int Collect(this ICakeContext context, ICollectParameters collectArgs, 
     ILogging log = null)
@@ -7,9 +11,13 @@ public static int Collect(this ICakeContext context, ICollectParameters collectA
 
 | parameter | description |
 | --- | --- |
-| context |  |
-| collectArgs |  |
-| log |  |
+| context | The Cake build script context; a `this` parameter |
+| collectArgs | C# definition of the collection (and optional execution) process. |
+| log | [Optional]C# efinition of the process logging; if no logging support is supplied, then Cake logging at an appropriate severity is used. |
+
+## Return Value
+
+The integer return code for the collection process.
 
 ## See Also
 

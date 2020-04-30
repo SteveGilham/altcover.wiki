@@ -1,5 +1,7 @@
 # AltCoverSettings.PreparationPhase property
 
+Gets or sets the parameters for the preparation phase
+
 ```csharp
 public IPrepareParameters PreparationPhase { get; set; }
 ```

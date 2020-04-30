@@ -1,4 +1,4 @@
-﻿This is the PowerShell Help/scripting use version of the `AltCover.PowerShell.dll` API; the .net programmable API documentation is [here](AltCover.PowerShell/AltCover.PowerShell-apidoc)
+﻿This is the PowerShell Help/scripting use version of the `AltCover.PowerShell.dll` API; the .net programmable API documentation is [here](AltCover.PowerShell/AltCover.PowerShell-apidoc).  This functionality is present in all NuGet packages except the `altcover.visualizer` global tool package.
 
 Use `Import-Module` either by specific path using the command given by `AltCover.exe ImportModule` (or `dotnet AltCover.dll ImportModule` or `altcover ImportModule`), or add the appropriate directory to your `PSModulePath` and do a simple import.
 
@@ -10,18 +10,18 @@ Import-Module $ipmo
 which unpeels the wrapper around the file path.  Just substitute in the appropriate invocation for the `AltCover`.
 
 ## Cmdlets
-[Add-Accelerator](#Add-Accelerator)
-[Get-Accelerator](#Get-Accelerator)
-[Compress-Branching](#Compress-Branching)
-[ConvertTo-XmlDocument](#ConvertTo-XmlDocument)
-[ConvertTo-XDocument](#ConvertTo-XDocument)
-[ConvertTo-Lcov](#ConvertTo-Lcov)
-[ConvertTo-Cobertura](#ConvertTo-Cobertura)
-[ConvertTo-NCover](#ConvertTo-NCover)
-[ConvertFrom-NCover](#ConvertFrom-NCover)
-[Format-FromCoverletOpenCover](#Format-FromCoverletOpenCover)
-[ConvertTo-BarChart](#ConvertTo-BarChart)
-[Invoke-AltCover](#Invoke-AltCover)
+* [Add-Accelerator](#Add-Accelerator)
+* [Get-Accelerator](#Get-Accelerator)
+* [Compress-Branching](#Compress-Branching)
+* [ConvertTo-XmlDocument](#ConvertTo-XmlDocument)
+* [ConvertTo-XDocument](#ConvertTo-XDocument)
+* [ConvertTo-Lcov](#ConvertTo-Lcov)
+* [ConvertTo-Cobertura](#ConvertTo-Cobertura)
+* [ConvertTo-NCover](#ConvertTo-NCover)
+* [ConvertFrom-NCover](#ConvertFrom-NCover)
+* [Format-FromCoverletOpenCover](#Format-FromCoverletOpenCover)
+* [ConvertTo-BarChart](#ConvertTo-BarChart)
+* [Invoke-AltCover](#Invoke-AltCover)
  
 ###    Add-Accelerator
 

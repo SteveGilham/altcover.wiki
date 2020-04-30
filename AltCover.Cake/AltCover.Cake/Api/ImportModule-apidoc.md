@@ -1,12 +1,20 @@
 # Api.ImportModule method
 
+Performs the `AltCover ImportModule` operation.
+
+This method is a `[CakeMethodAlias]` extension method on the Cake build script context.
+
 ```csharp
 public static string ImportModule(this ICakeContext context)
 ```
 
 | parameter | description |
 | --- | --- |
-| context |  |
+| context | The Cake build script context; a `this` parameter |
+
+## Return Value
+
+The PowerShell Import-Module command to access the AltCover cmdlets
 
 ## See Also
 

@@ -1,7 +1,7 @@
 # CSApi.Version method
 
 ```csharp
-public static string Version()
+public static Version Version()
 ```
 
 ## See Also

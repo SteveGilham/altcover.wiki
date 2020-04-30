@@ -1,5 +1,7 @@
 # AltCoverSettings.CollectionPhase property
 
+Gets or sets the parameters for the collection phase
+
 ```csharp
 public ICollectParameters CollectionPhase { get; set; }
 ```

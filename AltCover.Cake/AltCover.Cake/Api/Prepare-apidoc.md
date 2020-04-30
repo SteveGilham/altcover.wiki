@@ -1,5 +1,9 @@
 # Api.Prepare method
 
+Performs the instrumentation phase of the coverage operation.
+
+This method is a `[CakeMethodAlias]` extension method on the Cake build script context.
+
 ```csharp
 public static int Prepare(this ICakeContext context, IPrepareParameters prepareArgs, 
     ILogging log = null)
@@ -7,9 +11,13 @@ public static int Prepare(this ICakeContext context, IPrepareParameters prepareA
 
 | parameter | description |
 | --- | --- |
-| context |  |
-| prepareArgs |  |
-| log |  |
+| context | The Cake build script context; a `this` parameter |
+| prepareArgs | C# definition of the instrumentation (and optional execution) process. |
+| log | [Optional]C# definition of the process logging; if no logging support is supplied, then Cake logging at an appropriate severity is used. |
+
+## Return Value
+
+The integer return code for the instrumentation process.
 
 ## See Also
 

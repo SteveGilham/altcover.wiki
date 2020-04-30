@@ -1,5 +1,7 @@
 # AltCoverSettings.Control property
 
+Gets or sets the other command line options for the operation
+
 ```csharp
 public ICLIOptions Control { get; set; }
 ```

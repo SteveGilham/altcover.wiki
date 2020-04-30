@@ -1,5 +1,10 @@
 # F# Fake and Cake integration v7.x
 
+APIs for use with build scripting tools are provided in the `AltCover.Fake.dll` and `AltCover.Fake.dll` assemblies, which are present in the `AltCover.Api` nuget package
+
+* [Fake integration ](#fake-integration)
+* [Cake integration ](#cake-integration)
+
 # Fake integration 
 In `AltCover.Fake.dll`
 
@@ -59,48 +64,6 @@ open AltCover
 ```
 
 # Cake integration 
-In `AltCover.Cake.dll`
-```
-    public static class AltCover.Cake.Api
-    {
-        [CakeMethodAlias]
-        public static int Prepare(this ICakeContext context, IPrepareArgs p, ILogArgs l = null)
-        [CakeMethodAlias]
-        public static int Collect(this ICakeContext context, ICollectArgs c, ILogArgs l = null)
-        [CakeMethodAlias]
-        public static string ImportModule(this ICakeContext context)
-        [CakeMethodAlias]
-        public static string Version(this ICakeContext context)
-    }
-```
-which wraps the core API; if no logging support is supplied, then Cake logging at an appropriate severity is used.
-```
-    public class AltCover.Cake.AltCoverSettings
-    {
-        public PrepareArgs PreparationPhase { get; set; }
-        public CollectArgs CollectionPhase { get; set; }
-        public ICLIArg Force { get; set; }
-        // Apply these settings in a pipeline
-        public Func<ProcessArgumentBuilder, ProcessArgumentBuilder> Customize() 
-        public Func<ProcessArgumentBuilder, ProcessArgumentBuilder> Concatenate(Func<ProcessArgumentBuilder,        ProcessArgumentBuilder> customIn)
-    }
-```
-combines the arguments into one object, and
-```
-    [CakeAliasCategory("DotNetCore")]
-    public static class AltCover.Cake.DotNet
-    {
-        [CakeMethodAlias]
-        [CakeAliasCategory("Test")]
-        public static void DotNetCoreTest(
-                    this ICakeContext context,
-                    FilePath project,
-                    DotNetCoreTestSettings settings,
-                    AltCoverSettings altcover)
-   }
-```
-hooks into the Cake wrapper for `dotnet test` and injects the AltCover command line arguments as specified.  Equivalent to
-```
-            settings.ArgumentCustomization = altcover.Concatenate(settings.ArgumentCustomization);
-            context.DotNetCoreTest(project.FullPath, settings);
-```
+
+Found in `AltCover.Cake.dll`
+Detailed API documentation is [presented here](AltCover.Cake/AltCover.Cake-apidoc).

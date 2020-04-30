@@ -1,5 +1,7 @@
 # AltCoverSettings class
 
+Combines the coverage process arguments into one object for use with `dotnet test`
+
 ```csharp
 public class AltCoverSettings
 ```
@@ -9,11 +11,11 @@ public class AltCoverSettings
 | name | description |
 | --- | --- |
 | [AltCoverSettings](AltCoverSettings/AltCoverSettings-apidoc)() | The default constructor. |
-| [CollectionPhase](AltCoverSettings/CollectionPhase-apidoc) { get; set; } |  |
-| [Control](AltCoverSettings/Control-apidoc) { get; set; } |  |
-| [PreparationPhase](AltCoverSettings/PreparationPhase-apidoc) { get; set; } |  |
-| [Concatenate](AltCoverSettings/Concatenate-apidoc)(…) |  |
-| [Customize](AltCoverSettings/Customize-apidoc)() |  |
+| [CollectionPhase](AltCoverSettings/CollectionPhase-apidoc) { get; set; } | Gets or sets the parameters for the collection phase |
+| [Control](AltCoverSettings/Control-apidoc) { get; set; } | Gets or sets the other command line options for the operation |
+| [PreparationPhase](AltCoverSettings/PreparationPhase-apidoc) { get; set; } | Gets or sets the parameters for the preparation phase |
+| [Concatenate](AltCoverSettings/Concatenate-apidoc)(…) | For applying these settings in a pipeline; returns a delegate to transform a `ProcessArgumentBuilder` based on the current settings, combined with the input value |
+| [Customize](AltCoverSettings/Customize-apidoc)() | For applying these settings in a pipeline; returns a delegate to transform a `ProcessArgumentBuilder` based on the current settings |
 
 ## See Also
 

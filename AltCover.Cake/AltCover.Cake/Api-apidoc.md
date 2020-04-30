@@ -1,5 +1,7 @@
 # Api class
 
+A C#-friendly expression of the core API to drive the instrumentation and collection process.
+
 ```csharp
 public static class Api
 ```
@@ -8,10 +10,10 @@ public static class Api
 
 | name | description |
 | --- | --- |
-| static [Collect](Api/Collect-apidoc)(…) |  |
-| static [ImportModule](Api/ImportModule-apidoc)(…) |  |
-| static [Prepare](Api/Prepare-apidoc)(…) |  |
-| static [Version](Api/Version-apidoc)(…) |  |
+| static [Collect](Api/Collect-apidoc)(…) | Performs the collection phase of the coverage operation. |
+| static [ImportModule](Api/ImportModule-apidoc)(…) | Performs the `AltCover ImportModule` operation. |
+| static [Prepare](Api/Prepare-apidoc)(…) | Performs the instrumentation phase of the coverage operation. |
+| static [Version](Api/Version-apidoc)(…) | Performs the `AltCover Version` operation. |
 
 ## See Also
 

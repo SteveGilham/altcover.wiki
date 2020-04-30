@@ -1,5 +1,16 @@
 # DotNet.DotNetCoreTest method
 
+Hooks into the Cake wrapper for `dotnet test` and injects the AltCover command line arguments as specified.
+
+Equivalent to
+
+```csharp
+settings.ArgumentCustomization = altcover.Concatenate(settings.ArgumentCustomization);
+context.DotNetCoreTest(project.FullPath, settings);
+```
+
+This method is a `[CakeMethodAlias]` extension method on `ICakeContext`, and `[CakeAliasCategory("Test")]`.
+
 ```csharp
 public static void DotNetCoreTest(this ICakeContext context, FilePath project, 
     DotNetCoreTestSettings settings, AltCoverSettings altcover)
@@ -7,10 +18,10 @@ public static void DotNetCoreTest(this ICakeContext context, FilePath project,
 
 | parameter | description |
 | --- | --- |
-| context |  |
-| project |  |
-| settings |  |
-| altcover |  |
+| context | The Cake build script `ICakeContext`; a `this` parameter |
+| project | The project to test as a `FilePath` |
+| settings | The `DotNetCoreTestSettings` for the test |
+| altcover | The `AltCoverSettings` for the test instrumentation |
 
 ## See Also
 
