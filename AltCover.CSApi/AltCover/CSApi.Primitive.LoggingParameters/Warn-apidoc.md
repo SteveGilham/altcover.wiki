@@ -1,5 +1,7 @@
 # CSApi.Primitive.LoggingParameters.Warn property
 
+Sink for warning messages
+
 ```csharp
 public Action<string> Warn { get; set; }
 ```

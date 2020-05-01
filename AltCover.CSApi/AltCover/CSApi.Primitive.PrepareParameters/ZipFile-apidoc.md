@@ -1,5 +1,7 @@
 # CSApi.Primitive.PrepareParameters.ZipFile property
 
+Indicate whether to emit the XML report inside a zip archive.
+
 ```csharp
 public bool ZipFile { get; set; }
 ```

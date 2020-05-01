@@ -30,21 +30,21 @@ public class InvokeAltCoverCommand : PSCmdlet
 | [AttributeFilter](InvokeAltCoverCommand/AttributeFilter-apidoc) { get; set; } | Attribute names to exclude from instrumentation |
 | [BranchCover](InvokeAltCoverCommand/BranchCover-apidoc) { get; set; } | Do not record line coverage. Implies, and is compatible with, the -ReportFormat "opencover" option. Incompatible with `-LineCover`. |
 | [CallContext](InvokeAltCoverCommand/CallContext-apidoc) { get; set; } | Tracking either times of visits in ticks or designated method calls leading to the visits. |
-| [Cobertura](InvokeAltCoverCommand/Cobertura-apidoc) { get; set; } | File for Cobertura format version of the collected data |
+| [Cobertura](InvokeAltCoverCommand/Cobertura-apidoc) { get; set; } | File path for Cobertura format version of the collected data |
 | [CommandLine](InvokeAltCoverCommand/CommandLine-apidoc) { get; set; } | Arguments for a launched process |
 | [Defer](InvokeAltCoverCommand/Defer-apidoc) { get; set; } | Defers writing runner-mode coverage data until process exit. |
 | [Dependency](InvokeAltCoverCommand/Dependency-apidoc) { get; set; } | Assembly paths to resolve missing references. |
 | [DropReturnCode](InvokeAltCoverCommand/DropReturnCode-apidoc) { get; set; } | Do not report any non-zero return code from a launched process. |
-| [Executable](InvokeAltCoverCommand/Executable-apidoc) { get; set; } | The executable to run e.g. dotnet |
+| [Executable](InvokeAltCoverCommand/Executable-apidoc) { get; set; } | The executable to run e.g. `dotnet` |
 | [FileFilter](InvokeAltCoverCommand/FileFilter-apidoc) { get; set; } | Source file names to exclude from instrumentation |
 | [InPlace](InvokeAltCoverCommand/InPlace-apidoc) { get; set; } | Instrument the inputDirectory, rather than the outputDirectory (e.g. for `dotnet test`) |
 | [InputDirectory](InvokeAltCoverCommand/InputDirectory-apidoc) { get; set; } | Folder or folders containing assemblies to instrument (default: current directory) |
-| [Key](InvokeAltCoverCommand/Key-apidoc) { get; set; } | Strong name key or keys used to sign the inputs |
-| [LcovReport](InvokeAltCoverCommand/LcovReport-apidoc) { get; set; } | File for lcov format version of the collected data |
+| [Key](InvokeAltCoverCommand/Key-apidoc) { get; set; } | Strong name key or keys that were used to sign the inputs |
+| [LcovReport](InvokeAltCoverCommand/LcovReport-apidoc) { get; set; } | File path for lcov format version of the collected data |
 | [LineCover](InvokeAltCoverCommand/LineCover-apidoc) { get; set; } | Do not record branch coverage. Implies, and is compatible with, the -ReportFormat "opencover" option. Incompatible with `-BranchCover`. |
 | [LocalSource](InvokeAltCoverCommand/LocalSource-apidoc) { get; set; } | Don't instrument code for which the source file is not present. |
 | [MethodFilter](InvokeAltCoverCommand/MethodFilter-apidoc) { get; set; } | Method names to exclude from instrumentation |
-| [MethodPoint](InvokeAltCoverCommand/MethodPoint-apidoc) { get; set; } | record only whether a method has been visited or not. Overrides the `-LineCover` and `-BranchCover` options. |
+| [MethodPoint](InvokeAltCoverCommand/MethodPoint-apidoc) { get; set; } | Record only whether a method has been visited or not. Overrides the `-LineCover` and `-BranchCover` options. |
 | [OutputDirectory](InvokeAltCoverCommand/OutputDirectory-apidoc) { get; set; } | Folder or folders to receive the instrumented assemblies and their companions (default: sub-folder `__Instrumented` of the current directory; or `__Saved` if `-Inplace` is set). |
 | [OutputFile](InvokeAltCoverCommand/OutputFile-apidoc) { get; set; } | Write the recorded coverage to this file rather than overwriting the original report file. |
 | [PathFilter](InvokeAltCoverCommand/PathFilter-apidoc) { get; set; } | Source file paths to exclude from instrumentation |

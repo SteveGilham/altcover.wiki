@@ -1,5 +1,7 @@
 # CSApi.Primitive.PrepareParameters.Save property
 
+Indicate whether to write raw coverage data to file for later processing
+
 ```csharp
 public bool Save { get; set; }
 ```

@@ -1,5 +1,7 @@
 # CSApi.Primitive.PrepareParameters.PathFilter property
 
+Source file paths to exclude from instrumentation
+
 ```csharp
 public IEnumerable<string> PathFilter { get; set; }
 ```

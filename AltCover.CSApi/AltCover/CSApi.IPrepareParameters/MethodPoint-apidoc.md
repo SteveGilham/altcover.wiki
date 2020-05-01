@@ -1,5 +1,7 @@
 # CSApi.IPrepareParameters.MethodPoint property
 
+Indicate whether to record only whether a method has been visited or not. Overrides the `LineCover` and `BranchCover` options.
+
 ```csharp
 public bool MethodPoint { get; }
 ```

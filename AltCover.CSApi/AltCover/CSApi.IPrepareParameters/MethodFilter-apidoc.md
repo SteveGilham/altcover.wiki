@@ -1,5 +1,7 @@
 # CSApi.IPrepareParameters.MethodFilter property
 
+Method names to exclude from instrumentation
+
 ```csharp
 public IEnumerable<string> MethodFilter { get; }
 ```

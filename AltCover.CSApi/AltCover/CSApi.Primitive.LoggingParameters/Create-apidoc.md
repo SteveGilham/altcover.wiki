@@ -1,8 +1,14 @@
 # CSApi.Primitive.LoggingParameters.Create method
 
+Create a default instance with all members discarding all input
+
 ```csharp
 public static LoggingParameters Create()
 ```
+
+## Return Value
+
+A new instance of the type
 
 ## See Also
 

@@ -1,5 +1,7 @@
 # CSApi.ToTestArgumentList method
 
+Converts the input into the command line for `dotnet test`
+
 ```csharp
 public static IEnumerable<string> ToTestArgumentList(IPrepareParameters prepareArgs, 
     ICollectParameters collectArgs, ICLIOptions control)
@@ -7,9 +9,13 @@ public static IEnumerable<string> ToTestArgumentList(IPrepareParameters prepareA
 
 | parameter | description |
 | --- | --- |
-| prepareArgs |  |
-| collectArgs |  |
-| control |  |
+| prepareArgs | Description of the instrumentation operation to perform |
+| collectArgs | Description of the collection operation to perform |
+| control | All other `altcover` related command line arguments |
+
+## Return Value
+
+The command line as a sequence of individual items
 
 ## See Also
 

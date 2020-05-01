@@ -1,5 +1,7 @@
 # CSApi.Primitive.PrepareParameters.Keys property
 
+Strong name key or keys that were used to sign the inputs
+
 ```csharp
 public IEnumerable<string> Keys { get; set; }
 ```

@@ -1,5 +1,7 @@
 # CSApi.Prepare method
 
+Performs the instrumentation phase of `altcover`
+
 ```csharp
 public static int Prepare(IPrepareParameters prepareArgs, ILogging log)
 ```

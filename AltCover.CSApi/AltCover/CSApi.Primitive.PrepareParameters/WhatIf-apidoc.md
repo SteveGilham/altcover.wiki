@@ -1,8 +1,22 @@
 # CSApi.Primitive.PrepareParameters.WhatIf method
 
+Performs validation (implies `Validate`) suitable for a PowerShell `-WhatIf` query; the return type has form
+
+```csharp
+public sealed class ValidatedCommandLine
+{
+  public IEnumerable<string> Command { get; } // Command line elements
+  public IEnumerable<string> Errors { get; } // Validation errors
+}
+```
+
 ```csharp
 public ValidatedCommandLine WhatIf()
 ```
+
+## Return Value
+
+The state of the command line
 
 ## See Also
 

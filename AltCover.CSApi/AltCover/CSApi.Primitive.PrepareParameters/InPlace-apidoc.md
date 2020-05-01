@@ -1,5 +1,7 @@
 # CSApi.Primitive.PrepareParameters.InPlace property
 
+Indicate whether to instrument the inputDirectory, rather than the outputDirectory (e.g. for `dotnet test`)
+
 ```csharp
 public bool InPlace { get; set; }
 ```

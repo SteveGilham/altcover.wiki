@@ -1,5 +1,7 @@
 # CSApi.Primitive.CollectParameters.CommandLine property
 
+Arguments for a launched process
+
 ```csharp
 public IEnumerable<string> CommandLine { get; set; }
 ```

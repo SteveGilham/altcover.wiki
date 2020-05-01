@@ -1,5 +1,7 @@
 # CSApi.IPrepareParameters.FileFilter property
 
+Source file names to exclude from instrumentation
+
 ```csharp
 public IEnumerable<string> FileFilter { get; }
 ```

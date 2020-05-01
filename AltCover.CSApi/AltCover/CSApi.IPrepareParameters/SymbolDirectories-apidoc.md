@@ -1,5 +1,7 @@
 # CSApi.IPrepareParameters.SymbolDirectories property
 
+Additional folder or folders to search for matching symbols for the assemblies in the input directory
+
 ```csharp
 public IEnumerable<string> SymbolDirectories { get; }
 ```

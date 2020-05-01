@@ -1,5 +1,7 @@
 # CSApi.IPrepareParameters.BranchCover property
 
+Indicate whether to omit ine coverage. Implies, and is compatible with, the -ReportFormat "opencover" option. Incompatible with `-LineCover`.
+
 ```csharp
 public bool BranchCover { get; }
 ```

@@ -1,6 +1,6 @@
 # InvokeAltCoverCommand.MethodPoint property
 
-record only whether a method has been visited or not. Overrides the `-LineCover` and `-BranchCover` options.
+Record only whether a method has been visited or not. Overrides the `-LineCover` and `-BranchCover` options.
 
 ```csharp
 public SwitchParameter MethodPoint { get; set; }

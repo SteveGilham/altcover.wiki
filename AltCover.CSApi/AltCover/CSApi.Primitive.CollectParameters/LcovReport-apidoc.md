@@ -1,5 +1,7 @@
 # CSApi.Primitive.CollectParameters.LcovReport property
 
+File path for lcov format version of the collected data
+
 ```csharp
 public string LcovReport { get; set; }
 ```

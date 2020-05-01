@@ -1,6 +1,6 @@
 # InvokeAltCoverCommand.Cobertura property
 
-File for Cobertura format version of the collected data
+File path for Cobertura format version of the collected data
 
 ```csharp
 public string Cobertura { get; set; }

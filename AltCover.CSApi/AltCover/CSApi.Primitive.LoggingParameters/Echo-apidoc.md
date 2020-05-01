@@ -1,5 +1,7 @@
 # CSApi.Primitive.LoggingParameters.Echo property
 
+Sink for the synthetic command line in case of inconsistent inputs.
+
 ```csharp
 public Action<string> Echo { get; set; }
 ```

@@ -1,5 +1,7 @@
 # CSApi.Primitive.CLIOptions class
 
+Represents other `altcover`-related command line arguments for the `dotnet test` operation
+
 ```csharp
 public class CLIOptions
 ```
@@ -9,9 +11,9 @@ public class CLIOptions
 | name | description |
 | --- | --- |
 | [CLIOptions](CSApi.Primitive.CLIOptions/CLIOptions-apidoc)() | The default constructor. |
-| [FailFast](CSApi.Primitive.CLIOptions/FailFast-apidoc) { get; set; } |  |
-| [Force](CSApi.Primitive.CLIOptions/Force-apidoc) { get; set; } |  |
-| [ShowSummary](CSApi.Primitive.CLIOptions/ShowSummary-apidoc) { get; set; } |  |
+| [FailFast](CSApi.Primitive.CLIOptions/FailFast-apidoc) { get; set; } | Indicates whether to exit if the tests fail, without processing coverage data |
+| [Force](CSApi.Primitive.CLIOptions/Force-apidoc) { get; set; } | Indicates whether a left-over `__Saved` directory from a previous run should be forcibly deleted |
+| [ShowSummary](CSApi.Primitive.CLIOptions/ShowSummary-apidoc) { get; set; } | Indicates the colour to use to display the coverage summary to stdout; a non-colour will use system default, empty will echo nothing |
 
 ## See Also
 

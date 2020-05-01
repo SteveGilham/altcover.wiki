@@ -1,8 +1,14 @@
 # CSApi.ImportModule method
 
+Get the PowerShell command needed to import `altcover` as a PowerShell module
+
 ```csharp
 public static string ImportModule()
 ```
+
+## Return Value
+
+The PowerShell command
 
 ## See Also
 

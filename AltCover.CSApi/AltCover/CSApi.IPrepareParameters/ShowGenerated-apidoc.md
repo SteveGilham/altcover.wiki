@@ -1,5 +1,7 @@
 # CSApi.IPrepareParameters.ShowGenerated property
 
+Indicate whether to mark generated code with a visit count of -2 (Automatic) for the Visualizer if unvisited
+
 ```csharp
 public bool ShowGenerated { get; }
 ```

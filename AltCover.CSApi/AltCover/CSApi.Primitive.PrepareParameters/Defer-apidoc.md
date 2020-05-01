@@ -1,5 +1,7 @@
 # CSApi.Primitive.PrepareParameters.Defer property
 
+Indicate whether to defer writing runner-mode coverage data until process exit.
+
 ```csharp
 public bool Defer { get; set; }
 ```

@@ -1,5 +1,7 @@
 # CSApi.Primitive.LoggingParameters class
 
+Defines how to log output from the `altcover` operation
+
 ```csharp
 public class LoggingParameters
 ```
@@ -8,13 +10,12 @@ public class LoggingParameters
 
 | name | description |
 | --- | --- |
-| [LoggingParameters](CSApi.Primitive.LoggingParameters/LoggingParameters-apidoc)() | The default constructor. |
-| static [Create](CSApi.Primitive.LoggingParameters/Create-apidoc)() |  |
-| [Echo](CSApi.Primitive.LoggingParameters/Echo-apidoc) { get; set; } |  |
-| [Info](CSApi.Primitive.LoggingParameters/Info-apidoc) { get; set; } |  |
-| [StandardError](CSApi.Primitive.LoggingParameters/StandardError-apidoc) { get; set; } |  |
-| [Warn](CSApi.Primitive.LoggingParameters/Warn-apidoc) { get; set; } |  |
-| [ToParameters](CSApi.Primitive.LoggingParameters/ToParameters-apidoc)() |  |
+| static [Create](CSApi.Primitive.LoggingParameters/Create-apidoc)() | Create a default instance with all members discarding all input |
+| [Echo](CSApi.Primitive.LoggingParameters/Echo-apidoc) { get; set; } | Sink for the synthetic command line in case of inconsistent inputs. |
+| [Info](CSApi.Primitive.LoggingParameters/Info-apidoc) { get; set; } | Sink for informational messages |
+| [StandardError](CSApi.Primitive.LoggingParameters/StandardError-apidoc) { get; set; } | Sink for error messages |
+| [Warn](CSApi.Primitive.LoggingParameters/Warn-apidoc) { get; set; } | Sink for warning messages |
+| [ToParameters](CSApi.Primitive.LoggingParameters/ToParameters-apidoc)() | Returns the F#-defined equivalent type |
 
 ## See Also
 

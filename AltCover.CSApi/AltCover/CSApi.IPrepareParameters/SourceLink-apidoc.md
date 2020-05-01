@@ -1,5 +1,7 @@
 # CSApi.IPrepareParameters.SourceLink property
 
+Indicate whether to display sourcelink URLs rather than file paths if present.
+
 ```csharp
 public bool SourceLink { get; }
 ```

@@ -1,5 +1,7 @@
 # CSApi.Primitive.CLIOptions.ShowSummary property
 
+Indicates the colour to use to display the coverage summary to stdout; a non-colour will use system default, empty will echo nothing
+
 ```csharp
 public string ShowSummary { get; set; }
 ```

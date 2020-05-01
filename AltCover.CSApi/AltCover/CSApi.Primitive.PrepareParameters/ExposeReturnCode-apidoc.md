@@ -1,5 +1,7 @@
 # CSApi.Primitive.PrepareParameters.ExposeReturnCode property
 
+Gets whether to report any non-zero return code from a launched process.
+
 ```csharp
 public bool ExposeReturnCode { get; set; }
 ```

@@ -1,5 +1,7 @@
 # CSApi.ICLIOptions interface
 
+Represents other `altcover`-related command line arguments for the `dotnet test` operation
+
 ```csharp
 public interface ICLIOptions
 ```
@@ -8,9 +10,9 @@ public interface ICLIOptions
 
 | name | description |
 | --- | --- |
-| [FailFast](CSApi.ICLIOptions/FailFast-apidoc) { get; } |  |
-| [Force](CSApi.ICLIOptions/Force-apidoc) { get; } |  |
-| [ShowSummary](CSApi.ICLIOptions/ShowSummary-apidoc) { get; } |  |
+| [FailFast](CSApi.ICLIOptions/FailFast-apidoc) { get; } | Indicates whether to exit if the tests fail, without processing coverage data |
+| [Force](CSApi.ICLIOptions/Force-apidoc) { get; } | Indicates whether a left-over `__Saved` directory from a previous run should be forcibly deleted |
+| [ShowSummary](CSApi.ICLIOptions/ShowSummary-apidoc) { get; } | Indicates the colour to use to display the coverage summary to stdout; a non-colour will use system default, empty will echo nothing |
 
 ## See Also
 

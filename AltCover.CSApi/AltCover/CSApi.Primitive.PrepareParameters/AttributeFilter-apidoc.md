@@ -1,5 +1,7 @@
 # CSApi.Primitive.PrepareParameters.AttributeFilter property
 
+Attribute names to exclude from instrumentation
+
 ```csharp
 public IEnumerable<string> AttributeFilter { get; set; }
 ```

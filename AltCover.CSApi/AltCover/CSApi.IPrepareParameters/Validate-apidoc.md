@@ -1,8 +1,14 @@
 # CSApi.IPrepareParameters.Validate method
 
+Check whether the parameters are sensible
+
 ```csharp
 public IEnumerable<string> Validate()
 ```
+
+## Return Value
+
+Any errors that would be reported to the command line
 
 ## See Also
 

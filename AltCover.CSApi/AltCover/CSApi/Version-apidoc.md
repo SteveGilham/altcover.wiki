@@ -1,8 +1,14 @@
 # CSApi.Version method
 
+Get the version of `altcover` being used
+
 ```csharp
 public static Version Version()
 ```
+
+## Return Value
+
+The version object
 
 ## See Also
 

@@ -1,5 +1,7 @@
 # CSApi.IPrepareParameters.SingleVisit property
 
+Indicate whether to record only the first hit at any location. Incompatible with `-CallContext`.
+
 ```csharp
 public bool SingleVisit { get; }
 ```

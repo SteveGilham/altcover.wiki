@@ -1,13 +1,19 @@
 # CSApi.Collect method
 
+Performs the collection/reporting phase of `altcover`
+
 ```csharp
 public static int Collect(ICollectParameters collectArgs, ILogging log)
 ```
 
 | parameter | description |
 | --- | --- |
-| collectArgs |  |
-| log |  |
+| collectArgs | Description of the operation to perform |
+| log | Where to route logging output |
+
+## Return Value
+
+The return code of the operation
 
 ## See Also
 

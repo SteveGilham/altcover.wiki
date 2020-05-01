@@ -1,5 +1,7 @@
 # CSApi.ILogging.StandardError property
 
+Sink for error messages
+
 ```csharp
 public Action<string> StandardError { get; }
 ```

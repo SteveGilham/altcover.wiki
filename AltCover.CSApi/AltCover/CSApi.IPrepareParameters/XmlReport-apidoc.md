@@ -1,5 +1,7 @@
 # CSApi.IPrepareParameters.XmlReport property
 
+The output report template file (default: coverage.xml in the current directory)
+
 ```csharp
 public string XmlReport { get; }
 ```

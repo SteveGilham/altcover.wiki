@@ -1,5 +1,7 @@
 # CSApi.ICollectParameters.OutputFile property
 
+Write the recorded coverage to this file rather than overwriting the original report file.
+
 ```csharp
 public string OutputFile { get; }
 ```

@@ -1,6 +1,6 @@
 # InvokeAltCoverCommand.Key property
 
-Strong name key or keys used to sign the inputs
+Strong name key or keys that were used to sign the inputs
 
 ```csharp
 public string[] Key { get; set; }

@@ -1,5 +1,7 @@
 # CSApi.Primitive.PrepareParameters.AssemblyFilter property
 
+Assembly names to exclude from instrumentation (linked by instrumented assemblies)
+
 ```csharp
 public IEnumerable<string> AssemblyFilter { get; set; }
 ```

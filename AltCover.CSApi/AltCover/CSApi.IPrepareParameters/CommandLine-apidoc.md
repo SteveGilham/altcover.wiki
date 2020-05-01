@@ -1,5 +1,7 @@
 # CSApi.IPrepareParameters.CommandLine property
 
+Command and arguments for a launched process
+
 ```csharp
 public IEnumerable<string> CommandLine { get; }
 ```

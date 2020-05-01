@@ -1,5 +1,7 @@
 # CSApi.IPrepareParameters.ShowStatic property
 
+Indicate whether to instrument and show code that is by default skipped as trivial.
+
 ```csharp
 public string ShowStatic { get; }
 ```

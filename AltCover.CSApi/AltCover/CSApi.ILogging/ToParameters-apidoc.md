@@ -1,8 +1,14 @@
 # CSApi.ILogging.ToParameters method
 
+Returns the F#-defined equivalent type
+
 ```csharp
 public Logging ToParameters()
 ```
+
+## Return Value
+
+An immutable representation of the same structure
 
 ## See Also
 

@@ -1,5 +1,7 @@
 # CSApi.ILogging interface
 
+Defines how to log output from the `altcover` operation
+
 ```csharp
 public interface ILogging
 ```
@@ -8,11 +10,11 @@ public interface ILogging
 
 | name | description |
 | --- | --- |
-| [Echo](CSApi.ILogging/Echo-apidoc) { get; } |  |
-| [Info](CSApi.ILogging/Info-apidoc) { get; } |  |
-| [StandardError](CSApi.ILogging/StandardError-apidoc) { get; } |  |
-| [Warn](CSApi.ILogging/Warn-apidoc) { get; } |  |
-| [ToParameters](CSApi.ILogging/ToParameters-apidoc)() |  |
+| [Echo](CSApi.ILogging/Echo-apidoc) { get; } | Sink for the synthetic command line in case of inconsistent inputs. |
+| [Info](CSApi.ILogging/Info-apidoc) { get; } | Sink for informational messages |
+| [StandardError](CSApi.ILogging/StandardError-apidoc) { get; } | Sink for error messages |
+| [Warn](CSApi.ILogging/Warn-apidoc) { get; } | Sink for warning messages |
+| [ToParameters](CSApi.ILogging/ToParameters-apidoc)() | Returns the F#-defined equivalent type |
 
 ## See Also
 

@@ -1,5 +1,7 @@
 # CSApi.ToTestArguments method
 
+Converts the input into the command line for `dotnet test`
+
 ```csharp
 public static string ToTestArguments(IPrepareParameters prepareArgs, 
     ICollectParameters collectArgs, ICLIOptions control)
@@ -7,9 +9,13 @@ public static string ToTestArguments(IPrepareParameters prepareArgs,
 
 | parameter | description |
 | --- | --- |
-| prepareArgs |  |
-| collectArgs |  |
-| control |  |
+| prepareArgs | Description of the instrumentation operation to perform |
+| collectArgs | Description of the collection operation to perform |
+| control | All other `altcover` related command line arguments |
+
+## Return Value
+
+The composed command line
 
 ## See Also
 

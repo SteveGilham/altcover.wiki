@@ -1,5 +1,7 @@
 # CSApi.ILogging.Info property
 
+Sink for informational messages
+
 ```csharp
 public Action<string> Info { get; }
 ```

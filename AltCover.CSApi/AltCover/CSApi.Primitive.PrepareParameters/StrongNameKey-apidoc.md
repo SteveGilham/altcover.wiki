@@ -1,5 +1,7 @@
 # CSApi.Primitive.PrepareParameters.StrongNameKey property
 
+The default strong naming key to apply to instrumented assemblies
+
 ```csharp
 public string StrongNameKey { get; set; }
 ```

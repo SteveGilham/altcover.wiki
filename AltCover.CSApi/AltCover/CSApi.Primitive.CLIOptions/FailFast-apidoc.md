@@ -1,5 +1,7 @@
 # CSApi.Primitive.CLIOptions.FailFast property
 
+Indicates whether to exit if the tests fail, without processing coverage data
+
 ```csharp
 public bool FailFast { get; set; }
 ```

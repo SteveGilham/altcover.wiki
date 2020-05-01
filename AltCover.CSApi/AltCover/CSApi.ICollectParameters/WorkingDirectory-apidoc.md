@@ -1,5 +1,7 @@
 # CSApi.ICollectParameters.WorkingDirectory property
 
+The working directory for the application launch
+
 ```csharp
 public string WorkingDirectory { get; }
 ```

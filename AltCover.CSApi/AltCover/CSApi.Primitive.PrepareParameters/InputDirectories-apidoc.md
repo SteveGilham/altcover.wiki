@@ -1,5 +1,7 @@
 # CSApi.Primitive.PrepareParameters.InputDirectories property
 
+Folder or folders containing assemblies to instrument (default: current directory)
+
 ```csharp
 public IEnumerable<string> InputDirectories { get; set; }
 ```

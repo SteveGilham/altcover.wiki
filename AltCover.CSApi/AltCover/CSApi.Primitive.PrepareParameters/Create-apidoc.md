@@ -1,8 +1,14 @@
 # CSApi.Primitive.PrepareParameters.Create method
 
+Create a default instance with all members empty, except `ExposeReturnCode, InPlace, Save = true`
+
 ```csharp
 public static PrepareParameters Create()
 ```
+
+## Return Value
+
+A new instance of the type
 
 ## See Also
 

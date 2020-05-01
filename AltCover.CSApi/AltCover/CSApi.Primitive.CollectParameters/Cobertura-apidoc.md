@@ -1,5 +1,7 @@
 # CSApi.Primitive.CollectParameters.Cobertura property
 
+File path for Cobertura format version of the collected data
+
 ```csharp
 public string Cobertura { get; set; }
 ```

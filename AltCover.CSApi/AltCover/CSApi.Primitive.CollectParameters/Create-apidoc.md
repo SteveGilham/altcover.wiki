@@ -1,8 +1,14 @@
 # CSApi.Primitive.CollectParameters.Create method
 
+Create a default instance with all members empty, except `ExposeReturnCode = true`
+
 ```csharp
 public static CollectParameters Create()
 ```
+
+## Return Value
+
+A new instance of the type
 
 ## See Also
 

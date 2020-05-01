@@ -1,5 +1,7 @@
 # CSApi.Primitive.PrepareParameters.VisibleBranches property
 
+Indicate whether to hide complex internal IL branching implementation details in switch/match constructs, and just show what the source level logic implies.
+
 ```csharp
 public bool VisibleBranches { get; set; }
 ```

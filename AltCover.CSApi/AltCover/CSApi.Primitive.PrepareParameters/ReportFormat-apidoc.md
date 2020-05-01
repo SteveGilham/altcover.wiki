@@ -1,5 +1,7 @@
 # CSApi.Primitive.PrepareParameters.ReportFormat property
 
+Generate the report in the specified format (NCover or the default OpenCover)
+
 ```csharp
 public string ReportFormat { get; set; }
 ```

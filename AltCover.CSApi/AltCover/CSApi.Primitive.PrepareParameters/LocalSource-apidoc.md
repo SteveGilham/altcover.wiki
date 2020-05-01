@@ -1,5 +1,7 @@
 # CSApi.Primitive.PrepareParameters.LocalSource property
 
+Indicate whether to exclude for instrumentation code for which the source file is not present.
+
 ```csharp
 public bool LocalSource { get; set; }
 ```

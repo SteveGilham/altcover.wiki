@@ -1,5 +1,7 @@
 # CSApi.Primitive.CLIOptions.Force property
 
+Indicates whether a left-over `__Saved` directory from a previous run should be forcibly deleted
+
 ```csharp
 public bool Force { get; set; }
 ```

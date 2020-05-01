@@ -1,5 +1,7 @@
 # CSApi.IPrepareParameters.TypeFilter property
 
+Type names to exclude from instrumentation
+
 ```csharp
 public IEnumerable<string> TypeFilter { get; }
 ```

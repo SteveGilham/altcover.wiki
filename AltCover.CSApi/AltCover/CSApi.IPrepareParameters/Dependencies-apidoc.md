@@ -1,5 +1,7 @@
 # CSApi.IPrepareParameters.Dependencies property
 
+Assembly paths to resolve missing references.
+
 ```csharp
 public IEnumerable<string> Dependencies { get; }
 ```

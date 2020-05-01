@@ -1,5 +1,7 @@
 # CSApi.Primitive.CollectParameters.SummaryFormat property
 
+Selects summary format (OpenCover style, or a TeamCity style, or both)
+
 ```csharp
 public string SummaryFormat { get; set; }
 ```

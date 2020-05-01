@@ -1,8 +1,14 @@
 # CSApi.IPrepareParameters.ToParameters method
 
+Returns the F#-defined equivalent type
+
 ```csharp
 public PrepareParameters ToParameters()
 ```
+
+## Return Value
+
+An immutable representation of the same structure
 
 ## See Also
 

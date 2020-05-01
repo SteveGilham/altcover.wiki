@@ -1,5 +1,7 @@
 # CSApi.ICollectParameters.Executable property
 
+The executable to run e.g. `dotnet`
+
 ```csharp
 public string Executable { get; }
 ```
