@@ -1,6 +1,7 @@
 # F# Utilities API v7.x
 
-The API is extended in `AltCover.FSApi.dll`, which includes APIs used by the PowerShell cmdlets, plus support for `dotnet test` integration
+The API is extended in `AltCover.FSApi.dll`, which includes APIs used by the PowerShell cmdlets, plus support for `dotnet test` integration.  The C#-style API documentation is [here](AltCover.FSApi/AltCover.FSApi-apidoc).  This functionality is present in all NuGet packages except the `altcover.visualizer` global tool package.
+
 
 ### `module AltCover.DotNet` (Requires qualified access)
 
