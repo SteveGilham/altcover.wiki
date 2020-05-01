@@ -1,5 +1,7 @@
 # DotNet.CLIOptions.Fast property
 
+The `/AltCoverFailFast` value this represents
+
 ```csharp
 public bool Fast { get; }
 ```

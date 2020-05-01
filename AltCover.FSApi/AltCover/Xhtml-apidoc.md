@@ -8,7 +8,7 @@ public static class Xhtml
 
 | name | description |
 | --- | --- |
-| static [ConvertToBarChart](Xhtml/ConvertToBarChart-apidoc)(…) |  |
+| static [ConvertToBarChart](Xhtml/ConvertToBarChart-apidoc)(…) | Generates a simple HTML report from coverage data. |
 
 ## See Also
 

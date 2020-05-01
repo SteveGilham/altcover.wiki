@@ -1,6 +1,6 @@
 # ConvertToCoberturaCommand class
 
-Takes either OpenCover or classic NCover format and returns a Cobertura report.
+Creates a Cobertura format report from other report formats.
 
 Takes either OpenCover or classic NCover format input as an `XDocument`, as an argument or from the object pipeline.
 

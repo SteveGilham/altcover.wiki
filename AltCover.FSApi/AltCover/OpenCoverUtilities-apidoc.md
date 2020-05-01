@@ -8,9 +8,9 @@ public static class OpenCoverUtilities
 
 | name | description |
 | --- | --- |
-| static [CompressBranching](OpenCoverUtilities/CompressBranching-apidoc)(…) |  |
-| static [FormatFromCoverlet](OpenCoverUtilities/FormatFromCoverlet-apidoc)(…) |  |
-| static [PostProcess](OpenCoverUtilities/PostProcess-apidoc)(…) |  |
+| static [CompressBranching](OpenCoverUtilities/CompressBranching-apidoc)(…) | Removes compiler-generated hidden branches from OpenCover. |
+| static [FormatFromCoverlet](OpenCoverUtilities/FormatFromCoverlet-apidoc)(…) | Fills in gaps in `coverlet`'s OpenCover dialect. |
+| static [PostProcess](OpenCoverUtilities/PostProcess-apidoc)(…) | Updates summary and related coverage-derived data based on visit counts. |
 
 ## See Also
 

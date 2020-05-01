@@ -1,5 +1,7 @@
 # XmlUtilities class
 
+Methods for working on XML types
+
 ```csharp
 public static class XmlUtilities
 ```
@@ -8,8 +10,8 @@ public static class XmlUtilities
 
 | name | description |
 | --- | --- |
-| static [ToXDocument](XmlUtilities/ToXDocument-apidoc)(…) |  |
-| static [ToXmlDocument](XmlUtilities/ToXmlDocument-apidoc)(…) |  |
+| static [ToXDocument](XmlUtilities/ToXDocument-apidoc)(…) | Takes an `XmlDocument` in and returns an equivalent `XDocument`. |
+| static [ToXmlDocument](XmlUtilities/ToXmlDocument-apidoc)(…) | Takes an `XDocument` in and returns an equivalent `XmlDocument`. |
 
 ## See Also
 

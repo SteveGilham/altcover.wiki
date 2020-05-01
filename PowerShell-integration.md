@@ -185,12 +185,7 @@ Compress-Branching
 ```
 SYNOPSIS
 
-Takes output from the OpenCover program, and adjust from OpenCover's liberal idea of significant branches towards
-AltCover's more restricted approach -- chose either or both of `-SameSpan` to unify branches that go from the same
-start, and take the same trajectory to the same end (OpenCover issue #786 being one instance of this) and
-`-WithinSequencePoint` to remove branches interior to a statement (compiler generated things like stashing of
-lambdas, the hidden conditional `Dispose()` after a `using`, or inside F# inlines -- OpenCover issues #657, #807
-being instances of this).
+Removes compiler-generated hidden branches from OpenCover.
 
 
 SYNTAX
@@ -320,7 +315,7 @@ ConvertTo-XmlDocument
 ```
 SYNOPSIS
 
-Takes an `XDocument` in and puts an `[xml]` to the object pipeline.
+Converts `XDocument` to `[xml]`.
 
 
 SYNTAX
@@ -385,7 +380,7 @@ ConvertTo-XDocument
 ```
 SYNOPSIS
 
-Takes an `[xml]` in and puts an `XDocument` to the object pipeline.
+Converts `[xml]` to `XDocument`.
 
 
 SYNTAX
@@ -449,7 +444,7 @@ ConvertTo-Lcov
 ```
 SYNOPSIS
 
-Takes either OpenCover or classic NCover format and returns an Lcov report.
+Creates an Lcov format report from other report formats.
 
 
 SYNTAX
@@ -541,7 +536,7 @@ ConvertTo-Cobertura
 ```
 SYNOPSIS
 
-Takes either OpenCover or classic NCover format and returns a Cobertura report.
+Creates a Cobertura format report from other report formats.
 
 
 SYNTAX
@@ -635,7 +630,7 @@ ConvertTo-NCover
 ```
 SYNOPSIS
 
-Takes either OpenCover format and returns an NCover report.
+Converts OpenCover format to NCover format.
 
 
 SYNTAX
@@ -649,9 +644,9 @@ ConvertTo-NCover [-InputFile] <string> [[-OutputFile] <string>] [<CommonParamete
 ```
 DESCRIPTION
 
-Takes OpenCover format input either as an ``XDocument`` from the object pipeline or from a file.
+Takes the OpenCover input either as an ``XDocument`` from the object pipeline or from a file.
 
-Writes the classic NCover format report to the pipeline as an ``XDocument``, and, optionally, to a file.
+Writes the classic NCover report to the pipeline as an ``XDocument``, and, optionally, to a file.
 
 
 PARAMETERS
@@ -730,7 +725,7 @@ ConvertFrom-NCover
 ```
 SYNOPSIS
 
-Takes classic NCover format and returns an OpenCover format report.
+Converts classic NCover format and returns OpenCover format.
 
 
 SYNTAX
@@ -744,7 +739,7 @@ ConvertFrom-NCover [-InputFile] <string> [-Assembly] <string[]> [[-OutputFile] <
 ```
 DESCRIPTION
 
-Takes classic NCover format input either as an `XDocument` from the object pipeline or from a file.
+The classic NCover format input may be either may be as an `XDocument` from the object pipeline or from a file.
 
 Writes the OpenCover format report to the pipeline as an `XDocument`, and, optionally, to a file. The report will
 contain data for the assemblies listed as the `-Assembly` argument and that are in the NCover input.
@@ -837,7 +832,7 @@ Format-FromCoverletOpenCover
 ```
 SYNOPSIS
 
-Takes a coverage report in ``coverlet``'s OpenCover dialect, and fills in most of the gaps.
+Fills in gaps in `coverlet`'s OpenCover dialect.
 
 
 SYNTAX
@@ -853,9 +848,8 @@ Format-FromCoverletOpenCover [-InputFile] <string> [-Assembly] <string[]> [[-Out
 ```
 DESCRIPTION
 
-Takes a coverage report in ``coverlet``'s OpenCover dialect, and fills in most of the gaps, particularly giving
-somewhat meaningful start and end column values for its line-based paradigm, as well as summaries, npath coverage,
-branch exits and other such details.
+Adds summary data and other items to report in `coverlet`'s OpenCover dialect, particularly giving somewhat
+meaningful start and end column values for its line-based paradigm, as well as npath coverage and branch exits.
 
 
 PARAMETERS
@@ -945,7 +939,7 @@ ConvertTo-BarChart
 ```
 SYNOPSIS
 
-Generates an HTML report, based on the old NCover 1.5.8 XSLT, for both NCover and OpenCover coverage format data.
+Generates a simple HTML report from coverage data.
 
 
 SYNTAX
@@ -959,9 +953,9 @@ ConvertTo-BarChart [-InputFile] <string> [[-OutputFile] <string>] [<CommonParame
 ```
 DESCRIPTION
 
-Generates an HTML report, based on the old NCover 1.5.8 XSLT, for both NCover and OpenCover coverage format data.
-The input is as a file name or an `XDocument` from the pipeline, the output is to the pipeline as an `XDocument`,
-and, optionally, to a file.
+The report produced is based on the old NCover 1.5.8 XSLT, for both NCover and OpenCover coverage format data. The
+input is as a file name or an `XDocument` from the pipeline, the output is to the pipeline as an `XDocument`, and,
+optionally, to a file.
 
 
 PARAMETERS
@@ -1117,7 +1111,7 @@ Accept wildcard characters?  false
 ```
 
 #### `-Executable <string>` 
-The executable to run e.g. dotnet
+The executable to run e.g. `dotnet`
 
 ```
 Required?                    false
@@ -1128,7 +1122,7 @@ Accept wildcard characters?  false
 ```
 
 #### `-LcovReport <string>` 
-File for lcov format version of the collected data
+File path for lcov format version of the collected data
 
 ```
 Required?                    false
@@ -1155,7 +1149,7 @@ Accept wildcard characters?  false
 ```
 
 #### `-Cobertura <string>` 
-File for Cobertura format version of the collected data
+File path for Cobertura format version of the collected data
 
 ```
 Required?                    false
@@ -1233,7 +1227,7 @@ Accept wildcard characters?  false
 ```
 
 #### `-Key <string[]>` 
-Strong name key or keys used to sign the inputs
+Strong name key or keys that were used to sign the inputs
 
 ```
 Required?                    false
@@ -1411,7 +1405,7 @@ Accept wildcard characters?  false
 ```
 
 #### `-MethodPoint <SwitchParameter>` 
-record only whether a method has been visited or not. Overrides the `-LineCover` and `-BranchCover` options.
+Record only whether a method has been visited or not. Overrides the `-LineCover` and `-BranchCover` options.
 
 ```
 Required?                    false

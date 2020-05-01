@@ -1,8 +1,18 @@
 # XmlUtilities.ToXDocument method
 
+Takes an `XmlDocument` in and returns an equivalent `XDocument`.
+
 ```csharp
 public static XDocument ToXDocument(XmlDocument xmlDocument)
 ```
+
+| parameter | description |
+| --- | --- |
+| document | The input document |
+
+## Return Value
+
+The equivalent `XDocument`
 
 ## See Also
 

@@ -1,5 +1,7 @@
 # CoverageFormats class
 
+Conversions of NCover and OpenCover format data.
+
 ```csharp
 public static class CoverageFormats
 ```
@@ -8,10 +10,10 @@ public static class CoverageFormats
 
 | name | description |
 | --- | --- |
-| static [ConvertFromNCover](CoverageFormats/ConvertFromNCover-apidoc)(…) |  |
-| static [ConvertToCobertura](CoverageFormats/ConvertToCobertura-apidoc)(…) |  |
-| static [ConvertToLcov](CoverageFormats/ConvertToLcov-apidoc)(…) |  |
-| static [ConvertToNCover](CoverageFormats/ConvertToNCover-apidoc)(…) |  |
+| static [ConvertFromNCover](CoverageFormats/ConvertFromNCover-apidoc)(…) | Converts classic NCover format and returns OpenCover format. |
+| static [ConvertToCobertura](CoverageFormats/ConvertToCobertura-apidoc)(…) | Creates a Cobertura format report from other report formats. |
+| static [ConvertToLcov](CoverageFormats/ConvertToLcov-apidoc)(…) | Takes either OpenCover or classic NCover format input as an `XDocument`, as an argument or from the object pipeline. Writes the Lcov report to a file. |
+| static [ConvertToNCover](CoverageFormats/ConvertToNCover-apidoc)(…) | Converts OpenCover format to NCover format. |
 
 ## See Also
 

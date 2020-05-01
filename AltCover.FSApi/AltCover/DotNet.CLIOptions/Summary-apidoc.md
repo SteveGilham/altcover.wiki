@@ -1,5 +1,7 @@
 # DotNet.CLIOptions.Summary property
 
+The `/AltCoverShowSummary` value this represents
+
 ```csharp
 public string Summary { get; }
 ```

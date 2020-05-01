@@ -1,8 +1,22 @@
 # CoverageFormats.ConvertToCobertura method
 
+Creates a Cobertura format report from other report formats.
+
+Takes either OpenCover or classic NCover format input as an `XDocument`, as an argument or from the object pipeline.
+
+Writes the Cobertura report to the object pipeline as an `XDocument`, and optionally to a file.
+
 ```csharp
 public static XDocument ConvertToCobertura(XDocument document)
 ```
+
+| parameter | description |
+| --- | --- |
+| document | The report to convert. |
+
+## Return Value
+
+The converted document
 
 ## See Also
 

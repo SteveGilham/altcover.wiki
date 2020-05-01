@@ -1,5 +1,19 @@
 # DotNet.CLIOptions class
 
+Union type defining general command line arguments for `dotnet test` use.
+
+The F# code is
+
+```csharp
+   type CLIOptions =
+     | Force of bool
+     | FailFast of bool
+     | ShowSummary of String
+     | Many of CLIOptions seq
+```
+
+C# methods without documentation are compiler generated. Most important for non-F# use are the `NewXxx` factory methods.
+
 ```csharp
 public abstract class CLIOptions : IEquatable<CLIOptions>, IStructuralEquatable
 ```
@@ -12,13 +26,13 @@ public abstract class CLIOptions : IEquatable<CLIOptions>, IStructuralEquatable
 | static [NewForce](DotNet.CLIOptions/NewForce-apidoc)(…) |  |
 | static [NewMany](DotNet.CLIOptions/NewMany-apidoc)(…) |  |
 | static [NewShowSummary](DotNet.CLIOptions/NewShowSummary-apidoc)(…) |  |
-| [Fast](DotNet.CLIOptions/Fast-apidoc) { get; } |  |
-| [ForceDelete](DotNet.CLIOptions/ForceDelete-apidoc) { get; } |  |
+| [Fast](DotNet.CLIOptions/Fast-apidoc) { get; } | The `/AltCoverFailFast` value this represents |
+| [ForceDelete](DotNet.CLIOptions/ForceDelete-apidoc) { get; } | The `/AltCoverForce` value this represents |
 | [IsFailFast](DotNet.CLIOptions/IsFailFast-apidoc) { get; } |  |
 | [IsForce](DotNet.CLIOptions/IsForce-apidoc) { get; } |  |
 | [IsMany](DotNet.CLIOptions/IsMany-apidoc) { get; } |  |
 | [IsShowSummary](DotNet.CLIOptions/IsShowSummary-apidoc) { get; } |  |
-| [Summary](DotNet.CLIOptions/Summary-apidoc) { get; } |  |
+| [Summary](DotNet.CLIOptions/Summary-apidoc) { get; } | The `/AltCoverShowSummary` value this represents |
 | [Tag](DotNet.CLIOptions/Tag-apidoc) { get; } |  |
 | [Equals](DotNet.CLIOptions/Equals-apidoc)(…) |  (3 methods) |
 | [GetHashCode](DotNet.CLIOptions/GetHashCode-apidoc)() |  |

@@ -1,6 +1,6 @@
 # ConvertToXDocumentCommand class
 
-Takes an `[xml]` in and puts an `XDocument` to the object pipeline.
+Converts `[xml]` to `XDocument`.
 
 Takes an `[xml]` in and puts an `XDocument` to the object pipeline.
 

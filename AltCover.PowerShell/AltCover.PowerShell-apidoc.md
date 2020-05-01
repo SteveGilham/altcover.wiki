@@ -5,15 +5,15 @@
 | public type | description |
 | --- | --- |
 | class [AddAcceleratorCommand](AltCover.Commands/AddAcceleratorCommand-apidoc) | Add one or more type abbreviations, like the built-in `[xml]` for `System.Xml.XmlDocument`. |
-| class [CompressBranchingCommand](AltCover.Commands/CompressBranchingCommand-apidoc) | Takes output from the OpenCover program, and adjust from OpenCover's liberal idea of significant branches towards AltCover's more restricted approach -- chose either or both of `-SameSpan` to unify branches that go from the same start, and take the same trajectory to the same end (OpenCover issue #786 being one instance of this) and `-WithinSequencePoint` to remove branches interior to a statement (compiler generated things like stashing of lambdas, the hidden conditional `Dispose()` after a `using`, or inside F# inlines -- OpenCover issues #657, #807 being instances of this). |
-| class [ConvertFromNCoverCommand](AltCover.Commands/ConvertFromNCoverCommand-apidoc) | Takes classic NCover format and returns an OpenCover format report. |
-| class [ConvertToBarChartCommand](AltCover.Commands/ConvertToBarChartCommand-apidoc) | Generates an HTML report, based on the old NCover 1.5.8 XSLT, for both NCover and OpenCover coverage format data. |
-| class [ConvertToCoberturaCommand](AltCover.Commands/ConvertToCoberturaCommand-apidoc) | Takes either OpenCover or classic NCover format and returns a Cobertura report. |
-| class [ConvertToLcovCommand](AltCover.Commands/ConvertToLcovCommand-apidoc) | Takes either OpenCover or classic NCover format and returns an Lcov report. |
-| class [ConvertToNCoverCommand](AltCover.Commands/ConvertToNCoverCommand-apidoc) | Takes either OpenCover format and returns an NCover report. |
-| class [ConvertToXDocumentCommand](AltCover.Commands/ConvertToXDocumentCommand-apidoc) | Takes an `[xml]` in and puts an `XDocument` to the object pipeline. |
-| class [ConvertToXmlDocumentCommand](AltCover.Commands/ConvertToXmlDocumentCommand-apidoc) | Takes an `XDocument` in and puts an `[xml]` to the object pipeline. |
-| class [FormatFromCoverletOpenCoverCommand](AltCover.Commands/FormatFromCoverletOpenCoverCommand-apidoc) | Takes a coverage report in ``coverlet``'s OpenCover dialect, and fills in most of the gaps. |
+| class [CompressBranchingCommand](AltCover.Commands/CompressBranchingCommand-apidoc) | Removes compiler-generated hidden branches from OpenCover. |
+| class [ConvertFromNCoverCommand](AltCover.Commands/ConvertFromNCoverCommand-apidoc) | Converts classic NCover format and returns OpenCover format. |
+| class [ConvertToBarChartCommand](AltCover.Commands/ConvertToBarChartCommand-apidoc) | Generates a simple HTML report from coverage data. |
+| class [ConvertToCoberturaCommand](AltCover.Commands/ConvertToCoberturaCommand-apidoc) | Creates a Cobertura format report from other report formats. |
+| class [ConvertToLcovCommand](AltCover.Commands/ConvertToLcovCommand-apidoc) | Creates an Lcov format report from other report formats. |
+| class [ConvertToNCoverCommand](AltCover.Commands/ConvertToNCoverCommand-apidoc) | Converts OpenCover format to NCover format. |
+| class [ConvertToXDocumentCommand](AltCover.Commands/ConvertToXDocumentCommand-apidoc) | Converts `[xml]` to `XDocument`. |
+| class [ConvertToXmlDocumentCommand](AltCover.Commands/ConvertToXmlDocumentCommand-apidoc) | Converts `XDocument` to `[xml]`. |
+| class [FormatFromCoverletOpenCoverCommand](AltCover.Commands/FormatFromCoverletOpenCoverCommand-apidoc) | Fills in gaps in `coverlet`'s OpenCover dialect. |
 | class [GetAcceleratorCommand](AltCover.Commands/GetAcceleratorCommand-apidoc) | List all type abbreviations, like the built-in `[xml]` for `System.Xml.XmlDocument`. |
 | class [InvokeAltCoverCommand](AltCover.Commands/InvokeAltCoverCommand-apidoc) | The equivalent of the `AltCover` command or `altcover` global tool. |
 | enum [ReportFormat](AltCover.Commands/ReportFormat-apidoc) | Values for the Invoke-AltCover -ReportFormat option |

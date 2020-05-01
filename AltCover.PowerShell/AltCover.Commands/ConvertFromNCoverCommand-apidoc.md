@@ -1,8 +1,8 @@
 # ConvertFromNCoverCommand class
 
-Takes classic NCover format and returns an OpenCover format report.
+Converts classic NCover format and returns OpenCover format.
 
-Takes classic NCover format input either as an `XDocument` from the object pipeline or from a file.
+The classic NCover format input may be either may be as an `XDocument` from the object pipeline or from a file.
 
 Writes the OpenCover format report to the pipeline as an `XDocument`, and, optionally, to a file. The report will contain data for the assemblies listed as the `-Assembly` argument and that are in the NCover input.
 

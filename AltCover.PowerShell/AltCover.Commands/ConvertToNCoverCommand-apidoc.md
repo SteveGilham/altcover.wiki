@@ -1,10 +1,10 @@
 # ConvertToNCoverCommand class
 
-Takes either OpenCover format and returns an NCover report.
+Converts OpenCover format to NCover format.
 
-Takes OpenCover format input either as an ``XDocument`` from the object pipeline or from a file.
+Takes the OpenCover input either as an ``XDocument`` from the object pipeline or from a file.
 
-Writes the classic NCover format report to the pipeline as an ``XDocument``, and, optionally, to a file.
+Writes the classic NCover report to the pipeline as an ``XDocument``, and, optionally, to a file.
 
 ```csharp
 $xml = ConvertTo-NCover -InputFile "./Tests/HandRolledMonoCoverage.xml" -OutputFile "./_Packaging/HandRolledMonoNCover.xml"

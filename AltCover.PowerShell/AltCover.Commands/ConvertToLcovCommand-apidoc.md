@@ -1,6 +1,6 @@
 # ConvertToLcovCommand class
 
-Takes either OpenCover or classic NCover format and returns an Lcov report.
+Creates an Lcov format report from other report formats.
 
 Takes either OpenCover or classic NCover format input as an `XDocument`, as an argument or from the object pipeline. Writes the Lcov report to a file.
 
