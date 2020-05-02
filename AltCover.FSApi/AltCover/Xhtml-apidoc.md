@@ -1,5 +1,7 @@
 # Xhtml class
 
+Functions for building HTML-based reports
+
 ```csharp
 public static class Xhtml
 ```

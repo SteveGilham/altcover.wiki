@@ -1,5 +1,7 @@
 # OpenCoverUtilities class
 
+Functions manipulating OpenCover format reports from various generators
+
 ```csharp
 public static class OpenCoverUtilities
 ```
