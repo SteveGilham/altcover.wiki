@@ -1,6 +1,8 @@
 **I only have .net core 3 or above on my machine -- how do I get things to work?**
 
-Before v6.5 the global tools should work anyway; the command-line tool `AltCover.dll` can also be run using the roll forwards option as in `dotnet --roll-forward Major AltCover.dll ...`, as should the old-style dotnet-cli tool as in `dotnet --roll-forward Major altcover ...`  If required, the blunt instrument is to set the environment variable `DOTNET_ROLL_FORWARD` to have value `Major`.
+Upgrade to v6.5 or later.  From v5.3, the global tools should work anyway.
+
+The command-line tool `AltCover.dll` can also be run using the roll forwards option as in `dotnet --roll-forward Major AltCover.dll ...`, as should the old-style dotnet-cli tool as in `dotnet --roll-forward Major altcover ...`  If required, the blunt instrument is to set the environment variable `DOTNET_ROLL_FORWARD` to have value `Major`.
 
 **If I use the Quick Start, I get the coverage including the unit test code or a third-party test runner. How do I exclude the unit test related code like this?**
 
@@ -17,3 +19,11 @@ The `--inplace` option is probably what you need here; then you can point the un
 **What about using AltCover on C++/CLI assemblies?**
 
 The `Mono.Cecil` library used to instrument the assembles does not read the non-IL code in mixed-mode assemblies, and does not write assemblies without the `ILOnly` core flag set.  As the C++/CLI compiler does not reliably set that flag even using the now deprecated `/clr:pure` compiler option, that effectively excludes that language from support.
+
+**The global tool visualizer doesn't seem to work.  What gives?**
+
+In its current incarnation, having GTK+3 installed on your machine and in your PATH is a pre-req. For Windows, this requires jumping through a few hoops, see e.g. [https://github.com/GtkSharp/GtkSharp/wiki/Installing-Gtk-on-Windows](https://github.com/GtkSharp/GtkSharp/wiki/Installing-Gtk-on-Windows)
+
+Also, GTK+ needs the `GSETTINGS_SCHEMA_DIR` environment variable set to pick up standard assets.
+
+If that variable isn't set by your install, then you can make it a part of the process-level environment, by command-line argument `--schemadir=path-of-schema-directory` -- that value will be saved into the application configuration for later uses. For GTK+ installed as above on a vanilla 64-bit system, the appropriate path is `C:\msys64\mingw64\share\glib-2.0\schemas`
