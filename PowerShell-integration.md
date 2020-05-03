@@ -117,7 +117,6 @@ Add-Accelerator -XDocument
 ```
 
 Add `[xdoc]` the easy way
-
 ----------  EXAMPLE 2  ----------
 
 
@@ -302,8 +301,10 @@ System.Xml.Linq.XDocument
 
 
 ```
-$xml = Compress-Branching -WithinSequencePoint -InputFile "./Tests/Compressible.xml" -OutputFile "./_Packaging/CompressInterior.xml"
+$xml = Compress-Branching -WithinSequencePoint -InputFile "./Tests/Compressible.xml" -OutputFile
 ```
+"./_Packaging/CompressInterior.xml"
+
 
 ###    ConvertTo-XmlDocument
 
@@ -364,8 +365,9 @@ System.Xml.XmlDocument
 ----------  EXAMPLE 1  ----------
 
 
+Add-Accelerator -XDocument; $xd = [xdoc]::Load("./Tests/Sample1WithNCover.xml");  $xml = $xd |
 ```
-Add-Accelerator -XDocument; $xd = [xdoc]::Load("./Tests/Sample1WithNCover.xml");  $xml = $xd | ConvertTo-XmlDocument
+ConvertTo-XmlDocument
 ```
 
 Adds `[xdoc]` the easy way first, then does the conversion
@@ -430,7 +432,7 @@ System.Xml.Linq.XDocument
 
 
 ```
-$xd = [xml]"<document />" | ConvertTo-XDocument
+$xd = [xml]"" | ConvertTo-XDocument
 ```
 
 
@@ -522,9 +524,11 @@ None
 
 ----------  EXAMPLE 1  ----------
 
+
 ```
 ConvertTo-Lcov -InputFile "./Tests/HandRolledMonoCoverage.xml" -OutputFile "./_Packaging/OpenCover.lcov"
 ```
+
 
 ###    ConvertTo-Cobertura
 
@@ -616,9 +620,11 @@ System.Xml.Linq.XDocument
 
 ----------  EXAMPLE 1  ----------
 
+
 ```
 ConvertTo-Cobertura -InputFile "./Tests/HandRolledMonoCoverage.xml" -OutputFile "./_Packaging/OpenCover.lcov"
 ```
+
 
 ###    ConvertTo-NCover
 
@@ -711,8 +717,9 @@ System.Xml.Linq.XDocument
 
 
 ```
-$xml = ConvertTo-NCover -InputFile "./Tests/HandRolledMonoCoverage.xml" -OutputFile "./_Packaging/HandRolledMonoNCover.xml"
+$xml = ConvertTo-NCover -InputFile "./Tests/HandRolledMonoCoverage.xml" -OutputFile
 ```
+"./_Packaging/HandRolledMonoNCover.xml"
 
 
 ###    ConvertFrom-NCover
@@ -818,8 +825,9 @@ System.Xml.Linq.XDocument
 
 
 ```
-$xml = ConvertFrom-NCover -InputFile "./_Reports/ReleaseXUnitFSharpTypesDotNetRunner.xml" -Assembly $Assemblies -OutputFile "./_Packaging/AltCoverFSharpTypes.xml"
+$xml = ConvertFrom-NCover -InputFile "./_Reports/ReleaseXUnitFSharpTypesDotNetRunner.xml" -Assembly $Assemblies
 ```
+-OutputFile "./_Packaging/AltCoverFSharpTypes.xml"
 
 
 ###    Format-FromCoverletOpenCover
@@ -925,8 +933,9 @@ System.Xml.Linq.XDocument
 
 
 ```
-$xml = Format-FromCoverletOpenCover -InputFile "./_Reports/OpenCoverForPester/OpenCoverForPester.coverlet.xml" -Assembly $Assemblies -OutputFile "./_Packaging/OpenCoverForPester.coverlet.xml"
+$xml = Format-FromCoverletOpenCover -InputFile "./_Reports/OpenCoverForPester/OpenCoverForPester.coverlet.xml"
 ```
+-Assembly $Assemblies -OutputFile "./_Packaging/OpenCoverForPester.coverlet.xml"
 
 
 ###    ConvertTo-BarChart
@@ -1020,8 +1029,10 @@ System.Xml.Linq.XDocument
 
 
 ```
-$xml = ConvertTo-BarChart -InputFile "./Tests/HandRolledMonoCoverage.xml" -OutputFile "./_Packaging/HandRolledMonoCoverage.html"
+$xml = ConvertTo-BarChart -InputFile "./Tests/HandRolledMonoCoverage.xml" -OutputFile
 ```
+"./_Packaging/HandRolledMonoCoverage.html"
+
 
 ###    Invoke-AltCover
 
@@ -1576,8 +1587,8 @@ None
 
 
 ```
-Invoke-AltCover -XmlReport $x -OutputDirectory  $o -InputDirectory $i -AssemblyFilter "Adapter" -ReportFormat NCover -InformationAction Continue
+Invoke-AltCover -XmlReport $x -OutputDirectory  $o -InputDirectory $i -AssemblyFilter "Adapter" -ReportFormat
 ```
-
+NCover -InformationAction Continue
 
 

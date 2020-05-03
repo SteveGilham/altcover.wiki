@@ -7,7 +7,18 @@ Requires Fake 5.18 or later
 
 ## `module AltCover_Fake.DotNet.Testing.Primitive`
 This module is declared `[<RequireQualifiedAccess>]`
-Included data types `CollectParams` and `PrepareParams` are otherwise identical to `module AltCover.Primitive` of the in-process API.  There is no `Logging` type.
+
+Included data types `CollectOptions` and `PrepareOptions` are otherwise identical to `module AltCover.Primitive` of the in-process API.
+
+Detailed API documentation is [presented here](AltCover.Fake.DotNet.Testing.AltCover/Primitive-apidoc)
+
+## `module AltCover_Fake.DotNet.Testing.TypeSafe`
+This module is declared `[<RequireQualifiedAccess>]`
+
+Included data types `CollectOptions` and `PrepareOptions` are otherwise identical to `module AltCover.TypeSafe` of the in-process API.
+
+Detailed API documentation is [presented here](AltCover.Fake.DotNet.Testing.AltCover/TypeSafe-apidoc)
+
 
 ## `module AltCover_Fake.DotNet.Testing.AltCover`
 This module is declared `[<RequireQualifiedAccess>]`
