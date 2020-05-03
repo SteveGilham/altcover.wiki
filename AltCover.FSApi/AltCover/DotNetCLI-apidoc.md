@@ -8,8 +8,8 @@ public static class DotNetCLI
 
 | name | description |
 | --- | --- |
-| static [ToTestArgumentList](DotNetCLI/ToTestArgumentList-apidoc)(…) |  |
-| static [ToTestArguments](DotNetCLI/ToTestArguments-apidoc)(…) |  |
+| static [ToTestArgumentList](DotNetCLI/ToTestArgumentList-apidoc)(…) | Converts the input into the command line for `dotnet test` |
+| static [ToTestArguments](DotNetCLI/ToTestArguments-apidoc)(…) | Converts the input into the command line for `dotnet test` |
 
 ## See Also
 

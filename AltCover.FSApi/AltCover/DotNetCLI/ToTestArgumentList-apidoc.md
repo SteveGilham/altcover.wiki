@@ -1,9 +1,21 @@
 # DotNetCLI.ToTestArgumentList method
 
+Converts the input into the command line for `dotnet test`
+
 ```csharp
 public static FSharpList<string> ToTestArgumentList(PrepareOptions prepare, CollectOptions collect, 
     CLIOptions options)
 ```
+
+| parameter | description |
+| --- | --- |
+| prepare | Description of the instrumentation operation to perform |
+| collect | Description of the collection operation to perform |
+| options | All other `altcover` related command line arguments |
+
+## Return Value
+
+The command line as a sequence of individual items
 
 ## See Also
 
