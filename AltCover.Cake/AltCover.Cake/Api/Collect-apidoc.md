@@ -5,8 +5,8 @@ Performs the collection phase of the coverage operation.
 This method is a `[CakeMethodAlias]` extension method on the Cake build script context.
 
 ```csharp
-public static int Collect(this ICakeContext context, ICollectParameters collectArgs, 
-    ILogging log = null)
+public static int Collect(this ICakeContext context, ICollectOptions collectArgs, 
+    ILoggingOptions log = null)
 ```
 
 | parameter | description |

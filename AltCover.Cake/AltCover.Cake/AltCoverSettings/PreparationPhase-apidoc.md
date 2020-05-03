@@ -3,7 +3,7 @@
 Gets or sets the parameters for the preparation phase
 
 ```csharp
-public IPrepareParameters PreparationPhase { get; set; }
+public IPrepareOptions PreparationPhase { get; set; }
 ```
 
 ## See Also

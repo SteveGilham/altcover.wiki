@@ -3,7 +3,7 @@
 Converts the input into the command line for `dotnet test`
 
 ```csharp
-public static string ToTestArguments(PrepareParameters prepare, CollectParameters collect, 
+public static string ToTestArguments(PrepareOptions prepare, CollectOptions collect, 
     CLIOptions options)
 ```
 

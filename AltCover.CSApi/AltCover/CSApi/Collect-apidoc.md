@@ -3,7 +3,7 @@
 Performs the collection/reporting phase of `altcover`
 
 ```csharp
-public static int Collect(ICollectParameters collectArgs, ILogging log)
+public static int Collect(ICollectOptions collectArgs, ILoggingOptions log)
 ```
 
 | parameter | description |
@@ -17,8 +17,8 @@ The return code of the operation
 
 ## See Also
 
-* interface [ICollectParameters](../CSApi.ICollectParameters-apidoc)
-* interface [ILogging](../CSApi.ILogging-apidoc)
+* interface [ICollectOptions](../CSApi.ICollectOptions-apidoc)
+* interface [ILoggingOptions](../CSApi.ILoggingOptions-apidoc)
 * class [CSApi](../CSApi-apidoc)
 * namespace [AltCover](../../AltCover.CSApi-apidoc)
 

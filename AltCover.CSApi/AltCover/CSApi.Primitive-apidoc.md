@@ -11,9 +11,9 @@ public static class Primitive
 | name | description |
 | --- | --- |
 | class [CLIOptions](CSApi.Primitive.CLIOptions-apidoc) | Represents other `altcover`-related command line arguments for the `dotnet test` operation |
-| class [CollectParameters](CSApi.Primitive.CollectParameters-apidoc) | This type defines the Collect (runner) behaviour. The properties map on to the command line arguments for `altcover runner` |
-| class [LoggingParameters](CSApi.Primitive.LoggingParameters-apidoc) | Defines how to log output from the `altcover` operation |
-| class [PrepareParameters](CSApi.Primitive.PrepareParameters-apidoc) | This type defines the Prepare (instrumentation) behaviour. The properties map on to the command line arguments for `altcover` |
+| class [CollectOptions](CSApi.Primitive.CollectOptions-apidoc) | This type defines the Collect (runner) behaviour. The properties map on to the command line arguments for `altcover runner` |
+| class [LoggingOptions](CSApi.Primitive.LoggingOptions-apidoc) | Defines how to log output from the `altcover` operation |
+| class [PrepareOptions](CSApi.Primitive.PrepareOptions-apidoc) | This type defines the Prepare (instrumentation) behaviour. The properties map on to the command line arguments for `altcover` |
 
 ## See Also
 

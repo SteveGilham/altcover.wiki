@@ -3,7 +3,7 @@
 Performs the instrumentation phase of `altcover`
 
 ```csharp
-public static int Prepare(IPrepareParameters prepareArgs, ILogging log)
+public static int Prepare(IPrepareOptions prepareArgs, ILoggingOptions log)
 ```
 
 | parameter | description |
@@ -13,8 +13,8 @@ public static int Prepare(IPrepareParameters prepareArgs, ILogging log)
 
 ## See Also
 
-* interface [IPrepareParameters](../CSApi.IPrepareParameters-apidoc)
-* interface [ILogging](../CSApi.ILogging-apidoc)
+* interface [IPrepareOptions](../CSApi.IPrepareOptions-apidoc)
+* interface [ILoggingOptions](../CSApi.ILoggingOptions-apidoc)
 * class [CSApi](../CSApi-apidoc)
 * namespace [AltCover](../../AltCover.CSApi-apidoc)
 

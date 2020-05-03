@@ -5,8 +5,8 @@ Performs the instrumentation phase of the coverage operation.
 This method is a `[CakeMethodAlias]` extension method on the Cake build script context.
 
 ```csharp
-public static int Prepare(this ICakeContext context, IPrepareParameters prepareArgs, 
-    ILogging log = null)
+public static int Prepare(this ICakeContext context, IPrepareOptions prepareArgs, 
+    ILoggingOptions log = null)
 ```
 
 | parameter | description |

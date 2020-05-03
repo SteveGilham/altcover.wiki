@@ -3,7 +3,7 @@
 Gets or sets the parameters for the collection phase
 
 ```csharp
-public ICollectParameters CollectionPhase { get; set; }
+public ICollectOptions CollectionPhase { get; set; }
 ```
 
 ## See Also

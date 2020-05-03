@@ -3,8 +3,8 @@
 Converts the input into the command line for `dotnet test`
 
 ```csharp
-public static IEnumerable<string> ToTestArgumentList(IPrepareParameters prepareArgs, 
-    ICollectParameters collectArgs, ICLIOptions control)
+public static IEnumerable<string> ToTestArgumentList(IPrepareOptions prepareArgs, 
+    ICollectOptions collectArgs, ICLIOptions control)
 ```
 
 | parameter | description |
@@ -19,8 +19,8 @@ The command line as a sequence of individual items
 
 ## See Also
 
-* interface [IPrepareParameters](../CSApi.IPrepareParameters-apidoc)
-* interface [ICollectParameters](../CSApi.ICollectParameters-apidoc)
+* interface [IPrepareOptions](../CSApi.IPrepareOptions-apidoc)
+* interface [ICollectOptions](../CSApi.ICollectOptions-apidoc)
 * interface [ICLIOptions](../CSApi.ICLIOptions-apidoc)
 * class [CSApi](../CSApi-apidoc)
 * namespace [AltCover](../../AltCover.CSApi-apidoc)
