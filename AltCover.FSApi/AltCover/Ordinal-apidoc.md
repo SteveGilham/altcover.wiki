@@ -1,7 +1,5 @@
 # Ordinal enumeration
 
-Index used to order branches for branch visit computation.
-
 ```csharp
 public enum Ordinal
 ```

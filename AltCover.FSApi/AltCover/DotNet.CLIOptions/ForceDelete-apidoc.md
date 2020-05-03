@@ -1,7 +1,5 @@
 # DotNet.CLIOptions.ForceDelete property
 
-The `/AltCoverForce` value this represents
-
 ```csharp
 public bool ForceDelete { get; }
 ```

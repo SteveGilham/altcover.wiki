@@ -5,9 +5,10 @@
 | public type | description |
 | --- | --- |
 | static class [CoverageFormats](AltCover/CoverageFormats-apidoc) | Conversions of NCover and OpenCover format data. |
-| static class [DotNet](AltCover/DotNet-apidoc) | Construction of `dotnet test` command lines. |
+| static class [DotNet](AltCover/DotNet-apidoc) |  |
+| static class [DotNetCLI](AltCover/DotNetCLI-apidoc) |  |
 | static class [OpenCoverUtilities](AltCover/OpenCoverUtilities-apidoc) | Functions manipulating OpenCover format reports from various generators |
-| enum [Ordinal](AltCover/Ordinal-apidoc) | Index used to order branches for branch visit computation. |
+| enum [Ordinal](AltCover/Ordinal-apidoc) |  |
 | static class [Xhtml](AltCover/Xhtml-apidoc) | Functions for building HTML-based reports |
 | static class [XmlUtilities](AltCover/XmlUtilities-apidoc) | Methods for working on XML types |
 
