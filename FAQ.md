@@ -1,8 +1,8 @@
 **I only have .net core 3 or above on my machine -- how do I get things to work?**
 
-Upgrade to v6.5 or later.
+Upgrade to v6.5 or later.  From v5.3, the global tools should work anyway.
 
-Before v6.5 the global tools should work anyway; the command-line tool `AltCover.dll` can also be run using the roll forwards option as in `dotnet --roll-forward Major AltCover.dll ...`, as should the old-style dotnet-cli tool as in `dotnet --roll-forward Major altcover ...`  If required, the blunt instrument is to set the environment variable `DOTNET_ROLL_FORWARD` to have value `Major`.
+The command-line tool `AltCover.dll` can also be run using the roll forwards option as in `dotnet --roll-forward Major AltCover.dll ...`, as should the old-style dotnet-cli tool as in `dotnet --roll-forward Major altcover ...`  If required, the blunt instrument is to set the environment variable `DOTNET_ROLL_FORWARD` to have value `Major`.
 
 **If I use the Quick Start, I get the coverage including the unit test code or a third-party test runner. How do I exclude the unit test related code like this?**
 
