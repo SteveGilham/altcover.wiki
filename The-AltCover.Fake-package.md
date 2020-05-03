@@ -1,9 +1,9 @@
 # The AltCover.Fake package
 
 This provides helpers to drive command-line AltCover (or `dotnet test` with AltCover) from any of the other packages.  In these scenarios, AltCover operates outside the Fake build process.
-The slightly awkward `AltCover_Fake` namespace was chosen to allow co-existence with the previous in-process API's `AltCover.Fake` names.
+The slightly awkward `AltCoverFake` namespace was chosen to allow co-existence with the previous in-process API's `AltCover.Fake` names.
 
-Before v6.3 required Fake 5.9.3 or later; at v6.3 requires Fake 5.18 or later
+Requires Fake 5.18 or later
 
 ## `module AltCover_Fake.DotNet.Testing.Primitive`
 This module is declared `[<RequireQualifiedAccess>]`
@@ -11,11 +11,15 @@ Included data types `CollectParams` and `PrepareParams` are otherwise identical 
 
 ## `module AltCover_Fake.DotNet.Testing.AltCover`
 This module is declared `[<RequireQualifiedAccess>]`
-Included data types are otherwise identical to `module AltCover.FSApi` of the in-process API, with the following exceptions
+Included data types are a subset of `module AltCover.FSApi` of the in-process API
 
-* `CollectParams` has no `Validate : bool -> string array` method
-* `PrepareParams` has no `Validate : unit -> string array` method
-* There is no `Logging` type
+Detailed API documentation is [presented here](AltCover.Fake.DotNet.Testing.AltCover/Api-apidoc).
+
+
+
+
+
+
 * There are the following extra types
 ```
 [<NoComparison>]

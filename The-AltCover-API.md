@@ -270,95 +270,9 @@ type PrepareParameters =
 
 ### `module AltCover.FSApi` (Requires qualified access)
 
-This contains wrappers for the above types to allow for future evolution -- one member of a discriminated union can be obsoleted without causing the whole type to fall into disarray (as is the case with obsoleting a field in a record).
+This contains wrappers for the above types to allow for future evolution -- one member of a discriminated union can be obsoleted without causing the whole type to fall into disarray (as is the case with obsoleting a field in a record) -- and other helpers.
 
-```
-type ValidatedCommandLine =
-  {
-    Command: string list
-    Errors: string array
-  }
-  with override self.ToString()
-
-[<NoComparison>]
-type CollectParameters =
-  | Primitive of Primitive.CollectParameters
-  | TypeSafe of TypeSafe.CollectParameters
-  ...
-  member Validate : bool -> string array
-  member WhatIf : bool -> ValidatedCommandLine
-  member RecorderDirectory : unit -> String
-  member WorkingDirectory : unit -> String
-  member Executable : unit -> String
-  member LcovReport : unit -> String
-  member Threshold : unit -> String
-  member Cobertura : unit -> String
-  member OutputFile : unit -> String
-  member CommandLine : unit -> String seq
-  member ExposeReturnCode : unit -> bool
-  member SummaryFormat : unit -> String
-```
-`Validate` does simple checking of the arguments without causing any changes to the system; set the input argument `true` if the Prepare step has already run (and there should be instrumented code the `RecorderDirectory`; returns all the problems that the application command-line could report, so empty is success.
-The other members are simple properties reading the values from the contained instance; null strings will be retrurned as null, but null sequences will be returned as empty ones.
-Fields that are not applicable to the use case or platform are silently ignored.
-`WhatIf` compiles the effective command-line and the result of `Validate`
-
-```
-[<ExcludeFromCodeCoverage; NoComparison>]
-type PrepareParameters =
-  | Primitive of Primitive.PrepareParameters
-  | TypeSafe of TypeSafe.PrepareParameters
-  ...
-  member Validate : unit -> string array
-  member WhatIf : unit -> ValidatedCommandLine
-  member InputDirectories : unit -> String list
-  member OutputDirectories : unit -> String list
-  member SymbolDirectories : unit -> String list
-  member Dependencies : unit -> String list
-  member Keys : unit -> String list
-  member StrongNameKey : unit -> String
-  member XmlReport : unit -> String
-  member FileFilter : unit -> String list
-  member AssemblyFilter : unit -> String list
-  member AssemblyExcludeFilter : unit -> String list
-  member TypeFilter : unit -> String list
-  member MethodFilter : unit -> String list
-  member AttributeFilter : unit -> String list
-  member PathFilter : unit -> String list
-  member CallContext : unit -> String list
-  member OpenCover : unit -> bool
-  member InPlace : unit -> bool
-  member Save : unit -> bool
-  member Single : unit -> bool
-  member LineCover : unit -> bool
-  member BranchCover : unit -> bool
-  member CommandLine : unit -> String seq
-  member ExposeReturnCode : unit -> bool
-  member SourceLink : unit -> bool
-  member Defer : unit -> bool
-  member LocalSource : unit -> bool
-  member VisibleBranches : unit -> bool
-  member ShowStatic : unit -> string
-  member ShowGenerated : unit -> bool
-```  
-`Validate` does simple checking of the arguments without causing any changes to the system; returns all the problems that the application command-line could report, so empty is success.
-The other members are simple properties reading the values from the contained instance; null strings will be retrurned as null, but null sequences will be returned as empty ones.
-Fields that are not applicable to the use case or platform are silently ignored.
-`WhatIf` compiles the effective command-line and the result of `Validate`
-
-```
-[<NoComparison; NoEquality>]
-type Logging =
-  | Primitive of Primitive.Logging
-  ...
-  static member Create() : Logging
-  static member ActionAdapter: Action<String> -> (String -> unit)
-  member Error : unit -> (String -> unit)
-  member self.Warn : unit -> (String -> unit)
-  member self.Echo : unit -> (String -> unit)
-  member self.Info : unit -> (String -> unit)
-```  
-`Create()` returns a pure sink instance; `ActionAdapter` is a helper for C# use, and the others just return from the underlying structure.
+Detailed API documentation is [presented here](AltCover/Api-apidoc).
 
 ### `module AltCover.Api` (Requires qualified access)
 

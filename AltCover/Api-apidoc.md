@@ -1,8 +1,18 @@
 
 
+In `AltCover.exe` (`.dll` for .net core) we find the descriptions of the basic tasks; this part of the API is available in all variants of the AltCover NuGet package, even if in .net core scenarios, `AltCover.dll` may not be suitably located for the automagic linking to dependencies in the NuGet cache.
+
+# namespace AltCover
+```
 namespace AltCover
+```
+## module FSApi
+```
   [<RequireQualifiedAccess>]
   module FSApi = begin
+```
+### type ValidatedCommandLine
+```  
     [<NoComparison>]
     type ValidatedCommandLine =
       { Command: string list
@@ -10,11 +20,25 @@ namespace AltCover
       with
         override ToString : unit -> string
       end
+```
+Holds the composed command line in `Command`, and any validations errors in `Errors`.
+
+The `ToString()` override formats the ourcome for pretty-printing
 
 
 
 
 
+
+
+
+
+
+
+### type CollectOptions
+
+
+```  
     [<NoComparison>]
     type CollectOptions =
       | Primitive of Primitive.CollectOptions
@@ -30,10 +54,27 @@ namespace AltCover
         member SummaryFormat : System.String
         member Threshold : System.String
         member WorkingDirectory : System.String
+```
 
+```
         member Validate : bool -> string []
-
       end
+```
+`Validate` does simple checking of the arguments without causing any changes to the system; set the input argument `true` if the Prepare step has already run (and there should be instrumented code the `RecorderDirectory`; returns all the problems that the application command-line could report, so empty is success.
+
+
+
+
+
+
+
+The property members corresponding to the command line options read the values from the contained instance; null strings will be retrurned as null, but null sequences will be returned as empty ones.
+
+ Values that are not applicable to the use case or platform are silently ignored.
+### type PrepareOptions
+
+
+```  
     [<NoComparison>]
     type PrepareOptions =
       | Primitive of Primitive.PrepareOptions
@@ -70,15 +111,31 @@ namespace AltCover
         member VisibleBranches : bool
         member XmlReport : System.String
         member ZipFile : bool
+```
 
+```
         member Validate : unit -> string []
+      end
+```
+`Validate` does simple checking of the arguments without causing any changes to the system; returns all the problems that the application command-line could report, so empty is success.
 
-    end
 
+
+
+
+
+
+The property members corresponding to the command line options read the values from the contained instance; null strings will be retrurned as null, but null sequences will be returned as empty ones.
+
+ Values that are not applicable to the use case or platform are silently ignored.
+
+### type LoggingOptions
+
+
+```  
     type LoggingOptions =
       | Primitive of Primitive.LoggingOptions
       with
-        member internal Apply : unit -> unit
         member Echo : (System.String -> unit)
         member Error : (System.String -> unit)
         member Info : (System.String -> unit)
@@ -88,5 +145,9 @@ namespace AltCover
                             (System.String -> unit)
         static member Create : unit -> LoggingOptions
       end
+```
+`Create()` returns a pure sink instance; `ActionAdapter` is a helper for C# use, and the others just return from the underlying structure.      
 
+```
   end
+```

@@ -11,10 +11,34 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# namespace AltCoverFake.DotNet.Testing
+```
 namespace AltCoverFake.DotNet.Testing
+```
+## module AltCover
+```
   [<RequireQualifiedAccess>]
   module AltCover = begin
+```
 
+### type CollectOptions
+
+
+```  
     [<NoComparison>]
     type CollectOptions =
       | Primitive of Primitive.CollectOptions
@@ -30,10 +54,27 @@ namespace AltCoverFake.DotNet.Testing
         member SummaryFormat : System.String
         member Threshold : System.String
         member WorkingDirectory : System.String
+```
 
 
 
+
+
+
+
+
+```
       end
+```
+
+
+The property members corresponding to the command line options read the values from the contained instance; null strings will be retrurned as null, but null sequences will be returned as empty ones.
+
+ Values that are not applicable to the use case or platform are silently ignored.
+### type PrepareOptions
+
+
+```  
     [<NoComparison>]
     type PrepareOptions =
       | Primitive of Primitive.PrepareOptions
@@ -70,11 +111,7 @@ namespace AltCoverFake.DotNet.Testing
         member VisibleBranches : bool
         member XmlReport : System.String
         member ZipFile : bool
-
-
-
-    end
-
+```
 
 
 
@@ -83,10 +120,34 @@ namespace AltCoverFake.DotNet.Testing
 
 
 
+```
+      end
+```
+
+
+The property members corresponding to the command line options read the values from the contained instance; null strings will be retrurned as null, but null sequences will be returned as empty ones.
+
+ Values that are not applicable to the use case or platform are silently ignored.
 
 
 
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+```
   end
+```
