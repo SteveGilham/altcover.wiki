@@ -1,5 +1,7 @@
 # Ordinal enumeration
 
+Attribute used to associate branches with sequence points for branch visit computation.
+
 ```csharp
 public enum Ordinal
 ```

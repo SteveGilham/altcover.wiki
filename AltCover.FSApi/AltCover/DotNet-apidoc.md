@@ -1,5 +1,7 @@
 # DotNet class
 
+Construction of `dotnet test` command line options.
+
 ```csharp
 public static class DotNet
 ```
@@ -8,7 +10,7 @@ public static class DotNet
 
 | name | description |
 | --- | --- |
-| abstract class [CLIOptions](DotNet.CLIOptions-apidoc) |  |
+| abstract class [CLIOptions](DotNet.CLIOptions-apidoc) | Union type defining general command line arguments for `dotnet test` use. |
 
 ## See Also
 
