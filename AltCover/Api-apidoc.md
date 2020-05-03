@@ -1,7 +1,5 @@
 
 
-In `AltCover.exe` (`.dll` for .net core) we find the descriptions of the basic tasks; this part of the API is available in all variants of the AltCover NuGet package, even if in .net core scenarios, `AltCover.dll` may not be suitably located for the automagic linking to dependencies in the NuGet cache.
-
 # namespace AltCover
 ```
 namespace AltCover

@@ -272,7 +272,7 @@ type PrepareParameters =
 
 This contains wrappers for the above types to allow for future evolution -- one member of a discriminated union can be obsoleted without causing the whole type to fall into disarray (as is the case with obsoleting a field in a record) -- and other helpers.
 
-Detailed API documentation is [presented here](AltCover/Api-apidoc).
+Detailed API documentation is [presented here](AltCover/Api-apidoc) and [here](AltCover/ApiExtension-apidoc).
 
 ### `module AltCover.Api` (Requires qualified access)
 

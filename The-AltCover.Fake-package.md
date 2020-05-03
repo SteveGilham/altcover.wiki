@@ -13,90 +13,24 @@ Included data types `CollectParams` and `PrepareParams` are otherwise identical 
 This module is declared `[<RequireQualifiedAccess>]`
 Included data types are a subset of `module AltCover.FSApi` of the in-process API
 
-Detailed API documentation is [presented here](AltCover.Fake.DotNet.Testing.AltCover/Api-apidoc).
-
-
-
-
-
-
-* There are the following extra types
-```
-[<NoComparison>]
-type AltCover.ArgType =
-  | Collect of CollectParams
-  | Prepare of PrepareParams
-  | ImportModule
-  | GetVersion
-```
-defining the AltCover operation wanted
-```
-[<NoComparison; Obsolete("Use Fake.DotNet.ToolType instead">] // Obsolete as of v6.3
-type AltCover.ToolType =
-  | DotNet of string option
-  | Mono of string option
-  | Global
-  | Framework
-```
-defining the AltCover executable type to be used (`Framework` defaults to running under Mono except on Windows, `Mono` means use Mono regardless).  The `string option` values allow for overriding the default `dotnet` or `mono` executables respectively.
-```
-[<NoComparison; NoEquality>] // NoEquality as of v6.3
-type Params =
-  { /// Path to the Altcover executable.
-    ToolPath : string
-    /// Which version of the tool
-    ToolType : ToolType
-    /// Define the tool through FAKE 5.18 ToolType -- if set, overrides
-    FakeToolType: Fake.DotNet.ToolType option // v6.3
-    /// Working directory for relative file paths.  Default is the current working directory
-    WorkingDirectory : string
-    /// Command arguments
-    Args : ArgType }
-
-  static member Create a : ArgType -> Params
-  member WithToolType tool : Fake.DotNet.ToolType -> Params // v6.3; sets the FakeToolType field
-  member WithCreateProcess command : CreateProcess<_> -> Params // v6.3; sets Executable (if appropriate) and CommandLine
-```
-where the `Create` member defaults to the `altcover` global tool, using the current working directory, to run the supplied arguments. 
-
-And finally, module-level functions
-```
-AltCover.splitCommandLine : string -> string list (v6.3)
-```
-to safely break up the argument list from e.g. `Fake.DotNet.Testing.NUnit3.buildArgs` or ``Fake.DotNet.Testing.XUnit2.buildArgs` for constructing a `CommandLine` ([see example here](https://github.com/SteveGilham/altcover/blob/bf291c9485a737ff4b1d7034f1bdf74374d1d3f9/Build/targets.fsx#L966-L985))
-```
-AltCover.buildDotNetTestCommandLine: (DotNet.TestOptions -> DotNet.TestOptions) -> string -> (string * string list)
-```
-taking the arguments for `DotNet.test` and returning the `dotnet` path and the rest of the command line for again constructing a `CommandLine`; and `Executable` for `CollectParams`.  See example [setup](https://github.com/SteveGilham/altcover/blob/bf291c9485a737ff4b1d7034f1bdf74374d1d3f9/Build/targets.fsx#L192-L199) and [use](https://github.com/SteveGilham/altcover/blob/bf291c9485a737ff4b1d7034f1bdf74374d1d3f9/Build/targets.fsx#L1429-L1441).
-```
-AltCover.composeCommandLine parameters : Params -> Fake.Core.CreateProcess<unit>
-```
-which takes an `AltCover.Params` and synthesises the command to execute, from which the full command line can be read
-```
-AltCover.run  parameters : Params -> unit
-```
-which actually does the work, and
-```
-AltCover.runWithMono parameters : string option -> Params -> unit
-```
-which runs AltCover expressed as a `Fake.DotNet.ToolType.FullFramework` under the supplied mono path (defaulting to just `mono`) on Windows, just as the `AltCover.ToolType.MonoTool` did.
+Detailed API documentation is [presented here](AltCover.Fake.DotNet.Testing.AltCover/Api-apidoc) and [here](AltCover.Fake.DotNet.Testing.AltCover/ApiExtension-apidoc).
 
 ### Example
 ```
 open AltCover_Fake.DotNet.Testing
 ...
     let prep =
-      { AltCover.PrepareParams.Create() with XmlReport = xaltReport
-                                             OutputDirectory = "./__UnitTestWithAltCover"
-                                             StrongNameKey = keyfile
-                                             OpenCover = false
-                                             InPlace = false
-                                             Save = false }
-      |> AltCover.Prepare
-    { AltCover.Params.Create prep with ToolPath = altcover
-                                       ToolType = AltCover.ToolType.Framework
-                                       WorkingDirectory = xtestDirectory }
-    |> AltCover.run
+      { AltCover.PrepareOptions.Create() with XmlReport = xaltReport
+                                              OutputDirectory = "./__UnitTestWithAltCover"
+                                              StrongNameKey = keyfile
+                                              OpenCover = false
+                                              InPlace = false
+                                              Save = false }
+      |> AltCoverCommand.Prepare
+    { AltCoverCommand.Options.Create prep with ToolPath = altcover
+                                               ToolType = AltCover.ToolType.Framework
+                                               WorkingDirectory = xtestDirectory }
+    |> AltCoverCommand.run
 ```
 
 ## module `AltCover_Fake.DotNet.Testing.DotNet`
