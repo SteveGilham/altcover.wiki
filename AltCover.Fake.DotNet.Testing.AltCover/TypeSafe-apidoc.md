@@ -5,7 +5,7 @@
 
 
 
-# namespace AltCover
+# namespace AltCoverFake.DotNet.Testing
 ```
 namespace AltCoverFake.DotNet.Testing
 ```
