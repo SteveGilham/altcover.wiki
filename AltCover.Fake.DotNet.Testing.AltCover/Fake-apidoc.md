@@ -37,7 +37,7 @@
 
 
 
-# namespace AltCoverFake.DotNet
+# namespace `AltCoverFake.DotNet`
 ```
 namespace AltCoverFake.DotNet
 ```

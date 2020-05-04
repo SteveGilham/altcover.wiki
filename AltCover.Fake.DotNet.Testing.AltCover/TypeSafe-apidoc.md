@@ -5,20 +5,20 @@
 
 
 
-# namespace AltCoverFake.DotNet.Testing
+# namespace `AltCoverFake.DotNet.Testing`
 ```
 namespace AltCoverFake.DotNet.Testing
 ```
 
 ```
-## module TypeSafe
+## module `TypeSafe`
 This holds the strongly-typed equivalent of the command line options
 ```
   [<RequireQualifiedAccess>]
   module TypeSafe = begin
 ```
 ### Individual files and directories
-```  
+```
     [<NoComparison>]
     type FilePath =
       | Tool of System.String (* a name *)
@@ -38,7 +38,7 @@ This holds the strongly-typed equivalent of the command line options
       end
 ```
 ### Test application command line
-```  
+```
     [<NoComparison>]
     type CommandArgument =
       | CommandArgument of System.String
@@ -54,7 +54,7 @@ This holds the strongly-typed equivalent of the command line options
       end
 ```
 ### Coverage thresholds
-```  
+```
     [<NoComparison>]
     type Thresholds =
       { Statements: uint8
@@ -73,7 +73,7 @@ This holds the strongly-typed equivalent of the command line options
       end
 ```
 ### Yes/No choices
-```  
+```
     [<NoComparison>]
     type Flag =
       | Flag of bool (* as the bool *)
@@ -84,7 +84,7 @@ This holds the strongly-typed equivalent of the command line options
       end
 ```
 ### Multiple files and directories
-```  
+```
     [<NoComparison>]
     type FilePaths =
       | FilePaths of seq<FilePath>
@@ -101,7 +101,7 @@ This holds the strongly-typed equivalent of the command line options
       end
 ```
 ### Selection filters
-```  
+```
     [<NoComparison>]
     type FilterItem =
       | FilterItem of System.Text.RegularExpressions.Regex
@@ -119,7 +119,7 @@ This holds the strongly-typed equivalent of the command line options
       end
 ```
 ### Call tracking
-```  
+```
     [<NoComparison>]
     type ContextItem =
       | CallItem of System.String
@@ -136,7 +136,7 @@ This holds the strongly-typed equivalent of the command line options
       end
 ```
 ### Display formats
-```  
+```
     [<NoComparison>]
     type SummaryFormat =
       | Default (* OpenCover style *)
@@ -163,8 +163,8 @@ This holds the strongly-typed equivalent of the command line options
         member AsString : unit -> string
       end
 ```
-### type CollectOptions
-```  
+### type `CollectOptions`
+```
     [<NoComparison>]
     type CollectOptions =
       { RecorderDirectory: DirectoryPath
@@ -185,7 +185,7 @@ This holds the strongly-typed equivalent of the command line options
 
 Fields that are not applicable to the use case or platform are silently ignored.
 
-### type PrepareOptions
+### type `PrepareOptions`
 ```
     [<NoComparison>]
     type PrepareOptions =

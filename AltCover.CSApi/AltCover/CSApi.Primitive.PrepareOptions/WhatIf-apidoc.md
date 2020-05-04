@@ -7,6 +7,7 @@ public sealed class ValidatedCommandLine
 {
   public IEnumerable<string> Command { get; } // Command line elements
   public IEnumerable<string> Errors { get; } // Validation errors
+  public override string ToString(); // nicely formatted
 }
 ```
 

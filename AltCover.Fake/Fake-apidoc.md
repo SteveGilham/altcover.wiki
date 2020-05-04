@@ -4,14 +4,14 @@
 ```
 namespace AltCover.Fake
 ```
-## `module AltCover.Fake.Trace`
+## module `Trace`
 ```
 module Trace =
-  val Create: unit -> AltCover.FSApi.LoggingOptions
+  val Create: unit -> AltCover.OptionApi.LoggingOptions
 ```
 Returns an instance of the core API Logging type that hooks into the `Fake.Core.Trace` facilities
 
-## `type AltCover.Fake.Implementation`
+## type `Implementation`
 ```
 [<NoComparison>]
 type Implementation =
@@ -20,13 +20,13 @@ type Implementation =
 ```
 to indicate which command-line executable from the current NuGet package to return
 
-## `type AltCover.Fake.Api`
+## type `Api`
 ```
 [<Sealed; AbstractClass>]
 type Api =
-  static member Collect : args:AltCover.FSApi.CollectOptions * ?log:AltCover.FSApi.LoggingOptions -> int
+  static member Collect : args:AltCover.OptionApi.CollectOptions * ?log:AltCover.OptionApi.LoggingOptions -> int
   static member ImportModule : unit -> string
-  static member Prepare : args:AltCover.FSApi.PrepareOptions * ?log:AltCover.FSApi.LoggingOptions -> int
+  static member Prepare : args:AltCover.OptionApi.PrepareOptions * ?log:AltCover.OptionApi.LoggingOptions -> int
   static member Version : unit -> System.Version
   static member ToolPath : Implementation -> string
 ```
@@ -48,8 +48,8 @@ module DotNet =
   type Fake.DotNet.DotNet.TestOptions with
 
 
-    member WithAltCoverOptions: AltCover.FSApi.PrepareOptions -> AltCover.FSApi.CollectOptions ->
-                                    AltCover.DotNet.CLIOptions -> Fake.DotNet.DotNet.TestOptions
+    member WithAltCoverOptions: AltCover.OptionApi.PrepareOptions -> AltCover.OptionApi.CollectOptions ->
+                                    AltCover.FSApi.DotNet.CLIOptions -> Fake.DotNet.DotNet.TestOptions
 
 
 

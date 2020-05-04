@@ -1,7 +1,7 @@
 
 Both the .net framework/mono and .net core releases publish MSBuld tasks from the main assembly (AltCover.exe or AltCover.dll, respectively) that wrap the command-line functionality (as documented here under [Usage](https:github.com/SteveGilham/altcover/wiki/Usage)).
 
-# namespace AltCover
+# namespace `AltCover`
 
 For the C# programmer, `member [Name] : [type] with get, set` is a `[type]` valued property called `[Name]`; and `string array` is just `string[]` spelled out longhand.
 
@@ -110,7 +110,7 @@ type Echo =
   end
 ```
 
-## Task RunSettings
+## Task `RunSettings`
 Used by the .net core implementation to inject an altcover datacollector, by creating a temporary tun settings file that includes AltCover as well as any user-defined settings.
 
 Not intended for general use, but see the `AltCover.targets` file for how it is used around the test stage.

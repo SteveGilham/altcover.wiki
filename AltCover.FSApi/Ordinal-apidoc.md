@@ -1,12 +1,12 @@
 
-# namespace `AltCover`
+# namespace `AltCover.FSApi`
 ```
-namespace AltCover
+namespace AltCover.FSApi
 ```
-## type `Ordinal`
+## type `BranchOrdinal`
 ```
 
-type Ordinal =
+type BranchOrdinal =
   | Offset = 0
   | SL = 1
 ```

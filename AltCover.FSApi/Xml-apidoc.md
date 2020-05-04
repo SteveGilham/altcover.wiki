@@ -1,13 +1,13 @@
 
-# namespace `AltCover`
+# namespace `AltCover.FSApi`
 ```
-namespace AltCover
+namespace AltCover.FSApi
 ```
-## module `Xml`
+## module `XmlTypes`
 ```
 
 [<RequireQualifiedAccess>]
-  module Xml = begin
+  module XmlTypes = begin
     val ToXmlDocument :
       document:System.Xml.Linq.XDocument -> System.Xml.XmlDocument
     val ToXDocument :

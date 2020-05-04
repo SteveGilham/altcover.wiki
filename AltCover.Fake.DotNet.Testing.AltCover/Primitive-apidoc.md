@@ -5,20 +5,20 @@
 
 
 
-# namespace AltCoverFake.DotNet.Testing
+# namespace `AltCoverFake.DotNet.Testing`
 ```
 namespace AltCoverFake.DotNet.Testing
 ```
 
 ```
-## module Primitive
+## module `Primitive`
 This holds the weakly ("stringly") typed equivalent of the command line options
 ```
   [<RequireQualifiedAccess>]
   module Primitive = begin
 ```
-### type CollectOptions
-```  
+### type `CollectOptions`
+```
     [<NoComparison>]
     type CollectOptions =
       { RecorderDirectory: System.String
@@ -39,7 +39,7 @@ This holds the weakly ("stringly") typed equivalent of the command line options
 
 Fields that are not applicable to the use case or platform are silently ignored.
 
-### type PrepareOptions
+### type `PrepareOptions`
 ```
     [<NoComparison>]
     type PrepareOptions =
