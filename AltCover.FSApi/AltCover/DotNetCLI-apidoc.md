@@ -1,5 +1,7 @@
 # DotNetCLI class
 
+Composes the input options into a command line for `dotnet test`.
+
 ```csharp
 public static class DotNetCLI
 ```

@@ -1,6 +1,6 @@
 # CoverageFormats class
 
-Conversions of NCover and OpenCover format data.
+Conversions of NCover and OpenCover format data to other report formats.
 
 ```csharp
 public static class CoverageFormats

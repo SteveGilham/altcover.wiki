@@ -6,6 +6,7 @@ namespace AltCover
 ## module `DotNetCLI`
 Composes the input options into a command line for `dotnet test`
 ```
+
   [<RequireQualifiedAccess>]
   module DotNetCLI = begin
     val ToTestArgumentList :
