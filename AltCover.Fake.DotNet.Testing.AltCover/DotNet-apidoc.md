@@ -5,10 +5,19 @@
 
 
 
+
+
 # namespace `AltCoverFake.DotNet.Testing`
 ```
 namespace AltCoverFake.DotNet.Testing
 ```
+
+
+
+
+
+
+
 
 ## module `DotNet`
 ```
@@ -25,7 +34,6 @@ module DotNet = begin
       member ForceDelete : bool
       member Summary : System.String
     end
-  end
 ```
 Union type defining general command line arguments for `dotnet test` use.
 case `Force` indicates a `/AltCoverForce` value
@@ -36,3 +44,69 @@ case `Many` indicates a collection of cases
 * value `Fast` gives the `/AltCoverFailFast` value this represents
 * value `ForceDelete` gives the `/AltCoverForce` value this represents
 * value `Summary` gives the `/AltCoverShowSummary` value this represents
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

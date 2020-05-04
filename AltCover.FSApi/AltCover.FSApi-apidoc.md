@@ -7,7 +7,6 @@
 | enum [BranchOrdinal](AltCover.FSApi/BranchOrdinal-apidoc) | Attribute used to associate branches with sequence points for branch visit computation. |
 | static class [CoverageFormats](AltCover.FSApi/CoverageFormats-apidoc) | Conversions of NCover and OpenCover format data to other report formats. |
 | static class [DotNet](AltCover.FSApi/DotNet-apidoc) | Construction of `dotnet test` command line options. |
-| static class [DotNetCLI](AltCover.FSApi/DotNetCLI-apidoc) | Composes the input options into a command line for `dotnet test`. |
 | static class [OpenCover](AltCover.FSApi/OpenCover-apidoc) | Functions manipulating OpenCover format reports from various generators |
 | static class [Xhtml](AltCover.FSApi/Xhtml-apidoc) | Functions for building HTML-based reports |
 | static class [XmlTypes](AltCover.FSApi/XmlTypes-apidoc) | Methods for inter-converting XML types |
