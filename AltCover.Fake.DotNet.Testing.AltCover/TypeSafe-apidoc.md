@@ -10,7 +10,6 @@
 namespace AltCoverFake.DotNet.Testing
 ```
 
-```
 ## module `TypeSafe`
 This holds the strongly-typed equivalent of the command line options
 ```

@@ -15,11 +15,11 @@ Driving `dotnet test` in a Fake script
 open AltCover
 ...
   let ForceTrue = DotNet.CLIOptions.Force true  
-  let p2 = { Primitive.PrepareOptions.Create() with CallContext = [| "[Fact]"; "0" |]
+  let p = { Primitive.PrepareOptions.Create() with CallContext = [| "[Fact]"; "0" |]
                                                     AssemblyFilter = [| "xunit" |] }
-  let pp2 = FSApi.PrepareOptions.Primitive p2
-  let c2 = Primitive.CollectOptions.Create()
-  let cc2 = FSApi.CollectOptions.Primitive c2
+  let prep = OptionApi.PrepareOptions.Primitive p
+  let c = Primitive.CollectOptions.Create()
+  let collect = OptionApi.CollectOptions.Primitive c
 
   let setBaseOptions (o : DotNet.Options) =
     { o with WorkingDirectory = Path.getFullName "./_DotnetTest"
@@ -27,7 +27,7 @@ open AltCover
 
   DotNet.test
     (fun to' ->
-    { to'.WithCommon(setBaseOptions).WithAltCoverOptions pp2 cc2 ForceTrue })
+    { to'.WithCommon(setBaseOptions).WithAltCoverOptions prep collect ForceTrue })
     "dotnettest.fsproj"
 ```
 

@@ -35,28 +35,30 @@ wraps the core API functions.  If the optional logging argument is not given, th
 The `int` results are 0 for success and otherwise for failure (this would be the return code of the operation if run as a command-line function); and string return is the location of the indicated command-line executable from the current NuGet package
 
 ## Extension methods for type `Fake.DotNet.DotNet.TestOptions` (in module `AltCover.Fake.DotNet`)
+
+
+
+
+
+
+
 ```
-
-
-
-
-
-
-
-
 module DotNet =
   type Fake.DotNet.DotNet.TestOptions with
-
-
-    member WithAltCoverOptions: AltCover.OptionApi.PrepareOptions -> AltCover.OptionApi.CollectOptions ->
-                                    AltCover.FSApi.DotNet.CLIOptions -> Fake.DotNet.DotNet.TestOptions
-
-
-
-
-
+```
 
 ```
+    member WithAltCoverOptions: AltCover.OptionApi.PrepareOptions -> AltCover.OptionApi.CollectOptions ->
+                                    AltCover.FSApi.DotNet.CLIOptions -> Fake.DotNet.DotNet.TestOptions
+```
+
+
+
+
+
+
+
+
 Adds the result of `DotNet.ToTestArguments` to the `CustomParams` member of the `Common` member
 ```
     member WithAltCoverImportModule: unit -> Fake.DotNet.DotNet.TestOptions

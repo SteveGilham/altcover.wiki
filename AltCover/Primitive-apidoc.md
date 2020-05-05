@@ -10,7 +10,6 @@ namespace AltCover
 
 
 
-```
 ## module `Primitive`
 This holds the weakly ("stringly") typed equivalent of the command line options
 ```
@@ -83,7 +82,6 @@ Fields that are not applicable to the use case or platform are silently ignored.
 Fields that are not applicable to the use case or platform are silently ignored.
 
 
-```
 ### type `LoggingOptions`
 ```
     [<NoComparison; NoEquality>]

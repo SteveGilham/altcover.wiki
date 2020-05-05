@@ -5,26 +5,11 @@ The slightly awkward `AltCoverFake` namespace was chosen to allow co-existence w
 
 Requires Fake 5.18 or later
 
-## `module AltCover_Fake.DotNet.Testing.Primitive`
-This module is declared `[<RequireQualifiedAccess>]`
-
-Included data types `CollectOptions` and `PrepareOptions` are otherwise identical to `module AltCover.Primitive` of the in-process API.
-
-Detailed API documentation is [presented here](AltCover.Fake.DotNet.Testing.AltCover/Primitive-apidoc)
-
-## `module AltCover_Fake.DotNet.Testing.TypeSafe`
-This module is declared `[<RequireQualifiedAccess>]`
-
-Included data types `CollectOptions` and `PrepareOptions` are otherwise identical to `module AltCover.TypeSafe` of the in-process API.
-
-Detailed API documentation is [presented here](AltCover.Fake.DotNet.Testing.AltCover/TypeSafe-apidoc)
-
-
-## `module AltCover_Fake.DotNet.Testing.AltCover`
-This module is declared `[<RequireQualifiedAccess>]`
-Included data types are a subset of `module AltCover.FSApi` of the in-process API
-
-Detailed API documentation is [presented here](AltCover.Fake.DotNet.Testing.AltCover/Api-apidoc) and [here](AltCover.Fake.DotNet.Testing.AltCover/ApiExtension-apidoc).
+* module `AltCover.DotNet.Testing.Primitive` -- [This module](AltCover.Fake.DotNet.Testing.AltCover/Primitive-apidoc) contains the weakly-typed, all strings, data structures in the style of Fake, to specify the command-line arguments.
+* module `AltCover.DotNet.Testing.TypeSafe`-- [This module](AltCover.Fake.DotNet.Testing.AltCover/TypeSafe-apidoc) contains the strongly-typed equivalents of the above.
+* module `AltCover.DotNet.Testing.OptionApi` -- [This module](AltCover.Fake.DotNet.Testing.AltCover/OptionApi-apidoc) unifies the above types.
+* module `AltCover.DotNet.Testing.DotNet` -- [This module](AltCover.Fake.DotNet.Testing.AltCover/DotNet-apidoc) provides integration with `dotnet test`
+* module `AltCover.DotNet.Testing.AltCoverCommand` -- [This module](AltCover.Fake.DotNet.Testing.AltCover/AltCoverCommand-apidoc) pallows a script to drive the `AltCover` executable directly.
 
 ### Example
 ```
@@ -44,46 +29,21 @@ open AltCover_Fake.DotNet.Testing
     |> AltCoverCommand.run
 ```
 
-## module `AltCover_Fake.DotNet.Testing.DotNet`
-This module is declared `[<RequireQualifiedAccess>]`
-Contains type `CLIArgs` otherwise identical to the one in `module AltCover.DotNet`
-
-## `type Fake.DotNet.DotNet.TestOptions` Extension methods (in module `AltCover_Fake.DotNet.DotNet`)
-* `member self.WithParameters (prepare:AltCover.PrepareParams) (collect:AltCover.CollectParams) (force : AltCover_Fake.DotNet.Testing.DotNet.CLIArgs)  : Fake.DotNet.DotNet.TestOptions` (obsolete at v6.5)
-* `member self.WithAltCoverParameters (prepare:AltCover.PrepareParams) (collect:AltCover.CollectParams) (force : AltCover_Fake.DotNet.Testing.DotNet.CLIArgs)  : Fake.DotNet.DotNet.TestOptions` (from v6.5)
-Adds the specified set of arguments to the `CustomParams` member of the `Common` member
-* `member self.WithImportModule () : Fake.DotNet.DotNet.TestOptions`
-Adds "/p:AltCoverIpmo=true"  to the `CustomParams` member of the `Common` member
-* `member self.WithGetVersion () : Fake.DotNet.DotNet.TestOptions`
-Adds "/p:AltCoverGetVersion=true"  to the `CustomParams` member of the `Common` member
-
 ### Example
 ```
-open AltCover_Fake.DotNet.DotNet
-open AltCover_Fake.DotNet.Testing
-open Fake.Core
-open Fake.DotNet
+open AltCoverFake.DotNet.Testing
 ...
-  let ForceTrue = DotNet.CLIArgs.Force true
-    let p0 = Primitive.PrepareParams.Create()
-    let pp0 = AltCover.PrepareParams.Primitive p0
-    let c0 = Primitive.CollectParams.Create()
-    let p1 = { p0 with CallContext = [ "[Fact]"; "0" ]
-                       AssemblyFilter = [| "xunit" |] }
-    let pp1 = AltCover.PrepareParams.Primitive p1
-    let cc0 = AltCover.CollectParams.Primitive c0
-    DotNet.test
+  let ForceTrue = DotNet.CLIOptions.Force true
+  let p = Primitive.PrepareOptions.Create()
+  let prep = AltCover.PrepareOptions.Primitive p
+  let c = Primitive.CollectOptions.Create()
+  let p1 = { p with CallContext = [ "[Fact]"; "0" ]
+                      AssemblyFilter = [| "xunit" |] }
+  let prep1 = AltCover.PrepareOptions.Primitive p1
+  let collect = AltCover.CollectOptions.Primitive c
+  DotNet.test
       (fun to' ->
-      (to'.WithParameters pp1 cc0 ForceTrue |> withCLIArgs)
+      (to'.WithAltCoverOptions prep collect ForceTrue)
       "dotnettest.fsproj"
 
-
-  let p2 = { AltCover.PrepareParams.Create () with CallContext = [| "[Fact]"; "0" |] }
-  let c2 = AltCover.CollectParams.Create()
-
-  let setBaseOptions (o:DotNet.Options) =
-    { o with WorkingDirectory = Path.getFullName "./_DotnetTest"
-             Verbosity = Some DotNet.Verbosity.Minimal }
-
-  DotNet.test (fun to' -> to'.WithCommon(setBaseOptions).WithParameters p2 c2 ForceTrue) "dotnettest.fsproj"
 ```
