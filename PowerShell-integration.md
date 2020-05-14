@@ -11,17 +11,17 @@ which unpeels the wrapper around the file path.  Just substitute in the appropri
 
 ## Cmdlets
 * [Add-Accelerator](#Add-Accelerator)
-* [Get-Accelerator](#Get-Accelerator)
 * [Compress-Branching](#Compress-Branching)
-* [ConvertTo-XmlDocument](#ConvertTo-XmlDocument)
-* [ConvertTo-XDocument](#ConvertTo-XDocument)
-* [ConvertTo-Lcov](#ConvertTo-Lcov)
-* [ConvertTo-Cobertura](#ConvertTo-Cobertura)
-* [ConvertTo-NCover](#ConvertTo-NCover)
 * [ConvertFrom-NCover](#ConvertFrom-NCover)
-* [Write-OpenCoverDerivedState](#Write-OpenCoverDerivedState)
 * [ConvertTo-BarChart](#ConvertTo-BarChart)
+* [ConvertTo-Cobertura](#ConvertTo-Cobertura)
+* [ConvertTo-Lcov](#ConvertTo-Lcov)
+* [ConvertTo-NCover](#ConvertTo-NCover)
+* [ConvertTo-XDocument](#ConvertTo-XDocument)
+* [ConvertTo-XmlDocument](#ConvertTo-XmlDocument)
+* [Get-Accelerator](#Get-Accelerator)
 * [Invoke-AltCover](#Invoke-AltCover)
+* [Write-OpenCoverDerivedState](#Write-OpenCoverDerivedState)
  
 ###    Add-Accelerator
 
@@ -126,54 +126,6 @@ Add-Accelerator -Mapping @{ "xdoc" = [type]::gettype("System.Xml.Linq.XDocument"
 ```
 
 Add `[xdoc]` by the long way round
-
-###    Get-Accelerator
-
-NAME
-
-```
-Get-Accelerator
-
-```
-SYNOPSIS
-
-List all type abbreviations, like the built-in `[xml]` for `System.Xml.XmlDocument`.
-
-
-SYNTAX
-
-```
-Get-Accelerator [<CommonParameters>]
-
-
-```
-DESCRIPTION
-
-List all type abbreviations, like the built-in `[xml]` for `System.Xml.XmlDocument`.
-
-
-PARAMETERS
-#### `<CommonParameters>` 
-This cmdlet supports the common parameters: Verbose, Debug,
-ErrorAction, ErrorVariable, WarningAction, WarningVariable,
-OutBuffer, PipelineVariable, and OutVariable. For more information, see
-about_CommonParameters (https:/go.microsoft.com/fwlink/?LinkID=113216).
-
-INPUTS
-
-OUTPUTS
-```
-System.Collections.Hashtable
-```
-
-
-----------  EXAMPLE 1  ----------
-
-
-```
-$a = Get-Accelerator
-```
-
 
 ###    Compress-Branching
 
@@ -305,415 +257,6 @@ System.Xml.Linq.XDocument
 $xml = Compress-Branching -WithinSequencePoint -InputFile "./Tests/Compressible.xml" -OutputFile "./_Packaging/CompressInterior.xml"
 ```
 
-###    ConvertTo-XmlDocument
-
-NAME
-
-```
-ConvertTo-XmlDocument
-
-```
-SYNOPSIS
-
-Converts `XDocument` to `[xml]`.
-
-
-SYNTAX
-
-```
-ConvertTo-XmlDocument [-XDocument] <XDocument> [<CommonParameters>]
-
-
-```
-DESCRIPTION
-
-Takes an `XDocument` in and puts an `[xml]` to the object pipeline.
-
-
-PARAMETERS
-#### `-XDocument <XDocument>` 
-Input as `XDocument` value
-
-```
-Required?                    true
-Position?                    1
-Default value
-Accept pipeline input?       true (ByValue)
-Accept wildcard characters?  false
-```
-
-#### `<CommonParameters>` 
-This cmdlet supports the common parameters: Verbose, Debug,
-ErrorAction, ErrorVariable, WarningAction, WarningVariable,
-OutBuffer, PipelineVariable, and OutVariable. For more information, see
-about_CommonParameters (https:/go.microsoft.com/fwlink/?LinkID=113216).
-
-INPUTS
-```
-System.Xml.Linq.XDocument
-```
-Input as `XDocument` value
-
-
-OUTPUTS
-```
-System.Xml.XmlDocument
-```
-
-
-----------  EXAMPLE 1  ----------
-
-
-```
-Add-Accelerator -XDocument; $xd = [xdoc]::Load("./Tests/Sample1WithNCover.xml");  $xml = $xd | ConvertTo-XmlDocument
-```
-
-Adds `[xdoc]` the easy way first, then does the conversion
-
-###    ConvertTo-XDocument
-
-NAME
-
-```
-ConvertTo-XDocument
-
-```
-SYNOPSIS
-
-Converts `[xml]` to `XDocument`.
-
-
-SYNTAX
-
-```
-ConvertTo-XDocument [-XmlDocument] <XmlDocument> [<CommonParameters>]
-
-
-```
-DESCRIPTION
-
-Takes an `[xml]` in and puts an `XDocument` to the object pipeline.
-
-
-PARAMETERS
-#### `-XmlDocument <XmlDocument>` 
-Input as `[xml]` value
-
-```
-Required?                    true
-Position?                    1
-Default value
-Accept pipeline input?       true (ByValue)
-Accept wildcard characters?  false
-```
-
-#### `<CommonParameters>` 
-This cmdlet supports the common parameters: Verbose, Debug,
-ErrorAction, ErrorVariable, WarningAction, WarningVariable,
-OutBuffer, PipelineVariable, and OutVariable. For more information, see
-about_CommonParameters (https:/go.microsoft.com/fwlink/?LinkID=113216).
-
-INPUTS
-```
-System.Xml.XmlDocument
-```
-Input as `[xml]` value
-
-
-OUTPUTS
-```
-System.Xml.Linq.XDocument
-```
-
-
-----------  EXAMPLE 1  ----------
-
-
-```
-$xd = [xml]"<document />" | ConvertTo-XDocument
-```
-
-
-###    ConvertTo-Lcov
-
-NAME
-
-```
-ConvertTo-Lcov
-
-```
-SYNOPSIS
-
-Creates an Lcov format report from other report formats.
-
-
-SYNTAX
-
-```
-ConvertTo-Lcov [-XDocument] <XDocument> [-OutputFile] <string> [<CommonParameters>]
-
-ConvertTo-Lcov [-InputFile] <string> [-OutputFile] <string> [<CommonParameters>]
-
-
-```
-DESCRIPTION
-
-Takes either OpenCover or classic NCover format input as an `XDocument`, as an argument or from the object
-pipeline. Writes the Lcov report to a file.
-
-
-PARAMETERS
-#### `-XDocument <XDocument>` 
-Input as `XDocument` value
-
-```
-Required?                    true
-Position?                    1
-Default value
-Accept pipeline input?       true (ByValue)
-Accept wildcard characters?  false
-```
-
-#### `-InputFile <string>` 
-Input as file path
-
-```
-Required?                    true
-Position?                    1
-Default value
-Accept pipeline input?       true (ByValue)
-Accept wildcard characters?  false
-```
-
-#### `-OutputFile <string>` 
-Output as file path
-
-```
-Required?                    true
-Position?                    2
-Default value
-Accept pipeline input?       false
-Accept wildcard characters?  false
-```
-
-#### `<CommonParameters>` 
-This cmdlet supports the common parameters: Verbose, Debug,
-ErrorAction, ErrorVariable, WarningAction, WarningVariable,
-OutBuffer, PipelineVariable, and OutVariable. For more information, see
-about_CommonParameters (https:/go.microsoft.com/fwlink/?LinkID=113216).
-
-INPUTS
-```
-System.Xml.Linq.XDocument
-```
-Input as `XDocument` value
-
-```
-System.String
-```
-Input as file path
-
-
-OUTPUTS
-```
-None
-```
-
-
-----------  EXAMPLE 1  ----------
-
-```
-ConvertTo-Lcov -InputFile "./Tests/HandRolledMonoCoverage.xml" -OutputFile "./_Packaging/OpenCover.lcov"
-```
-
-###    ConvertTo-Cobertura
-
-NAME
-
-```
-ConvertTo-Cobertura
-
-```
-SYNOPSIS
-
-Creates a Cobertura format report from other report formats.
-
-
-SYNTAX
-
-```
-ConvertTo-Cobertura [-XDocument] <XDocument> [[-OutputFile] <string>] [<CommonParameters>]
-
-ConvertTo-Cobertura [-InputFile] <string> [[-OutputFile] <string>] [<CommonParameters>]
-
-
-```
-DESCRIPTION
-
-Takes either OpenCover or classic NCover format input as an `XDocument`, as an argument or from the object
-pipeline.
-
-Writes the Cobertura report to the object pipeline as an `XDocument`, and optionally to a file.
-
-
-PARAMETERS
-#### `-XDocument <XDocument>` 
-Input as `XDocument` value
-
-```
-Required?                    true
-Position?                    1
-Default value
-Accept pipeline input?       true (ByValue)
-Accept wildcard characters?  false
-```
-
-#### `-InputFile <string>` 
-Input as file path
-
-```
-Required?                    true
-Position?                    1
-Default value
-Accept pipeline input?       true (ByValue)
-Accept wildcard characters?  false
-```
-
-#### `-OutputFile <string>` 
-Output as file path
-
-```
-Required?                    false
-Position?                    2
-Default value
-Accept pipeline input?       false
-Accept wildcard characters?  false
-```
-
-#### `<CommonParameters>` 
-This cmdlet supports the common parameters: Verbose, Debug,
-ErrorAction, ErrorVariable, WarningAction, WarningVariable,
-OutBuffer, PipelineVariable, and OutVariable. For more information, see
-about_CommonParameters (https:/go.microsoft.com/fwlink/?LinkID=113216).
-
-INPUTS
-```
-System.Xml.Linq.XDocument
-```
-Input as `XDocument` value
-
-```
-System.String
-```
-Input as file path
-
-
-OUTPUTS
-```
-System.Xml.Linq.XDocument
-```
-
-
-----------  EXAMPLE 1  ----------
-
-```
-ConvertTo-Cobertura -InputFile "./Tests/HandRolledMonoCoverage.xml" -OutputFile "./_Packaging/OpenCover.lcov"
-```
-
-###    ConvertTo-NCover
-
-NAME
-
-```
-ConvertTo-NCover
-
-```
-SYNOPSIS
-
-Converts OpenCover format to NCover format.
-
-
-SYNTAX
-
-```
-ConvertTo-NCover [-XDocument] <XDocument> [[-OutputFile] <string>] [<CommonParameters>]
-
-ConvertTo-NCover [-InputFile] <string> [[-OutputFile] <string>] [<CommonParameters>]
-
-
-```
-DESCRIPTION
-
-Takes the OpenCover input either as an ``XDocument`` from the object pipeline or from a file.
-
-Writes the classic NCover report to the pipeline as an ``XDocument``, and, optionally, to a file.
-
-
-PARAMETERS
-#### `-XDocument <XDocument>` 
-Input as `XDocument` value
-
-```
-Required?                    true
-Position?                    1
-Default value
-Accept pipeline input?       true (ByValue)
-Accept wildcard characters?  false
-```
-
-#### `-InputFile <string>` 
-Input as file path
-
-```
-Required?                    true
-Position?                    1
-Default value
-Accept pipeline input?       true (ByValue)
-Accept wildcard characters?  false
-```
-
-#### `-OutputFile <string>` 
-Output as file path
-
-```
-Required?                    false
-Position?                    2
-Default value
-Accept pipeline input?       false
-Accept wildcard characters?  false
-```
-
-#### `<CommonParameters>` 
-This cmdlet supports the common parameters: Verbose, Debug,
-ErrorAction, ErrorVariable, WarningAction, WarningVariable,
-OutBuffer, PipelineVariable, and OutVariable. For more information, see
-about_CommonParameters (https:/go.microsoft.com/fwlink/?LinkID=113216).
-
-INPUTS
-```
-System.Xml.Linq.XDocument
-```
-Input as `XDocument` value
-
-```
-System.String
-```
-Input as file path
-
-
-OUTPUTS
-```
-System.Xml.Linq.XDocument
-```
-
-
-----------  EXAMPLE 1  ----------
-
-
-```
-$xml = ConvertTo-NCover -InputFile "./Tests/HandRolledMonoCoverage.xml" -OutputFile "./_Packaging/HandRolledMonoNCover.xml"
-```
-
 
 ###    ConvertFrom-NCover
 
@@ -822,150 +365,6 @@ $xml = ConvertFrom-NCover -InputFile "./_Reports/ReleaseXUnitFSharpTypesDotNetRu
 ```
 
 
-###    Write-OpenCoverDerivedState
-
-NAME
-
-```
-Write-OpenCoverDerivedState
-
-```
-SYNOPSIS
-
-Fills other values based on recorded visit count numbers.
-
-
-SYNTAX
-
-```
-Write-OpenCoverDerivedState [-XDocument] <XDocument> [-Coverlet] <SwitchParameter> [-Assembly] <string[]>
-[[-OutputFile] <string>] [<CommonParameters>]
-
-Write-OpenCoverDerivedState [-XDocument] <XDocument> [[-BranchOrdinal] {Offset | SL}] [[-OutputFile] <string>]
-[<CommonParameters>]
-
-Write-OpenCoverDerivedState [-InputFile] <string> [-Coverlet] <SwitchParameter> [-Assembly] <string[]>
-[[-OutputFile] <string>] [<CommonParameters>]
-
-Write-OpenCoverDerivedState [-InputFile] <string> [[-BranchOrdinal] {Offset | SL}] [[-OutputFile] <string>]
-[<CommonParameters>]
-
-
-```
-DESCRIPTION
-
-Adds or updates summary data and other computed items in the OpenCover format report.
-
-In `-Coverlet` mode, also fills in some of the gaps left by `coverlet`'s OpenCover dialect, particularly giving
-somewhat meaningful start and end column values for its line-based paradigm, as well as npath coverage and branch
-exits.
-
-
-PARAMETERS
-#### `-XDocument <XDocument>` 
-Input as `XDocument` value
-
-```
-Required?                    true
-Position?                    1
-Default value
-Accept pipeline input?       true (ByValue)
-Accept wildcard characters?  false
-```
-
-#### `-InputFile <string>` 
-Input as file path
-
-```
-Required?                    true
-Position?                    1
-Default value
-Accept pipeline input?       true (ByValue)
-Accept wildcard characters?  false
-```
-
-#### `-Coverlet <SwitchParameter>` 
-The data source was generated by `coverlet`, so needs more work doing.
-
-```
-Required?                    true
-Position?                    2
-Default value                False
-Accept pipeline input?       false
-Accept wildcard characters?  false
-```
-
-#### `-BranchOrdinal <BranchOrdinal>` 
-The data source was generated by `coverlet`, so needs more work doing.
-
-Possible values: Offset, SL
-
-```
-Required?                    false
-Position?                    2
-Default value                Offset
-Accept pipeline input?       false
-Accept wildcard characters?  false
-```
-
-#### `-Assembly <string[]>` 
-Assemblies to use for generating the output
-
-```
-Required?                    true
-Position?                    3
-Default value
-Accept pipeline input?       false
-Accept wildcard characters?  false
-```
-
-#### `-OutputFile <string>` 
-Output as file path
-
-```
-Required?                    false
-Position?                    3
-Default value
-Accept pipeline input?       false
-Accept wildcard characters?  false
-```
-
-#### `<CommonParameters>` 
-This cmdlet supports the common parameters: Verbose, Debug,
-ErrorAction, ErrorVariable, WarningAction, WarningVariable,
-OutBuffer, PipelineVariable, and OutVariable. For more information, see
-about_CommonParameters (https:/go.microsoft.com/fwlink/?LinkID=113216).
-
-INPUTS
-```
-System.Xml.Linq.XDocument
-```
-Input as `XDocument` value
-
-```
-System.String
-```
-Input as file path
-
-
-OUTPUTS
-```
-System.Xml.Linq.XDocument
-```
-
-
-----------  EXAMPLE 1  ----------
-
-```
-$xml = Write-OpenCoverComputedValues -InputFile "./_Reports/OpenCoverForPester/OpenCoverForPester.coverlet.xml" -Coverlet -Assembly $Assemblies -OutputFile "./_Packaging/OpenCoverForPester.coverlet.xml"
-```
-
-----------  EXAMPLE 2  ----------
-
-```
-$xml = Write-OpenCoverComputedValues -InputFile "./_Reports/OpenCoverForPester/OpenCoverForPester.xml"
-```
-
 ###    ConvertTo-BarChart
 
 NAME
@@ -1059,6 +458,470 @@ System.Xml.Linq.XDocument
 ```
 $xml = ConvertTo-BarChart -InputFile "./Tests/HandRolledMonoCoverage.xml" -OutputFile "./_Packaging/HandRolledMonoCoverage.html"
 ```
+
+
+###    ConvertTo-Cobertura
+
+NAME
+
+```
+ConvertTo-Cobertura
+
+```
+SYNOPSIS
+
+Creates a Cobertura format report from other report formats.
+
+
+SYNTAX
+
+```
+ConvertTo-Cobertura [-XDocument] <XDocument> [[-OutputFile] <string>] [<CommonParameters>]
+
+ConvertTo-Cobertura [-InputFile] <string> [[-OutputFile] <string>] [<CommonParameters>]
+
+
+```
+DESCRIPTION
+
+Takes either OpenCover or classic NCover format input as an `XDocument`, as an argument or from the object
+pipeline.
+
+Writes the Cobertura report to the object pipeline as an `XDocument`, and optionally to a file.
+
+
+PARAMETERS
+#### `-XDocument <XDocument>` 
+Input as `XDocument` value
+
+```
+Required?                    true
+Position?                    1
+Default value
+Accept pipeline input?       true (ByValue)
+Accept wildcard characters?  false
+```
+
+#### `-InputFile <string>` 
+Input as file path
+
+```
+Required?                    true
+Position?                    1
+Default value
+Accept pipeline input?       true (ByValue)
+Accept wildcard characters?  false
+```
+
+#### `-OutputFile <string>` 
+Output as file path
+
+```
+Required?                    false
+Position?                    2
+Default value
+Accept pipeline input?       false
+Accept wildcard characters?  false
+```
+
+#### `<CommonParameters>` 
+This cmdlet supports the common parameters: Verbose, Debug,
+ErrorAction, ErrorVariable, WarningAction, WarningVariable,
+OutBuffer, PipelineVariable, and OutVariable. For more information, see
+about_CommonParameters (https:/go.microsoft.com/fwlink/?LinkID=113216).
+
+INPUTS
+```
+System.Xml.Linq.XDocument
+```
+Input as `XDocument` value
+
+```
+System.String
+```
+Input as file path
+
+
+OUTPUTS
+```
+System.Xml.Linq.XDocument
+```
+
+
+----------  EXAMPLE 1  ----------
+
+
+```
+ConvertTo-Cobertura -InputFile "./Tests/HandRolledMonoCoverage.xml" -OutputFile "./_Packaging/OpenCover.lcov"
+```
+
+
+###    ConvertTo-Lcov
+
+NAME
+
+```
+ConvertTo-Lcov
+
+```
+SYNOPSIS
+
+Creates an Lcov format report from other report formats.
+
+
+SYNTAX
+
+```
+ConvertTo-Lcov [-XDocument] <XDocument> [-OutputFile] <string> [<CommonParameters>]
+
+ConvertTo-Lcov [-InputFile] <string> [-OutputFile] <string> [<CommonParameters>]
+
+
+```
+DESCRIPTION
+
+Takes either OpenCover or classic NCover format input as an `XDocument`, as an argument or from the object
+pipeline. Writes the Lcov report to a file.
+
+
+PARAMETERS
+#### `-XDocument <XDocument>` 
+Input as `XDocument` value
+
+```
+Required?                    true
+Position?                    1
+Default value
+Accept pipeline input?       true (ByValue)
+Accept wildcard characters?  false
+```
+
+#### `-InputFile <string>` 
+Input as file path
+
+```
+Required?                    true
+Position?                    1
+Default value
+Accept pipeline input?       true (ByValue)
+Accept wildcard characters?  false
+```
+
+#### `-OutputFile <string>` 
+Output as file path
+
+```
+Required?                    true
+Position?                    2
+Default value
+Accept pipeline input?       false
+Accept wildcard characters?  false
+```
+
+#### `<CommonParameters>` 
+This cmdlet supports the common parameters: Verbose, Debug,
+ErrorAction, ErrorVariable, WarningAction, WarningVariable,
+OutBuffer, PipelineVariable, and OutVariable. For more information, see
+about_CommonParameters (https:/go.microsoft.com/fwlink/?LinkID=113216).
+
+INPUTS
+```
+System.Xml.Linq.XDocument
+```
+Input as `XDocument` value
+
+```
+System.String
+```
+Input as file path
+
+
+OUTPUTS
+```
+None
+```
+
+
+----------  EXAMPLE 1  ----------
+
+
+```
+ConvertTo-Lcov -InputFile "./Tests/HandRolledMonoCoverage.xml" -OutputFile "./_Packaging/OpenCover.lcov"
+```
+
+
+###    ConvertTo-NCover
+
+NAME
+
+```
+ConvertTo-NCover
+
+```
+SYNOPSIS
+
+Converts OpenCover format to NCover format.
+
+
+SYNTAX
+
+```
+ConvertTo-NCover [-XDocument] <XDocument> [[-OutputFile] <string>] [<CommonParameters>]
+
+ConvertTo-NCover [-InputFile] <string> [[-OutputFile] <string>] [<CommonParameters>]
+
+
+```
+DESCRIPTION
+
+Takes the OpenCover input either as an ``XDocument`` from the object pipeline or from a file.
+
+Writes the classic NCover report to the pipeline as an ``XDocument``, and, optionally, to a file.
+
+
+PARAMETERS
+#### `-XDocument <XDocument>` 
+Input as `XDocument` value
+
+```
+Required?                    true
+Position?                    1
+Default value
+Accept pipeline input?       true (ByValue)
+Accept wildcard characters?  false
+```
+
+#### `-InputFile <string>` 
+Input as file path
+
+```
+Required?                    true
+Position?                    1
+Default value
+Accept pipeline input?       true (ByValue)
+Accept wildcard characters?  false
+```
+
+#### `-OutputFile <string>` 
+Output as file path
+
+```
+Required?                    false
+Position?                    2
+Default value
+Accept pipeline input?       false
+Accept wildcard characters?  false
+```
+
+#### `<CommonParameters>` 
+This cmdlet supports the common parameters: Verbose, Debug,
+ErrorAction, ErrorVariable, WarningAction, WarningVariable,
+OutBuffer, PipelineVariable, and OutVariable. For more information, see
+about_CommonParameters (https:/go.microsoft.com/fwlink/?LinkID=113216).
+
+INPUTS
+```
+System.Xml.Linq.XDocument
+```
+Input as `XDocument` value
+
+```
+System.String
+```
+Input as file path
+
+
+OUTPUTS
+```
+System.Xml.Linq.XDocument
+```
+
+
+----------  EXAMPLE 1  ----------
+
+
+```
+$xml = ConvertTo-NCover -InputFile "./Tests/HandRolledMonoCoverage.xml" -OutputFile "./_Packaging/HandRolledMonoNCover.xml"
+```
+
+
+###    ConvertTo-XDocument
+
+NAME
+
+```
+ConvertTo-XDocument
+
+```
+SYNOPSIS
+
+Converts `[xml]` to `XDocument`.
+
+
+SYNTAX
+
+```
+ConvertTo-XDocument [-XmlDocument] <XmlDocument> [<CommonParameters>]
+
+
+```
+DESCRIPTION
+
+Takes an `[xml]` in and puts an `XDocument` to the object pipeline.
+
+
+PARAMETERS
+#### `-XmlDocument <XmlDocument>` 
+Input as `[xml]` value
+
+```
+Required?                    true
+Position?                    1
+Default value
+Accept pipeline input?       true (ByValue)
+Accept wildcard characters?  false
+```
+
+#### `<CommonParameters>` 
+This cmdlet supports the common parameters: Verbose, Debug,
+ErrorAction, ErrorVariable, WarningAction, WarningVariable,
+OutBuffer, PipelineVariable, and OutVariable. For more information, see
+about_CommonParameters (https:/go.microsoft.com/fwlink/?LinkID=113216).
+
+INPUTS
+```
+System.Xml.XmlDocument
+```
+Input as `[xml]` value
+
+
+OUTPUTS
+```
+System.Xml.Linq.XDocument
+```
+
+
+----------  EXAMPLE 1  ----------
+
+
+```
+$xd = [xml]"<Document />" | ConvertTo-XDocument
+```
+
+
+###    ConvertTo-XmlDocument
+
+NAME
+
+```
+ConvertTo-XmlDocument
+
+```
+SYNOPSIS
+
+Converts `XDocument` to `[xml]`.
+
+
+SYNTAX
+
+```
+ConvertTo-XmlDocument [-XDocument] <XDocument> [<CommonParameters>]
+
+
+```
+DESCRIPTION
+
+Takes an `XDocument` in and puts an `[xml]` to the object pipeline.
+
+
+PARAMETERS
+#### `-XDocument <XDocument>` 
+Input as `XDocument` value
+
+```
+Required?                    true
+Position?                    1
+Default value
+Accept pipeline input?       true (ByValue)
+Accept wildcard characters?  false
+```
+
+#### `<CommonParameters>` 
+This cmdlet supports the common parameters: Verbose, Debug,
+ErrorAction, ErrorVariable, WarningAction, WarningVariable,
+OutBuffer, PipelineVariable, and OutVariable. For more information, see
+about_CommonParameters (https:/go.microsoft.com/fwlink/?LinkID=113216).
+
+INPUTS
+```
+System.Xml.Linq.XDocument
+```
+Input as `XDocument` value
+
+
+OUTPUTS
+```
+System.Xml.XmlDocument
+```
+
+
+----------  EXAMPLE 1  ----------
+
+
+```
+Add-Accelerator -XDocument; $xd = [xdoc]::Load("./Tests/Sample1WithNCover.xml");  $xml = $xd | ConvertTo-XmlDocument
+
+```
+
+Adds `[xdoc]` the easy way first, then does the conversion
+
+###    Get-Accelerator
+
+NAME
+
+```
+Get-Accelerator
+
+```
+SYNOPSIS
+
+List all type abbreviations, like the built-in `[xml]` for `System.Xml.XmlDocument`.
+
+
+SYNTAX
+
+```
+Get-Accelerator [<CommonParameters>]
+
+
+```
+DESCRIPTION
+
+List all type abbreviations, like the built-in `[xml]` for `System.Xml.XmlDocument`.
+
+
+PARAMETERS
+#### `<CommonParameters>` 
+This cmdlet supports the common parameters: Verbose, Debug,
+ErrorAction, ErrorVariable, WarningAction, WarningVariable,
+OutBuffer, PipelineVariable, and OutVariable. For more information, see
+about_CommonParameters (https:/go.microsoft.com/fwlink/?LinkID=113216).
+
+INPUTS
+
+OUTPUTS
+```
+System.Collections.Hashtable
+```
+
+
+----------  EXAMPLE 1  ----------
+
+
+```
+$a = Get-Accelerator
+```
+
 
 ###    Invoke-AltCover
 
@@ -1616,5 +1479,149 @@ None
 Invoke-AltCover -XmlReport $x -OutputDirectory  $o -InputDirectory $i -AssemblyFilter "Adapter" -ReportFormat NCover -InformationAction Continue
 ```
 
+
+###    Write-OpenCoverDerivedState
+
+NAME
+
+```
+Write-OpenCoverDerivedState
+
+```
+SYNOPSIS
+
+Fills other values based on recorded visit count numbers.
+
+
+SYNTAX
+
+```
+Write-OpenCoverDerivedState [-XDocument] <XDocument> [-Coverlet] <SwitchParameter> [-Assembly] <string[]>
+[[-OutputFile] <string>] [<CommonParameters>]
+
+Write-OpenCoverDerivedState [-XDocument] <XDocument> [[-BranchOrdinal] {Offset | SL}] [[-OutputFile] <string>]
+[<CommonParameters>]
+
+Write-OpenCoverDerivedState [-InputFile] <string> [-Coverlet] <SwitchParameter> [-Assembly] <string[]>
+[[-OutputFile] <string>] [<CommonParameters>]
+
+Write-OpenCoverDerivedState [-InputFile] <string> [[-BranchOrdinal] {Offset | SL}] [[-OutputFile] <string>]
+[<CommonParameters>]
+
+
+```
+DESCRIPTION
+
+Adds or updates summary data and other computed items in the OpenCover format report.
+
+In `-Coverlet` mode, also fills in some of the gaps left by `coverlet`'s OpenCover dialect, particularly giving
+somewhat meaningful start and end column values for its line-based paradigm, as well as npath coverage and branch
+exits.
+
+
+PARAMETERS
+#### `-XDocument <XDocument>` 
+Input as `XDocument` value
+
+```
+Required?                    true
+Position?                    1
+Default value
+Accept pipeline input?       true (ByValue)
+Accept wildcard characters?  false
+```
+
+#### `-InputFile <string>` 
+Input as file path
+
+```
+Required?                    true
+Position?                    1
+Default value
+Accept pipeline input?       true (ByValue)
+Accept wildcard characters?  false
+```
+
+#### `-Coverlet <SwitchParameter>` 
+The data source was generated by `coverlet`, so needs more work doing.
+
+```
+Required?                    true
+Position?                    2
+Default value                False
+Accept pipeline input?       false
+Accept wildcard characters?  false
+```
+
+#### `-BranchOrdinal <BranchOrdinal>` 
+The data source was generated by `coverlet`, so needs more work doing.
+
+Possible values: Offset, SL
+
+```
+Required?                    false
+Position?                    2
+Default value                Offset
+Accept pipeline input?       false
+Accept wildcard characters?  false
+```
+
+#### `-Assembly <string[]>` 
+Assemblies to use for generating the output
+
+```
+Required?                    true
+Position?                    3
+Default value
+Accept pipeline input?       false
+Accept wildcard characters?  false
+```
+
+#### `-OutputFile <string>` 
+Output as file path
+
+```
+Required?                    false
+Position?                    3
+Default value
+Accept pipeline input?       false
+Accept wildcard characters?  false
+```
+
+#### `<CommonParameters>` 
+This cmdlet supports the common parameters: Verbose, Debug,
+ErrorAction, ErrorVariable, WarningAction, WarningVariable,
+OutBuffer, PipelineVariable, and OutVariable. For more information, see
+about_CommonParameters (https:/go.microsoft.com/fwlink/?LinkID=113216).
+
+INPUTS
+```
+System.Xml.Linq.XDocument
+```
+Input as `XDocument` value
+
+```
+System.String
+```
+Input as file path
+
+
+OUTPUTS
+```
+System.Xml.Linq.XDocument
+```
+
+
+----------  EXAMPLE 1  ----------
+
+```
+$xml = Write-OpenCoverComputedValues -InputFile "./_Reports/OpenCoverForPester/OpenCoverForPester.coverlet.xml" -Coverlet -Assembly $Assemblies -OutputFile "./_Packaging/OpenCoverForPester.coverlet.xml"
+```
+
+----------  EXAMPLE 2  ----------
+
+```
+$xml = Write-OpenCoverComputedValues -InputFile "./_Reports/OpenCoverForPester/OpenCoverForPester.xml"
+```
 
 
