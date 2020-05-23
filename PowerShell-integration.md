@@ -945,13 +945,14 @@ Invoke-AltCover [-Runner] <SwitchParameter> -RecorderDirectory <string> [-Cobert
 [<CommonParameters>]
 
 Invoke-AltCover [-AssemblyExcludeFilter <string[]>] [-AssemblyFilter <string[]>] [-AttributeFilter <string[]>]
-[-BranchCover <SwitchParameter>] [-CallContext <string[]>] [-CommandLine <string[]>] [-Defer <SwitchParameter>]
-[-Dependency <string[]>] [-DropReturnCode <SwitchParameter>] [-FileFilter <string[]>] [-InPlace <SwitchParameter>]
-[-InputDirectory <string[]>] [-Key <string[]>] [-LineCover <SwitchParameter>] [-LocalSource <SwitchParameter>]
-[-MethodFilter <string[]>] [-MethodPoint <SwitchParameter>] [-OutputDirectory <string[]>] [-PathFilter <string[]>]
-[-ReportFormat {NCover | OpenCover}] [-Save <SwitchParameter>] [-ShowGenerated <SwitchParameter>] [-ShowStatic
-{KeepHidden | Mark | Reveal}] [-Single <SwitchParameter>] [-SourceLink <SwitchParameter>] [-StrongNameKey
-<string>] [-SymbolDirectory <string[]>] [-TypeFilter <string[]>] [-VisibleBranches <SwitchParameter>] [-XmlReport
+[-AttributeTopLevel <string[]>] [-BranchCover <SwitchParameter>] [-CallContext <string[]>] [-CommandLine
+<string[]>] [-Defer <SwitchParameter>] [-Dependency <string[]>] [-DropReturnCode <SwitchParameter>] [-FileFilter
+<string[]>] [-InPlace <SwitchParameter>] [-InputDirectory <string[]>] [-Key <string[]>] [-LineCover
+<SwitchParameter>] [-LocalSource <SwitchParameter>] [-MethodFilter <string[]>] [-MethodPoint <SwitchParameter>]
+[-MethodTopLevel <string[]>] [-OutputDirectory <string[]>] [-PathFilter <string[]>] [-ReportFormat {NCover |
+OpenCover}] [-Save <SwitchParameter>] [-ShowGenerated <SwitchParameter>] [-ShowStatic {KeepHidden | Mark |
+Reveal}] [-Single <SwitchParameter>] [-SourceLink <SwitchParameter>] [-StrongNameKey <string>] [-SymbolDirectory
+<string[]>] [-TypeFilter <string[]>] [-TypeTopLevel <string[]>] [-VisibleBranches <SwitchParameter>] [-XmlReport
 <string>] [-ZipFile <SwitchParameter>] [<CommonParameters>]
 
 Invoke-AltCover [-Version] <SwitchParameter> [<CommonParameters>]
@@ -1227,6 +1228,39 @@ Accept wildcard characters?  false
 
 #### `-AttributeFilter <string[]>` 
 Attribute names to exclude from instrumentation
+
+```
+Required?                    false
+Position?                    named
+Default value
+Accept pipeline input?       false
+Accept wildcard characters?  false
+```
+
+#### `-AttributeTopLevel <string[]>` 
+Attributes to mark a type as "top level"
+
+```
+Required?                    false
+Position?                    named
+Default value
+Accept pipeline input?       false
+Accept wildcard characters?  false
+```
+
+#### `-TypeTopLevel <string[]>` 
+Names to mark a type as "top level"
+
+```
+Required?                    false
+Position?                    named
+Default value
+Accept pipeline input?       false
+Accept wildcard characters?  false
+```
+
+#### `-MethodTopLevel <string[]>` 
+Names to mark a function as "top level"
 
 ```
 Required?                    false

@@ -30,6 +30,9 @@ And if you want more control over what happens to the files, then is is still po
 * `/p:AltCoverMethodFilter=`"pipe '|' separated list of names"
 * `/p:AltCoverAttributeFilter=`"pipe '|' separated list of names"
 * `/p:AltCoverPathFilter=`"pipe '|' separated list of file path regexes"
+* `/p:AltCoverAttributeTopLevel=`"pipe '|' separated list of attribute regexs"
+* `/p:AltCoverTypeTopLevel=`"pipe '|' separated list of typename regexs"
+* `/p:AltCoverMethodTopLevel=`"pipe '|' separated list of method name regexs"
 * `/p:AltCoverCallContext=`"pipe '|' separated list of names or numbers"
 * `/p:AltCoverStrongNameKey=`"path to default strong-name key for assemblies"
 * `/p:AltCoverXmlReport=`"path to the xml report" default: `coverage.xml` in the project directory)
