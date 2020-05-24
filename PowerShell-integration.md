@@ -46,8 +46,8 @@ Add-Accelerator [[-XDocument] <SwitchParameter>] [-Accelerator <SwitchParameter>
 ```
 DESCRIPTION
 
-Add one or more type abbreviations, like the built-in `[xml]` for `System.Xml.XmlDocument`. Two common
-abbreviations are supplied as switch parameters, and then others can be added free-form.
+Extends the built-in set of type abbreviations with user declared ones. Two common abbreviations are supplied as
+switch parameters, and then others can be added free-form.
 
 
 PARAMETERS
@@ -897,7 +897,7 @@ Get-Accelerator [<CommonParameters>]
 ```
 DESCRIPTION
 
-List all type abbreviations, like the built-in `[xml]` for `System.Xml.XmlDocument`.
+Reports all currently available type abbreviations, both system- and user- defined.
 
 
 PARAMETERS
