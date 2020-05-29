@@ -4,7 +4,7 @@ These are the most immediately useful pages for getting started
 
 * [Quick-start guide](QuickStart-Guide)
 * [FAQ](FAQ)
-* [`dotnet test` integration](https://stevegilham.github.io/altcover%60dotnet-test%60-integration)
+* [`dotnet test` integration](https://stevegilham.github.io/altcover/%60dotnet-test%60-integration)
 * [General usage/how-to](https://stevegilham.github.io/altcover/Usage)
 * [MSBuild tasks](https://stevegilham.github.io/altcover/MSBuild-tasks)
 * [PowerShell tools for coverage reports](https://stevegilham.github.io/altcover/PowerShell-integration)
