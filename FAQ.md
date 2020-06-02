@@ -31,4 +31,4 @@ If that variable isn't set by your install, then you can make it a part of the p
 
 **I do "Instrument now, test later" style coverage gathering, and I get zero CRAP scores.**
 
-Yes, coverage percentages, and any quantities derived from those percentages, are not computed in the end-of-process handler.  Use a "runner" mode to perform those calculations in their own process, or use the `Write-OpenCoverDerivedState` cmdlet (or the underlying Toolkit API `[AltCover.OpenCover.PostProcess](https://stevegilham.github.io/altcover/AltCover.Toolkit/OpenCover-fsapidoc)`) which extracts just that step of the "runner" operations.
+Yes, coverage percentages, and any quantities derived from those percentages, are not computed in the end-of-process handler.  Use a "runner" mode to perform those calculations in their own process, or use the `Write-OpenCoverDerivedState` cmdlet (or the underlying Toolkit API [`AltCover.OpenCover.PostProcess`](https://stevegilham.github.io/altcover/AltCover.Toolkit/OpenCover-fsapidoc)) which extracts just that step of the "runner" operations.
