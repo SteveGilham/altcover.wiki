@@ -21,7 +21,7 @@ This is closest in style to running with OpenCover or the old NCover, and is suf
 Disadvantages
 * doesn't work well for `dotnet` because the exit handler has much less time to operate
 * doesn't work at all for `dotnet test` because the instrumented assemblies are somewhere else
-* **only a subset of OpenCover format** (sufficient for use with coveralls.io and ReportGenerator) is produced
+* **only a subset of OpenCover format** (sufficient for basic use with coveralls.io and ReportGenerator) is produced
 
 ### Instrument now, test later, classic mode
 
