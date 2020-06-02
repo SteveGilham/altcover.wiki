@@ -27,3 +27,8 @@ In its current incarnation, having GTK+3 installed on your machine and in your P
 Also, GTK+ needs the `GSETTINGS_SCHEMA_DIR` environment variable set to pick up standard assets.
 
 If that variable isn't set by your install, then you can make it a part of the process-level environment, by command-line argument `--schemadir=path-of-schema-directory` -- that value will be saved into the application configuration for later uses. For GTK+ installed as above on a vanilla 64-bit system, the appropriate path is `C:\msys64\mingw64\share\glib-2.0\schemas`
+
+
+**I do "Instrument now, test later" style coverage gathering, and I get zero CRAP scores.**
+
+Yes, coverage percentages, and any quantities derived from those percentages, are not computed in the end-of-process handler.  Use a "runner" mode to perform those calculations in their own process, or use the `Write-OpenCoverDerivedState` cmdlet which extracts just that step of the "runner" operations.
