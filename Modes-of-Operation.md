@@ -33,7 +33,7 @@ This is sufficient for moderately large coverage sets in the full .net framework
 Disadvantages
 * doesn't work well for `dotnet` because the exit handler has much less time to operate
 * sort-of works for `dotnet test` because the instrumented assemblies can be copied back into place for testing as a separate manual step
-* only a subset of OpenCover format (sufficient for use with coveralls.io and ReportGenerator) is produced
+* only a subset of OpenCover format (sufficient for basic use with coveralls.io and ReportGenerator) is produced
 
 ### Instrument and test now, runner mode
 
