@@ -14,12 +14,12 @@ This can be done as a single step in the "Instrument and test now, classic mode"
 C:\projects\altcover\_Binaries\AltCover\Debug+AnyCPU\AltCover.exe  /sn=C:\projects\altcover\Build\SelfTest.snk -s=Adapter -s=Mono -s=\.Recorder -s=Sample -s=nunit -e=Tests -t=System. -t=Sample3\.Class2 /o=./__UnitTestWithAltCover -x=C:\projects\altcover\_Reports\UnitTestWithAltCover.xml -- "C:\projects\altcover\packages\NUnit.ConsoleRunner.3.8.0\tools\nunit3-console.exe" "--noheader" "--labels=All" "--work=." "--result=./_Reports/UnitTestWithAltCoverReport.xml" "C:\projects\altcover\_Binaries\AltCover.Tests\Debug+AnyCPU\__UnitTestWithAltCover\AltCover.Tests.dll" "C:\projects\altcover\_Binaries\AltCover.Tests\Debug+AnyCPU\__UnitTestWithAltCover\Sample2.dll" 
 ```
 
-Note though that in `--opencover` mode this just fills in the visit counts, and does not compute the derived quantities (percentage visited, CRAP score and the like), whether you do it in one line or two, because this is all being done in the short time window allotted to a Process Exit handler. 
+Note though that for the default OpenCover format output, this just fills in the visit counts, and does not compute the derived quantities (percentage visited, CRAP score and the like), whether you do it in one line or two, because this is all being done in the short time window allotted to a Process Exit handler. 
 
 ## Unit testing the .net framework/mono build with the "Runner" option
 This is an example of "Instrument now, test later, runner mode" use.  It's similar to the above, but instead of handling the coverage in-memory in the unit test process, it gets written to file, and is processed by the enclosing AltCover instance
 ```
-C:\projects\altcover\_Binaries\AltCover\Debug+AnyCPU\AltCover.exe --opencover /sn=C:\projects\altcover\Build\SelfTest.snk -s=Adapter -s=Mono -s=\.Recorder -s=Sample -s=nunit -e=Tests -t=System. -t=Sample3\.Class2 /o=./__UnitTestWithAltCoverRunner -x=C:\projects\altcover\_Reports\UnitTestWithAltCoverRunner.xml
+C:\projects\altcover\_Binaries\AltCover\Debug+AnyCPU\AltCover.exe /sn=C:\projects\altcover\Build\SelfTest.snk -s=Adapter -s=Mono -s=\.Recorder -s=Sample -s=nunit -e=Tests -t=System. -t=Sample3\.Class2 /o=./__UnitTestWithAltCoverRunner -x=C:\projects\altcover\_Reports\UnitTestWithAltCoverRunner.xml
 C:\projects\altcover\_Binaries\AltCover\Debug+AnyCPU\AltCover.exe  Runner -x C:\projects\altcover\packages\NUnit.ConsoleRunner.3.8.0\tools\nunit3-console.exe -r C:\projects\altcover\_Binaries\AltCover.Tests\Debug+AnyCPU\__UnitTestWithAltCoverRunner -w . --  --labels=All --noheader --work=. --result=./_Reports/UnitTestWithAltCoverRunnerReport.xml "C:\projects\altcover\_Binaries\AltCover.Tests\Debug+AnyCPU\__UnitTestWithAltCoverRunner\AltCover.Tests.dll" "C:\projects\altcover\_Binaries\AltCover.Tests\Debug+AnyCPU\__UnitTestWithAltCoverRunner\Sample2.dll"
 ```
 This is probably the simplest approach for the classic framework or mono use cases if you want the full OpenCover format options.
@@ -27,7 +27,7 @@ This is probably the simplest approach for the classic framework or mono use cas
 ## Unit testing the `dotnet` build with the "Runner" option
 This is an example of "Instrument now, test later, runner mode" use
 ```
-[00:08:13] C:\Program Files\dotnet\dotnet.EXE    C:\projects\altcover\_Binaries\AltCover\Release+AnyCPU\netcoreapp2.0\AltCover.dll --single --opencover  -s=Adapter -s=Mono -s=\.Recorder -s=Sample -s=nunit -e=Tests -t=System. -t=Sample3\.Class2  -x "C:\projects\altcover\_Reports\UnitTestWithAltCoverCoreRunner.xml" /o "C:\projects\altcover\Tests\_Binaries\AltCover.Tests\Debug+AnyCPU\netcoreapp2.0"
+[00:08:13] C:\Program Files\dotnet\dotnet.EXE    C:\projects\altcover\_Binaries\AltCover\Release+AnyCPU\netcoreapp2.0\AltCover.dll --single   -s=Adapter -s=Mono -s=\.Recorder -s=Sample -s=nunit -e=Tests -t=System. -t=Sample3\.Class2  -x "C:\projects\altcover\_Reports\UnitTestWithAltCoverCoreRunner.xml" /o "C:\projects\altcover\Tests\_Binaries\AltCover.Tests\Debug+AnyCPU\netcoreapp2.0"
 [00:08:15] C:\Program Files\dotnet\dotnet.EXE    C:\projects\altcover\_Binaries\AltCover\Release+AnyCPU\netcoreapp2.0\AltCover.dll Runner -x "dotnet" -r "C:\projects\altcover\Tests\_Binaries\AltCover.Tests\Debug+AnyCPU\netcoreapp2.0" -- test --no-build --configuration Debug --verbosity normal C:\projects\altcover\Tests\altcover.tests.core.fsproj
 ```
 This one exploits the way that I've redirected the `$(OutputDirectory)` in the project to be relative to `$(SolutionDir)` (`#include` rant about how `dotnet` means you can't have the source tree being read-only) and instruments from the solution build to the project build (so as to avoid `--inplace` issues).
@@ -77,13 +77,13 @@ C:\Program Files\dotnet\dotnet.EXE  test  -v n /p:AltCover=true
 
 ## Using `dotnet altcover` in "Instrument now, test later, runner mode"
 ```
-C:\Program Files\dotnet\dotnet.EXE  altcover   --opencover --inplace -x "C:\projects\altcover\_Reports\DotnetCLIIntegration.xml" -i "C:\projects\altcover\_DotnetCLITest\_Binaries\Sample4\Debug+AnyCPU\netcoreapp2.0"
+C:\Program Files\dotnet\dotnet.EXE  altcover  --inplace -x "C:\projects\altcover\_Reports\DotnetCLIIntegration.xml" -i "C:\projects\altcover\_DotnetCLITest\_Binaries\Sample4\Debug+AnyCPU\netcoreapp2.0"
 C:\Program Files\dotnet\dotnet.EXE  altcover   Runner -x "dotnet" -r "C:\projects\altcover\_DotnetCLITest\_Binaries\Sample4\Debug+AnyCPU\netcoreapp2.0" -- test --no-build --configuration Debug 
 ```
 
 ## Using the global `altcover` in "Instrument now, test later, runner mode"
 ```
-altcover  --opencover --inplace -x "C:\projects\altcover\_Reports\DotnetGlobalIntegration.xml" -i "C:\projects\altcover\_DotnetGlobalTest\_Binaries\Sample4\Debug+AnyCPU\netcoreapp2.0"
+altcover  --inplace -x "C:\projects\altcover\_Reports\DotnetGlobalIntegration.xml" -i "C:\projects\altcover\_DotnetGlobalTest\_Binaries\Sample4\Debug+AnyCPU\netcoreapp2.0"
 altcover  Runner -x "dotnet" -r "C:\projects\altcover\_DotnetGlobalTest\_Binaries\Sample4\Debug+AnyCPU\netcoreapp2.0" -- test --no-build --configuration Debug 
 ```
 
