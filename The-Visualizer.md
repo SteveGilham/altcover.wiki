@@ -34,6 +34,8 @@ The source is rendered by default in grey-on-whitesmoke; covered sequence-points
 
 With the `--showstatic` option, normally ignored code like auto-properties is shown in the report, and if not covered will appear as black, and with the `--showGenerated` option other code marked as `[GeneratedCode]` or `[CompilerGenerated]` shows as gold if not covered.
 
+![Annotated v6.6 - static and generated code](images/Annotation66a.png)
+
 #### GTK
 
 The source is rendered by default in silver-on-white; covered sequence-points are painted a dark grey on pale green, and then uncovered code is painted in red-on-white.
