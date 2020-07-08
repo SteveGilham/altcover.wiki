@@ -4,7 +4,7 @@ The first version, a Framework/Mono executable, launched in release 3.5.580, and
 
 ![GTK#-based visualizer](images/Screenshot-GTK.png)
 
-A GTK+3/.net core based version was added in release 4.0.618; it's a straight port of (shares much of its code with, with mostly minor GTK API changes from) the original.  Now in release 7.1.780, this has been replaced with a version based on the AvaloniaUI cross-platform toolkit
+A GTK+3/.net core based version was added in release 4.0.618; now in release 7.1.780, this has been replaced with a version based on the AvaloniaUI cross-platform toolkit
 
 ![Avalonia-based visualizer](images/Screenshot-Avalonia.png)
 
