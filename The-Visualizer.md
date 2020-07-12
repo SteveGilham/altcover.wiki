@@ -1,12 +1,14 @@
 A stand-alone GUI application to show what's in your NCover or OpenCover format output.
 
-The first version, a Framework/Mono executable, launched in release 3.5.580, and was part of the original c.2010 work, using GTK#, 
+This is provided as a `dotnet` global tool in the `altcover.visualizer` package, which from release 7.1.780 is based on the AvaloniaUI cross-platform toolkit
+
+![Avalonia-based visualizer](images/Screenshot-Avalonia.png)
+
+and also, as the legacy original Framework/Mono+GTK# executable that derives from the original c.2010 work, provided in the `altcover` package.
 
 ![GTK#-based visualizer](images/Screenshot-GTK.png)
 
-[A GTK+3/.net core based version](#obsoleted) was added in release 4.0.618; now in release 7.1.780, this has been replaced with a version based on the AvaloniaUI cross-platform toolkit
-
-![Avalonia-based visualizer](images/Screenshot-Avalonia.png)
+[A GTK+3/.net core based version](#obsoleted) was added in release 4.0.618; but this is now considered obsolete
 
 ## User Guide
 
@@ -14,13 +16,11 @@ Here's the simple naming of parts
 
 ![Annotated](images/Annotated.png)
 
-The tool-bar items are stock GTK in the GTK version, including the recently accessed list drop-down as part of the file open button.  The Refresh option is there for reloading the file you're currently examining e.g. after doing another test run. Unfortunately, the APIs aren't there to restrict the GTK font chooser to monospace fonts, so choose wisely (the default is "Monospace Normal 10" to select the default monospace font) -- AvaloniaUI currently does not offer a font selection dialog, so stays with the default.
+The recently accessed list is a drop-down for quick access to coverage files of current interest.  The Refresh option is there for reloading the file you're currently examining e.g. after doing another test run.
 
 The tree view opens with just the node for the coverage file shown.  Drill down to the method of interest and double-click to load the appropriate source file.
 
-![Annotated v6.6 - icons](images/Annotation66.png)
-
-This shows the virtual groupings for modules (classes that only contain classes, so have no presence in the XML reports) and for properties (`get_` and/or `set_`), and separately the grouping icon for events (`add_` and/or `remove_`); also where a type is just a function (i.e. only has an `Invoke` method), the separate icon for that.
+The tree view shows the structure of the assemblies in the report, including virtual groupings for modules (classes that only contain classes, so have no presence in the XML reports), (as seen in the inset) for properties (`get_` and/or `set_`), and for events (`add_` and/or `remove_`).  Also where a type is just a function (i.e. only has an `Invoke` method), there is separate icon for that.
 
 ### Colouring
 
@@ -36,15 +36,21 @@ With the `--showstatic` option, normally ignored code like auto-properties is sh
 
 ![Annotated v6.6 - static and generated code](images/Annotation66a.png)
 
+For purposes of demonstration, one test method here has been manually decorated with the `[GeneratedCode]` attribute; if the system under test uses code generation, marking it as such should be standard practice.
+
 #### GTK
 
-The source is rendered by default in silver-on-white; covered sequence-points are painted a dark grey on pale green, and then uncovered code is painted in red-on-white.
+As it makes use of a more mature toolkit, this version of the visualizer offers some extra functionality.
 
-With the `--showstatic` option, normally ignored code like auto-properties is shown in the report, and if not covered will appear as inverted colour, and with the `--showGenerated` option other code marked as `[GeneratedCode]` or `[CompilerGenerated]` shows as a yellow background if not covered.
+* a choice of the font for source display, with an extra toolbar icon to open a font selection dialog : unfortunately, the APIs aren't there to restrict the GTK font chooser to monospace fonts, so choose wisely (the default is "Monospace Normal 10")
+* the ability to colour background as well as foreground for formatted text
+* more standard widgets (like the all in one open file dialog  + dropdown list button, and toolbar buttons with built-in stock icons for standardised operations)
+
+The source is rendered by default in grey-on-whitesmoke; covered sequence-points are painted a medium blue on pale green, and then uncovered code is painted in red-on-white.
+
+With the `--showstatic` option, normally ignored code like auto-properties is shown in the report, and if not covered will appear as white smoke on black, and with the `--showGenerated` option other code marked as `[GeneratedCode]` or `[CompilerGenerated]` shows as grey on gold if not covered.
 
 ![Annotated v6.6 - static and generated code](images/Annotation66b.png)
-
-For purposes of demonstration, one test method has been manually decorated with the `[GeneratedCode]` attribute; if the system under test uses code generation, marking it as such should be standard practice.
 
 ### Configuration
 
@@ -61,13 +67,13 @@ Configuration information -- screen size and location, recently accessed list, s
 ...
 </AltCover.Visualizer>
 ```
-Font names can be manually edited in as an unsupported operation; if the `<Font />` tag doesn't exist, insert it ahead of `<Geometry />`.
+Font names in the format "font-face" (e.g. `<Font>Fira Code</Font>`) can be manually edited in as an unsupported operation; if the `<Font />` tag doesn't exist, insert it ahead of `<Geometry />`.
 
 Command-line option `-r` clears the existing recent file list; `-g` clears the existing stored size and location.
 
 ## Obsoleted
 
-A GTK+3/.net core based version was added in release 4.0.618; it's a straight port of (shares much of its code with, with mostly minor GTK API changes from) the original.
+A GTK+3/.net core based version was added in release 4.0.618; it's a straight port of (shares much of its code with, with just GTK API changes from) the original.
 
 ![GTK3-based visualizer](images/Screenshot-GTK3.png)
 
