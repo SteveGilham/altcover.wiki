@@ -12,6 +12,7 @@ These are the most immediately useful pages for getting started
 * [The utilities APIs](https://stevegilham.github.io/altcover/AltCover.Toolkit) -- behind the PowerShell
 * [Fake and Cake integration](https://stevegilham.github.io/altcover/Fake-and-Cake-integration)
 * [The `AltCover.Fake` package](https://stevegilham.github.io/altcover/AltCover.Fake.DotNet.Testing.AltCover/)
+* [Visualizer tool](https://github.com/SteveGilham/altcover/wiki/The-Visualizer) for displaying coverage results
 
 ## Legacy documentation (Obsolete)
 
