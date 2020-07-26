@@ -38,6 +38,14 @@ With the `--showstatic` option, normally ignored code like auto-properties is sh
 
 For purposes of demonstration, one test method here has been manually decorated with the `[GeneratedCode]` attribute; if the system under test uses code generation, marking it as such should be standard practice.
 
+From v7.1.783, this visualizer version also offers some limited font selection for source display
+
+![Tool-bar with font selection icon](images/FontSelection.png)
+
+* On Windows, this uses the native `FontChooser()` API, restricting to monospace fonts  (the default is "Courier New Normal 10")
+* Otherwise if the Tcl/Tk `wish` shell (assumed to be Tcl/Tk v8.6 or later) is on the `PATH`, the toolbar-icon is also shown.  In the latter case, this spawns `wish` as a separate process to use its cross-platform font selection support; terminating the process when either a font selection is made (e.g. via `Ok`or `Apply`), or the selection dialog is dismissed.  There are no APIs there to restrict the GTK font chooser to monospace fonts, so choose wisely (the default is "Monospace Normal 10")
+
+
 #### GTK
 
 As it makes use of a more mature toolkit, this version of the visualizer offers some extra functionality.
@@ -60,14 +68,68 @@ Configuration information -- screen size and location, recently accessed list, s
 <?xml version="1.0" encoding="utf-8"?>
 <AltCover.Visualizer>
   <CoveragePath>...folder of last coverage file opened...</CoveragePath>
-  <Font>...font name...</Font>
+  <Font>...font specification...</Font>
   <Geometry x="###" y="###" width="###" height="###" />
   <RecentlyOpened>...file...</RecentlyOpened>
   <RecentlyOpened>...file...</RecentlyOpened>
 ...
 </AltCover.Visualizer>
 ```
-Font names in the format "font-face" (e.g. `<Font>Fira Code</Font>`) can be manually edited in as an unsupported operation; if the `<Font />` tag doesn't exist, insert it ahead of `<Geometry />`.
+For backwards compatibility with the GTK-based visualizer, font selections are stored in the textual representation of a Pango font definition, in the format `font face[,] [token [token [token...]]] [size] [@variations]`.  The comma is required if the font name contains a space-sparated string that could be interpreted as a valid descriptive token.
+
+Valid token values for weight are
+* Thin
+* Ultra-Light
+* Extra-Light
+* Light
+* Semi-Ligh
+* Demi-Light
+* Book
+* Regular
+* Normal
+* Medium
+* Semi-Bold
+* Demi-Bold
+* Bold
+* Ultra-Bold
+* Extra-Bold
+* Heavy
+* Black
+* Ultra-Heavy
+* Extra-Heavy
+* Ultra-Black
+* Extra-Black
+
+The Tcl/Tk font representation flattens everything lighter to "Normal", and everything above to "Bold"
+
+Valid slope values are
+* Roman
+* Oblique
+* Italic
+
+Functionally, "Oblique" and "Italic" are equivalent.
+
+Valid but ignored Pango tokens are
+* any trailing "@variations"
+* Small-Caps
+* Ultra-Condensed
+* Extra-Condensed
+* Condensed
+* Semi-Condensed
+* Semi-Expanded
+* Expanded
+* Extra-Expanded
+* Ultra-Expanded
+* Not-Rotated
+* South
+* Upside-Down
+* North
+* Rotated-Left
+* East
+* Rotated-Right
+* West
+
+If the `<Font />` tag doesn't exist, insert it ahead of `<Geometry />`.
 
 Command-line option `-r` clears the existing recent file list; `-g` clears the existing stored size and location.
 
