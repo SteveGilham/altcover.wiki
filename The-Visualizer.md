@@ -43,7 +43,7 @@ From v7.1.783, this visualizer version also offers some limited font selection f
 ![Tool-bar with font selection icon](images/FontSelection.png)
 
 * On Windows, this uses the native `FontChooser()` API, restricting to monospace fonts  (the default is "Courier New Normal 10")
-* Otherwise if the Tcl/Tk `wish` shell (assumed to be Tcl/Tk v8.6 or later) is on the `PATH`, the toolbar-icon is also shown.  In the latter case, this spawns `wish` as a separate process to use its cross-platform font selection support; terminating the process when either a font selection is made (e.g. via `Ok`or `Apply`), or the selection dialog is dismissed.  There are no APIs there to restrict the GTK font chooser to monospace fonts, so choose wisely (the default is "Monospace Normal 10")
+* Otherwise if the Tcl/Tk `wish` shell (assumed to be Tcl/Tk v8.6 or later) is on the `PATH`, the toolbar-icon is also shown.  In the latter case, this spawns `wish` as a separate process to use its cross-platform font selection support; terminating the process when either a font selection is made (e.g. via `Ok`or `Apply`), or the selection dialog is dismissed.  There are no APIs there to restrict the font chooser to monospace fonts, so choose wisely (the default is "Monospace Normal 10")
 
 
 #### GTK
