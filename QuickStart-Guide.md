@@ -45,7 +45,9 @@ cd <Unit Test project $(OutputDir)>
 <path to>/AltCover.exe
 cd ./__Instrumented
 ```
-and run unit tests against the files there
+and run unit tests against the files there.
+
+Under some versions of Mono on non-Windows platforms, with old-school projects, the default values of `--debug:full` or `--debug:pdbonly` generate no symbols from F# projects -- and without symbols, such assemblies cannot be instrumented.  Unlike with C# projects, where the substitution appears to be automatic, to use the necessary `--debug:portable` option involves explicitly hand editing the old-school `.fsproj` file to have `<DebugType>portable</DebugType>`. 
 
 # But what about ... ?
 
