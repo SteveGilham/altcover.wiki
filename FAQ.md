@@ -22,7 +22,9 @@ The `Mono.Cecil` library used to instrument the assembles does not read the non-
 
 **The global tool visualizer doesn't seem to work.  What gives?**
 
-In its current incarnation, having GTK+3 installed on your machine and in your PATH is a pre-req. For Windows, this requires jumping through a few hoops, see e.g. [https://github.com/GtkSharp/GtkSharp/wiki/Installing-Gtk-on-Windows](https://github.com/GtkSharp/GtkSharp/wiki/Installing-Gtk-on-Windows)
+tl;dr version -- Upgrade to the latest version (7.1.780 or later).  
+
+For the previous implementation, having GTK+3 installed on your machine and in your PATH was a pre-req. For Windows, this requires jumping through a few hoops, see e.g. [https://github.com/GtkSharp/GtkSharp/wiki/Installing-Gtk-on-Windows](https://github.com/GtkSharp/GtkSharp/wiki/Installing-Gtk-on-Windows)
 
 Also, GTK+ needs the `GSETTINGS_SCHEMA_DIR` environment variable set to pick up standard assets.
 
