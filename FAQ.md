@@ -1,4 +1,4 @@
-++++**How do I tell which test covered which line, like with OpenCover's `coverbytest` option?**
+++++ **How do I tell which test covered which line, like with OpenCover's `coverbytest` option?**
 
 The `--callContext` command line option (or equivalently named parameter for other means of invocation) does this, and in a more general fashion.
 
