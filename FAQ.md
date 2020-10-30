@@ -1,3 +1,15 @@
+**How do I tell which test covered which line, like with OpenCover's `coverbytest` option?**
+
+The `--callContext` command line option (or equivalently named parameter for other means of invocation) does this, and in a more general fashion.
+
+To track all unit tests, use the attribute name in square brackets option, giving your unit test framework's attribute, like `[Test]`, `[Fact]`, `[TestMethod]`, or whatever.
+To track a subset of tests, either mark them with a custom attribute, or give an explicit list of test method names (either by multiple `--callContext` options for the command line, a `|` separated list for `MSBuild` or `dotnet test`, or as an appropriately typed collection of names for everything else)
+For integration test cases, where the focus is what happens per API call, track the API methods either by name or a common attribute
+For integration test cases, where test steps can be marked against wall clock time, e.g. finding what is covered by a user operation that causes a sequence of API calls, use the timer interval option to match visits with test steps.
+
+* Method and attribute name matches are exact (apart from the optional `Attribute` part of an attribute type name), not wild-card or regex based.
+* Branch visits are also tracked
+
 **I only have .net core 3 or above on my machine -- how do I get things to work?**
 
 Upgrade to v6.5 or later.  From v5.3, the global tools should work anyway.
