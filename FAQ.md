@@ -1,4 +1,4 @@
-#### **If I do `dotnet test my.sln` how do I get separate coverage files for each test project? **
+#### **If I do `dotnet test my.sln` how do I get separate coverage files for each test project?**
 
 As of release v7.1.795, if you include the literal $(ProjectName) in the report file path, then that will be explicitly replaced, in the circumstances that MSBuild hasn't done so already, so, for example:  
 ```
