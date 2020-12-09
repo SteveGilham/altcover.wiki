@@ -8,7 +8,7 @@ These are the most immediately useful pages for getting started
 * [General usage/how-to](https://stevegilham.github.io/altcover/Usage)
 * [MSBuild tasks](https://stevegilham.github.io/altcover/AltCover/Tasks-fsapidoc)
 * [PowerShell tools for coverage reports](https://stevegilham.github.io/altcover/PowerShell-integration)
-* [The core in-process API](https://stevegilham.github.io/altcover/AltCover/)
+* [The core in-process API](https://stevegilham.github.io/altcover/AltCover.Engine/)
 * [The utilities APIs](https://stevegilham.github.io/altcover/AltCover.Toolkit) -- behind the PowerShell
 * [Fake and Cake integration](https://stevegilham.github.io/altcover/Fake-and-Cake-integration)
 * [The `AltCover.Fake` package](https://stevegilham.github.io/altcover/AltCover.Fake.DotNet.Testing.AltCover/)
