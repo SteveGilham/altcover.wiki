@@ -13,6 +13,7 @@ These are the most immediately useful pages for getting started
 * [Fake and Cake integration](https://stevegilham.github.io/altcover/Fake-and-Cake-integration)
 * [The `AltCover.Fake` package](https://stevegilham.github.io/altcover/AltCover.Fake.DotNet.Testing.AltCover/)
 * [Visualizer tool](https://github.com/SteveGilham/altcover/wiki/The-Visualizer) for displaying coverage results
+* [Monitor API](https://stevegilham.github.io/altcover/AltCover.Monitor) for displaying coverage from tests in real time
 
 ## Legacy documentation (Obsolete)
 
