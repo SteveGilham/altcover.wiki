@@ -2,7 +2,7 @@
 
 As of release v7.1.795, if you include the literal $(ProjectName) in the report file path, then that will be explicitly replaced, in the circumstances that MSBuild hasn't done so already, so, for example:  
 ```
-/p:AltCoverXmlReport=/_temp/$(ProjectName).coverage.xml
+/p:AltCoverReport=/_temp/$(ProjectName).coverage.xml
 ```
 will drop a set of distinctly named files into the temporary folder.
 
