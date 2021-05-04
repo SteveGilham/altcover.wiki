@@ -1,6 +1,6 @@
 #### **How do I get my F# `inline` functions to show whether they are partly or fully covered?**
 
-Unfortunately, the only way is to do the coverage runs with the `inline` declaration conditionally commented out.  The inlined code is just added to the call site, with no debug reference to the original source location.  Nor is there any indication in the IL that a function was declared `inline`, so it can't be optionally suppressed in the way that e.g. automatic properties are.
+Unfortunately, the only way is to do the coverage runs with the `inline` declaration conditionally commented out.  The inlined code is just added to the call site, with no debug reference to the original source location.  Nor is there any indication in the IL that a function was declared `inline`, so it can't be optionally suppressed in the way that e.g. automatic properties are.  See also https://github.com/dotnet/fsharp/issues/9176
 
 #### **If I do `dotnet test my.sln` how do I get separate coverage files for each test project?**
 
