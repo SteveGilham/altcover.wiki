@@ -1,3 +1,7 @@
+#### **How do I get my F# `inline` functions to show whether they are partly or fully covered?**
+
+Unfortunately, the only way is to do the coverage runs with the `inline` declaration conditionally commented out.  The inlined code is just added to the sequence point containing the call site, with no reference back to the original source location.  Nor is there any indication in the IL that a function was declared `inline`, so it can't be optionally suppressed in the way that e.g. automatic properties are.
+
 #### **If I do `dotnet test my.sln` how do I get separate coverage files for each test project?**
 
 As of release v7.1.795, if you include the literal $(ProjectName) in the report file path, then that will be explicitly replaced, in the circumstances that MSBuild hasn't done so already, so, for example:  
