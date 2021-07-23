@@ -22,7 +22,11 @@ and the Visualizer for Framework/Mono is at
 $(UserProfile)\.nuget\packages\altcover\[version]\tools\netcoreapp2.0\AltCover.Visualizer.exe
 ```
 
-With the `altcover.api` package the CLI tool paths are like `altcover.api\[version]\lib` rather than `altcover\[version]\tools` (no visualizer in this package)
+With the `altcover.api` package the CLI tool paths are like `altcover.api\[version]\lib` rather than `altcover\[version]\tools` (no visualizer in this package
+
+##### *How does AltCover handle this problem during CI?*
+
+For third-party `dotnet` tools, through the initial `dotnet tool restore`; for traditional third-party tools like OpenCover, by having a source-free and non-built project containing a `ProjectReference` to the NuGet package, which is then subject to [`dotnet"  restore --packages`](https://github.com/SteveGilham/altcover/blob/196127643a5605c9ee15bbae238429f0a3bd6cd3/Build/setup.fsx#L39) in the set-up phase, with [some XML work](https://github.com/SteveGilham/altcover/blob/196127643a5605c9ee15bbae238429f0a3bd6cd3/Build/targets.fsx#L247) to determine the path to each tool from the corresponding `ProjectReference` tag; for self-testing (to validate the packaging process), by getting the NuGet package and [using `System.IO.Compression.ZipFile.ExtractToDirectory`](https://github.com/SteveGilham/altcover/blob/196127643a5605c9ee15bbae238429f0a3bd6cd3/Build/targets.fsx#L4002)
 
 
 #### **How do I get my F# `inline` functions to show whether they are partly or fully covered?**
