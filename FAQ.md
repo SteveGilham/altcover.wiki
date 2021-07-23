@@ -1,3 +1,30 @@
+#### **How do I install the AltCover CLI?**
+
+Well, there's the `dotnet altcover` tool as either local or global, via
+```
+dotnet tool install [--local|--global] altcover.global --version [version]
+```
+and Visualizer 
+```
+dotnet tool install --global altcover.visualizer --version [version]
+```
+
+Otherwise, from the base package, just as any other NuGet packaged tool e.g. [OpenCover](https://www.nuget.org/packages/OpenCover/) or [ReportGenerator](https://www.nuget.org/packages/ReportGenerator/); so for the default NuGet install location
+```
+$(UserProfile)\.nuget\packages\altcover\[version]\tools\netcoreapp2.0\AltCover.exe
+```
+or 
+```
+dotnet $(UserProfile)\.nuget\packages\altcover\[version]\tools\net472\AltCover.dll
+```
+and the Visualizer for Framework/Mono is at
+```
+$(UserProfile)\.nuget\packages\altcover\[version]\tools\netcoreapp2.0\AltCover.Visualizer.exe
+```
+
+With the `altcover.api` package the CLI tool paths are like `altcover.api\[version]\lib` rather than `altcover\[version]\tools` (no visualizer in this package)
+
+
 #### **How do I get my F# `inline` functions to show whether they are partly or fully covered?**
 
 Unfortunately, the only way is to do the coverage runs with the `inline` declaration conditionally commented out.  The inlined code is just added to the call site, with no debug reference to the original source location.  Nor is there any indication in the IL that a function was declared `inline`, so it can't be optionally suppressed in the way that e.g. automatic properties are.  See also https://github.com/dotnet/fsharp/issues/9176
