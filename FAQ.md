@@ -15,14 +15,14 @@ $(UserProfile)\.nuget\packages\altcover\[version]\tools\net472\AltCover.exe
 ```
 or 
 ```
-dotnet $(UserProfile)\.nuget\packages\altcover\[version]\tools\net472\AltCover.dll
+dotnet $(UserProfile)\.nuget\packages\altcover\[version]\tools\netcoreapp2.0\AltCover.dll
 ```
 and the Visualizer for Framework/Mono is at
 ```
-$(UserProfile)\.nuget\packages\altcover\[version]\tools\netcoreapp2.0\AltCover.Visualizer.exe
+$(UserProfile)\.nuget\packages\altcover\[version]\tools\net472\AltCover.Visualizer.exe
 ```
 
-With the `altcover.api` package the CLI tool paths are like `altcover.api\[version]\lib` rather than `altcover\[version]\tools` (no visualizer in this package)
+With the `altcover.api` package the CLI tool paths are like `altcover.api\[version]\lib` rather than `altcover\[version]\tools` (N.B. there is no visualizer in this package)
 
 ##### *How does AltCover handle this problem during CI?*
 
