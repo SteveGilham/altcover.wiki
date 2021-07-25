@@ -6,7 +6,7 @@ dotnet tool install [--local|--global] altcover.global --version [version]
 ```
 and Visualizer 
 ```
-dotnet tool install --global altcover.visualizer --version [version]
+dotnet tool install [--local|--global] altcover.visualizer --version [version]
 ```
 
 Otherwise, from the base package, just as any other NuGet packaged tool e.g. [OpenCover](https://www.nuget.org/packages/OpenCover/) or [ReportGenerator](https://www.nuget.org/packages/ReportGenerator/); so for the default NuGet install location
