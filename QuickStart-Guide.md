@@ -51,6 +51,6 @@ Under some versions of Mono on non-Windows platforms, with old-school projects, 
 
 # But what about ... ?
 
-You probably need to read [the full usage guide](https://github.com/SteveGilham/altcover/wiki/Usage).
+You probably need to read [the full usage guide](https://stevegilham.github.io/altcover/Usage).
 
 
