@@ -33,6 +33,8 @@ For third-party `dotnet` tools, through the initial `dotnet tool restore`; for t
 
 Unfortunately, the only way is to do the coverage runs with the `inline` declaration conditionally commented out.  The inlined code is just added to the call site, with no debug reference to the original source location.  Nor is there any indication in the IL that a function was declared `inline`, so it can't be optionally suppressed in the way that e.g. automatic properties are.  See also https://github.com/dotnet/fsharp/issues/9176
 
+Note that should F# issue 9176 be resolved simply by matching code from the inlined block back to the original source location, as happens with C++/CLI (needs OpenCover to actually take gather the data -- see https://github.com/SteveGilham/altcover/issues/77), the inlined function itself will still show as not covered in the XML, as there is no link from the copy to the original.  Report generating programs that aggregate at the source level may display some coverage information, depending how the multiple instances of the same source location from different methods are combined.
+
 #### **If I do `dotnet test my.sln` how do I get separate coverage files for each test project?**
 
 As of release v7.1.795, if you include the literal $(ProjectName) in the report file path, then that will be explicitly replaced, in the circumstances that MSBuild hasn't done so already, so, for example:  
