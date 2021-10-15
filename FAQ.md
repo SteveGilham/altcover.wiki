@@ -1,3 +1,7 @@
+#### **How do I exclude an assembly from coverage?**
+
+All the various filters are lists of regexes.  In the case of assemblies, the regex matches against the assembly name, so for `My.Assembly.dll` the string of interest is (typically) just `My.Assembly`; the regex can be aimed at any suitably distinctive substring, noting that `.` is a wildcard in this context -- so to exclude all `My.[whatever]` assemblies but not the assembly in `Myopia.dll`, use `^My\.` as the filter.
+
 #### **How do I install the AltCover CLI?**
 
 Well, there's the `dotnet altcover` tool as either local or global, via
