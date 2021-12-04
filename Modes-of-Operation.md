@@ -23,9 +23,30 @@ On old-fashioned .net framework, the `ProcessExit` event handling window of ~2s 
 This is closest in style to running with OpenCover or the old NCover, and is sufficient for moderately large coverage sets in the full .net framework, where the handler has a couple of seconds to work.
 
 Disadvantages
-* doesn't work well for `dotnet` because the exit handler has much less time to operate
-* doesn't work at all for `dotnet test` because the instrumented assemblies are somewhere else
+* requires more work for `dotnet test` because the instrumented assemblies are somewhere else (use `--inplace` for instrumentation or redefine the build output directory `/p:OutputPath=` to point at the instrumented location for the test run).  It will be necessary to use `--no-build`, of course, and `--settings` to pick up a collector runsettings file to mitigate the short shutdown window allowed
 * **only a subset of OpenCover format** (sufficient for basic use with coveralls.io and ReportGenerator) is produced
+
+#### RunSettings template
+
+If you want to use the AltCover data collector for classic-mode with `dotnet test` (e.g. after using the global-tool AltCover version for instrumentation) use this template, filling in the major & minor version numbers and the path
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+  <InProcDataCollectionRunSettings>
+    <InProcDataCollectors>
+      <InProcDataCollector friendlyName="AltCover" uri="InProcDataCollector://AltCover/Recorder/#.#.0.0" assemblyQualifiedName="AltCover.DataCollector, AltCover.DataCollector, Version=#.#.0.0, Culture=neutral, PublicKeyToken=c02b1a9f5b7cade8" codebase="fully qualified path to AltCover.DataCollector.dll">
+        <Configuration>
+          <Offload>true</Offload>
+        </Configuration>
+      </InProcDataCollector>
+    </InProcDataCollectors>
+  </InProcDataCollectionRunSettings>
+</RunSettings>
+```
+though just using the `dotnet test` integration via the standard package is simplest.
+
+For a worked example, see [self-test build target](https://github.com/SteveGilham/altcover/blob/e08be982e685e65cb2937be0a0559fb58968d0f2/Build/targets.fsx#L2160).
 
 ### Instrument now, test later, classic mode
 
@@ -35,8 +56,7 @@ Disadvantages
 This is sufficient for moderately large coverage sets in the full .net framework, where the handler has a couple of seconds to work
 
 Disadvantages
-* doesn't work well for `dotnet` because the exit handler has much less time to operate
-* sort-of works for `dotnet test` because the instrumented assemblies can be copied back into place for testing as a separate manual step
+* sort-of works for `dotnet test`, with the same limitations as above
 * only a subset of OpenCover format (sufficient for basic use with coveralls.io and ReportGenerator) is produced
 
 ### Instrument and test now, runner mode
@@ -46,7 +66,7 @@ Disadvantages
 This is close in style to running with OpenCover or the old NCover, and will produce all the supported OpenCover format output
 
 Disadvantages
-* doesn't work at all for `dotnet test` because the instrumented assemblies are somewhere else
+* sort-of works for `dotnet test`, with the same limitations as above
 * cumbersome command line
 
 ### Instrument in place and test now, runner mode
@@ -57,6 +77,7 @@ This is close in style to running with OpenCover or the old NCover, and will pro
 
 Disadvantages
 * your build artifacts are saved off, so many not be where your build pipeline wants them
+* sort-of works for `dotnet test`, with the same limitations as above
 * cumbersome command line
 
 ### Instrument now, test later, runner mode
