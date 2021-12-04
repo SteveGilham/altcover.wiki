@@ -44,7 +44,7 @@ If you want to use the AltCover data collector for classic-mode with `dotnet tes
   </InProcDataCollectionRunSettings>
 </RunSettings>
 ```
-though just using the `dotnet test` integration via the standard package is simplest.
+though just using the `dotnet test` integration via the standard package, which automates this for you, is simplest.
 
 For a worked example, see [self-test build target](https://github.com/SteveGilham/altcover/blob/e08be982e685e65cb2937be0a0559fb58968d0f2/Build/targets.fsx#L2160).
 
@@ -89,6 +89,7 @@ With `--inplace` as part of step 1, this will work with `dotnet test`
 
 Disadvantages
 * With `--inplace` your build artifacts are saved off, so many not be where your build pipeline wants them
+* `dotnet test` -- still needs `--settings`
 
 ### Instrument now, test later, collect coverage after that
 
@@ -101,3 +102,4 @@ This is the style of operation of coverlet; and with `--inplace` as part of step
 Disadvantages
 * multiple steps
 * With `--inplace` your build artifacts are saved off, so many not be where your build pipeline wants them
+* `dotnet test` -- still needs `--settings`
