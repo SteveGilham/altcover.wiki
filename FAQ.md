@@ -77,7 +77,7 @@ Yes; from release 6.2.714 filter expressions with a leading `?` are treated as e
 
 #### **My system under test invokes some platform specific (possibly native code) libraries that appear in `x86` or `x64` subdirectories, but these aren't carried over into the instrumented code, so running with the instrumented test assembly, the test set fails for not finding them.  How do I fix this?**
 
-The `--inplace` option is probably what you need here; then you can point the unit tests at the instrumented assembly in `$(TargetDir)`. Alternatively, you need a manual copy step between instrumenting and testing.
+From version 8.2.820, this should no longer be an issue, as the input sub-directories are also copied.  For earlier builds, the `--inplace` option is probably what you need here; then you can point the unit tests at the instrumented assembly in `$(TargetDir)`. Alternatively, you need a manual copy step between instrumenting and testing.
 
 #### **What about using AltCover on C++/CLI assemblies?**
 
