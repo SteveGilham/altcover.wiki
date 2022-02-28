@@ -73,7 +73,7 @@ Use the `-e` or `-assemblyExcludeFilter` command line argument (the `/p:AltCover
 
 #### **My system under test drags in a large number of other assemblies, so I'm having to use a whole bunch of filter exclusions.  Is there a way to just opt-in an assembly to instrument?**
 
-Yes; from release 6.2.714 filter expressions with a leading `?` are treated as excluding non-matching, so "exclude all strings that don't have substring 'xyzzy'" can be written as "`?xyzzy"`.  With earlier releases, more complicated and fragile expressions using negative lookahead were required like `"^((?!xyzzy).)*$"`, which had problems scaling.
+Yes; from release 6.2.714 filter expressions with a leading `?` are treated as excluding non-matching, so "exclude all strings that don't have substring 'xyzzy'" can be written as `"?xyzzy"`.  With earlier releases, more complicated and fragile expressions using negative lookahead were required like `"^((?!xyzzy).)*$"`, which had problems scaling.
 
 #### **My system under test invokes some platform specific (possibly native code) libraries that appear in `x86` or `x64` subdirectories, but these aren't carried over into the instrumented code, so running with the instrumented test assembly, the test set fails for not finding them.  How do I fix this?**
 
