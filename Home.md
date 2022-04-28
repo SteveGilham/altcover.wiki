@@ -6,7 +6,7 @@ These are the most immediately useful pages for getting started
 * [FAQ](FAQ)
 * [`dotnet test` integration](https://stevegilham.github.io/altcover/%60dotnet-test%60-integration)
 * [General usage/how-to](https://stevegilham.github.io/altcover/Usage)
-* [MSBuild tasks](https://stevegilham.github.io/altcover/AltCover/Tasks-fsapidoc)
+* [MSBuild tasks](https://stevegilham.github.io/altcover/AltCover.Engine/Tasks-fsapidoc)
 * [PowerShell tools for coverage reports](https://stevegilham.github.io/altcover/PowerShell-integration)
 * [The core in-process API](https://stevegilham.github.io/altcover/AltCover.Engine/)
 * [The utilities APIs](https://stevegilham.github.io/altcover/AltCover.Toolkit) -- behind the PowerShell
