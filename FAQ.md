@@ -83,7 +83,7 @@ From version 8.2.820, this should no longer be an issue, as the input sub-direct
 
 The `Mono.Cecil` library used to instrument the assembles does not read the non-IL code in mixed-mode assemblies, and does not write assemblies without the `ILOnly` core flag set.  As the C++/CLI compiler does not reliably set that flag even using the now deprecated `/clr:pure` compiler option, that effectively excludes that language from support.
 
-[OpenCover](https://www.nuget.org/packages/OpenCover/) does provide coverage data for the managed parts of C++/CLI assemblies on Windows, while [OpenCppCoverage](https://github.com/OpenCppCoverage/OpenCppCoverage) will provide coverage for pure native `.dll`/`.exe` files; this currently leaves a gap in support for the native parts of mixed-mode assemblies.
+[OpenCover](https://www.nuget.org/packages/OpenCover/) does provide coverage data for the managed parts of C++/CLI assemblies on Windows, while [OpenCppCoverage](https://github.com/OpenCppCoverage/OpenCppCoverage) will provide coverage for pure native `.dll`/`.exe` files; this currently leaves a gap in support for the native parts of mixed-mode assemblies. I do have [a PR in to fix this omission](https://github.com/OpenCppCoverage/OpenCppCoverage/pull/155), which you could build yourself while waiting for any activity on that repo.
 
 #### **The global tool visualizer doesn't seem to work.  What gives?**
 
