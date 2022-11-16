@@ -1,3 +1,7 @@
+#### I'm using donet SDK v7.0.100 and everything's broken.  Help!!
+
+See [this page](https://github.com/SteveGilham/altcover/wiki/dotnet-SDK-7.0.100) for issues and workrounds for the new dotnet SDK.
+
 #### **What's up with the incomplete branch coverage on this `switch` statement?**
 
 Except in cases where the branches are a set of adjacent integers, so the IL `switch` instruction can be used, C# `switch` statements (and F# `match` expressions) compile to a (possibly complex and nested) series of if/else branches.  In its implementation, AltCover follows Opencover in, by default, showing a warts-and-all version of coverage : your program has some logic in it that is not being tested, even if (as is usually the case) they all turn out to be different and obscure paths to the `default` case; or in some cases, are not even coverable.
