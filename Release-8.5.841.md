@@ -35,7 +35,7 @@ use the new `ToTestPropertiesList` API to inject the values into the test proces
 
 # Scripting with Fake
 
-## How-to work around the limiation of Fake not working except on dotnet 6.0
+## How-to work around the limitation of Fake not working except on dotnet 6.0
 
 Workrounds for [running Fake at dotnet 7.0](https://github.com/SteveGilham/altcover/wiki/dotnet-SDK-7.0.100#fake-scripting) are here.
 
