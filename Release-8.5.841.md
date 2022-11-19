@@ -8,9 +8,9 @@ This is the [dotnet v7.0](https://github.com/SteveGilham/altcover/wiki/dotnet-SD
 * [API] New DotNet APIs for Fake support - `ToTestPropertiesList` method to emit a list of (name,value) pairs to allow customised property passing to `dotnet test` in the wake of the v7.0.100 regression.
 * [API] Additionally `ImportModuleProperties` and `GetVersionProperties` values that are additonal lists of (name,value) pairs to append as needed.
 
-# New package - `[AltCover.Cake](https://www.nuget.org/packages/AltCover.Cake)`
+# New package - `AltCover.Cake`
 
-This is to allow support Cake v3 without needlessly bloating the `AltCover.Api` package.  All Cake support now moves here.  Otherwise all is [as previously documented](https://stevegilham.github.io/altcover/Fake-and-Cake-integration).
+[This](https://www.nuget.org/packages/AltCover.Cake) is to allow support Cake v3 without needlessly bloating the `AltCover.Api` package.  All Cake support now moves here.  Otherwise all is [as previously documented](https://stevegilham.github.io/altcover/Fake-and-Cake-integration).
 
 ## How-to work around the `dotnet test` 7.0.100 regression
 
