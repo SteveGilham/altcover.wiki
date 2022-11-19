@@ -76,12 +76,6 @@ Add the following preamble to your script
       o.WithAltCoverGetVersion()
     else
       withTestEnvironment DotNet.GetVersionProperties o
-
-  let testWithCLITaggedArguments tag (o: Fake.DotNet.DotNet.TestOptions) =
-    if dotnetVersion <> "7.0.100" then
-      { o with MSBuildParams = cliTaggedArguments tag }
-    else
-      { o.WithCommon(tagOptions tag) with MSBuildParams = cliArguments }
 ```
 then replace code like
 ```fsharp
