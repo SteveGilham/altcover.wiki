@@ -10,7 +10,7 @@ This is the [dotnet v7.0](https://github.com/SteveGilham/altcover/wiki/dotnet-SD
 
 # New package - `AltCover.Cake`
 
-[This](https://www.nuget.org/packages/AltCover.Cake) is to allow support Cake v3 without needlessly bloating the `AltCover.Api` package.  All Cake support now moves here.  Otherwise all is [as previously documented](https://stevegilham.github.io/altcover/Fake-and-Cake-integration).
+[This](https://www.nuget.org/packages/AltCover.Cake) is to allow support for Cake v3.0 without needlessly bloating the `AltCover.Api` package.  All Cake support now moves here.  Otherwise all is [as previously documented](https://stevegilham.github.io/altcover/Fake-and-Cake-integration).
 
 ## How-to work around the `dotnet test` 7.0.100 regression
 
