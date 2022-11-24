@@ -2,7 +2,7 @@ There are a number of issues regarding the use of AltCover with the release.
 
 # Runtimes supported by v17.4 libraries associated with the release
 
-Old runtimes are out of support with the latest test SDK, impacting things like long-term-stable regression tests originally built against `netcoreapp3.1` or `net461` and left that way.  These projects will not be recognised as test projects; so one may either force relevant `msbuild` properties, or simply updating the target runtime to one that is in support.
+Old runtimes are out of support with the latest test SDK, impacting things like long-term-stable regression tests originally built against `netcoreapp3.1` or `net461` and left that way.  These projects will not be recognised as test projects; so one may either force relevant `msbuild` properties, or simply update the target runtime to one that is in support.
 
 # Fake scripting
 
