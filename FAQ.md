@@ -1,6 +1,6 @@
-#### I'm using donet SDK v7.0.100 and everything's broken.  Help!!
+#### I'm using dotnet SDK v7.0.100 and everything's broken.  Help!!
 
-See [this page](https://github.com/SteveGilham/altcover/wiki/dotnet-SDK-7.0.100) for issues and workrounds for the new dotnet SDK.
+See [this page](https://github.com/SteveGilham/altcover/wiki/dotnet-SDK-7.0.100) for issues with the new dotnet SDK, and how to work around using versions up to 8.4.840; and [this page](https://github.com/SteveGilham/altcover/wiki/Release-8.5.841) for working around the issue with the extended features in the 8.5.841 release.
 
 #### **What's up with the incomplete branch coverage on this `switch` statement?**
 
