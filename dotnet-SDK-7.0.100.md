@@ -16,7 +16,7 @@ Since `rc1` there has been a serious regression, microsoft/vstest#4014, which im
 
 ## Scripting AltCover with Fake
 
-Use this [the function defined in this gist](https://gist.github.com/SteveGilham/c293562b670ad5d705b4efb7bc1aee2d)to intercept the `TestOptions` emitted by `WithAltCoverOptions` and similar functions and move the parameters to the environment.  [This gist](https://gist.github.com/SteveGilham/50e3eb8a1cd783d1b3b20fb24ae15a3f) shows an example of use.
+Use this [the function defined in this gist](https://gist.github.com/SteveGilham/c293562b670ad5d705b4efb7bc1aee2d) to intercept the `TestOptions` emitted by `WithAltCoverOptions` and similar functions and move the parameters to the environment.  [This gist](https://gist.github.com/SteveGilham/50e3eb8a1cd783d1b3b20fb24ae15a3f) shows an example of use.
 
 ## Scripting AltCover with Cake
 
