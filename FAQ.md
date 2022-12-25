@@ -1,4 +1,4 @@
-#### I'm using dotnet Nuke rather than Fake or Cake - how do I use AltCover
+#### I'm using dotnet Nuke rather than Fake or Cake - how do I use AltCover?
 
 As part of the dotnet 7.0.100 SDK, APIs were added that reveal the plain property/value pairs.  Follow [the Cake example](https://stevegilham.github.io/altcover/Fake-and-Cake-integration#to-use-the-cake-dotnet-test-api-dotnettest) to set up the coverage parameters, then invoke the `AltCover.DotNet.ToTestPropertiesList` as per [the 7.0.100 workround](https://github.com/SteveGilham/altcover/wiki/Release-8.5.841#how-to-work-around-the-dotnet-test-70100-regression) to get the pairs.  Those can then be passed into the Nuke `dotnet test` wrapper.
 
