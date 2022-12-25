@@ -1,6 +1,12 @@
+#### I'm using dotnet Nuke rather than Fake or Cake - how do I use AltCover
+
+As part of the dotnet 7.0.100 SDK, APIs were added that reveal the plain property/value pairs.  Follow [the Cake example](https://stevegilham.github.io/altcover/Fake-and-Cake-integration#to-use-the-cake-dotnet-test-api-dotnettest) to set up the coverage parameters, then invoke the `AltCover.DotNet.ToTestPropertiesList` as per [the 7.0.100 workround](https://github.com/SteveGilham/altcover/wiki/Release-8.5.841#how-to-work-around-the-dotnet-test-70100-regression) to get the pairs.  Those can then be passed into the Nuke `dotnet test` wrapper.
+
+There isn't yet a driver for the command-line tool, but I'm open to enhancement requests.
+
 #### I'm using dotnet SDK v7.0.100 and everything's broken.  Help!!
 
-See [this page](https://github.com/SteveGilham/altcover/wiki/dotnet-SDK-7.0.100) for issues with the new dotnet SDK, and how to work around using versions up to 8.4.840; and [this page](https://github.com/SteveGilham/altcover/wiki/Release-8.5.841) for working around the issue with the extended features in the 8.5.841 release.
+Update to v7.0.101 or later.  Failing that see [this page](https://github.com/SteveGilham/altcover/wiki/dotnet-SDK-7.0.100) for issues with the first `net7.0` SDK release, and how to work around using versions up to 8.4.840; and [this page](https://github.com/SteveGilham/altcover/wiki/Release-8.5.841) for working around the issue with the extended features in the 8.5.841 release.
 
 #### **What's up with the incomplete branch coverage on this `switch` statement?**
 
