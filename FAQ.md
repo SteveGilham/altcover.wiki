@@ -1,8 +1,10 @@
 #### I'm using dotnet Nuke rather than Fake or Cake - how do I use AltCover?
 
-AltCover has [its own extensive APIs](https://stevegilham.github.io/altcover/AltCover.Engine/), requiring only implementations of the various `...Options` interfaces, to drive the tool directly.
+AltCover has [its own extensive APIs](https://stevegilham.github.io/altcover/AltCover.Engine/), requiring only implementations of the various `...Options` interfaces, to drive the tool directly, in process, through `dotnet test` or as a separate process.
 
 For driving `dotnet test` to collect coverage, then as part of the response to the regression in the dotnet 7.0.100 SDK, APIs were also added that reveal the plain property/value pairs for the `dotnet test` command line, rather than the pre-composed `"/p:property=value"` strings.   Simply follow [the Cake example](https://stevegilham.github.io/altcover/Fake-and-Cake-integration#to-use-the-cake-dotnet-test-api-dotnettest) with the locally implemented `...Options` types to set up the coverage parameters, then invoke the `AltCover.DotNet.ToTestPropertiesList` as per [the 7.0.100 workround](https://github.com/SteveGilham/altcover/wiki/Release-8.5.841#how-to-work-around-the-dotnet-test-70100-regression) to get the pairs to be passed into the Nuke `dotnet test` wrapper.
+
+To drive the command line tool out of process, the [`WhatIf` extension methods](https://stevegilham.github.io/altcover/AltCover.Engine/WhatIfExtension-fsapidoc) transform the `...Options` values to [the appropriate command line](https://stevegilham.github.io/altcover/AltCover.Engine/AltCover-fsapidoc#type-validatedcommandline), with ahead-of-time checks.
 
 #### I'm using dotnet SDK v7.0.100 and everything's broken.  Help!!
 
