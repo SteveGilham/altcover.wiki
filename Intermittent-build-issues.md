@@ -1,4 +1,4 @@
-I occasionally see failures abouyt FxCop dependencies not being found, which then go away when I retry the build.  If you see them, just re-try
+I occasionally see failures about FxCop dependencies not being found, which then go away when I retry the build.  If you see them, just re-try
 
 One looks like this
 ```
